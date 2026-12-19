@@ -42,6 +42,28 @@ jobs:
           git clone https://github.com/alexslep04/GolfBot.git ../GolfBot
           git -C ../GolfBot checkout --detach "${{ steps.web-commit.outputs.WEB_COMMIT }}"
 
+      - name: Regenerate icons and assets from the pinned web source
+        # DESIGN §16.2 step 1: regenerate the committed outputs from the
+        # pinned GolfBot commit, then fail on any diff. The tools live in
+        # GolfBot's tools/ios/ (DESIGN §16.1); the upstream pin may predate
+        # them, so run the check whenever the scripts exist and say so loudly
+        # when they do not — the check must never pass silently.
+        run: |
+          if [ -f ../GolfBot/tools/ios/gen_icons.py ]; then
+            python3 ../GolfBot/tools/ios/gen_icons.py "$GITHUB_WORKSPACE"
+            python3 ../GolfBot/tools/ios/sync_assets.py "$GITHUB_WORKSPACE"
+          else
+            echo "::notice title=Web tools absent::../GolfBot at ${{ steps.web-commit.outputs.WEB_COMMIT }} has no tools/ios/gen_icons.py yet — the regeneration check runs once the port branch merges upstream"
+          fi
+
+      - name: Regeneration diff — committed outputs match the pin
+        run: |
+          if [ -f ../GolfBot/tools/ios/gen_icons.py ]; then
+            git diff --exit-code -- GolfKit/Sources/GolfDesign/Resources/icons.json Golf/Assets.xcassets
+          else
+            echo "No diff to check: ../GolfBot at WEB_COMMIT has no tools/ios yet (see notice above)"
+          fi
+
       - name: Show tool versions
         run: |
           xcodebuild -version

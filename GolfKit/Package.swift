@@ -42,6 +42,9 @@ let package = Package(
         .target(
             name: "GolfDesign",
             dependencies: ["GolfAPI"],
+            // `Resources/icons.json` — the icon resource gen_icons.py
+            // generates from the web's icons.js (DESIGN §16.2; B §9.1).
+            resources: [.process("Resources")],
             swiftSettings: scaffoldSettings
         ),
         .target(
@@ -57,6 +60,11 @@ let package = Package(
         .testTarget(
             name: "GolfCoreTests",
             dependencies: ["GolfCore"],
+            swiftSettings: scaffoldSettings
+        ),
+        .testTarget(
+            name: "GolfDesignTests",
+            dependencies: ["GolfDesign"],
             swiftSettings: scaffoldSettings
         ),
     ]
