@@ -124,6 +124,7 @@ xcodebuild test -project Golf.xcodeproj -scheme Golf \
 ### 6. Validate the same board with a browser host
 
 - [ ] Add `GolfUITests/CrossPlayTests.swift` and extend `GolfAPITests.swift`. Test a waiting House 1v1, a full room, a closed room and an existing active seat. Inspecting a link must send no join or leave request. Check viewer 1 sees their own hand below the piles.
+- [ ] In `CrossPlayTests.swift`, have both seats flip from version 1. Let the browser move succeed and the phone receive 409 “The table changed.” Verify the phone refreshes, clears the stale selection and shows the remaining legal flips without a blocking alert. Assert no second POST until the player taps again, then use the refreshed version.
 - [ ] Run the package and simulator checks and confirm the absent join flow fails.
 - [ ] Add `lobby(id: String) async throws -> LobbySummary` and `join(id: String, username: String) async throws -> RoomSnapshot` to GolfAPI. Define LobbySummary in Models.swift using the public lobby response. In `Golf/Features/Home/JoinView.swift`, accept a pasted lobby link from the configured host and base path. Reject foreign hosts, unsupported modes and closed tables. Require explicit confirmation with no existing seat. Handle a race to the last place by refreshing the lobby.
 - [ ] Apply the URL acceptance tests from [C2](2026-12-19-cross-play-beta.md) before requesting any URL. Parse an ID locally and call the configured API. Never fetch a pasted URL directly.
