@@ -23,15 +23,21 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<!-- ATS stays on; the only exception is localhost in Debug (DESIGN §14.18,
-	     §16.3). NSAllowsLocalNetworking permits HTTP to localhost and .local
+	     §16.3). The block below is wrapped in #ifdef DEBUG: with
+	     INFOPLIST_PREPROCESS = YES (project.yml) and DEBUG=1 defined only in
+	     Config/Debug.xcconfig (INFOPLIST_PREPROCESSOR_DEFINITIONS), the
+	     exception exists in Debug builds only and is preprocessed out of
+	     Release. NSAllowsLocalNetworking permits HTTP to localhost and .local
 	     hosts — the Debug API_BASE_URL is http://localhost:8000/golf/
-	     (Config/Debug.xcconfig). Release talks HTTPS only
-	     (Config/Release.xcconfig), so the exception is inert there. -->
+	     (Config/Debug.xcconfig); Release talks HTTPS only
+	     (Config/Release.xcconfig). -->
+#ifdef DEBUG
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+#endif
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>arm64</string>

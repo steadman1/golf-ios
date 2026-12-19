@@ -11,3 +11,10 @@
 // in Golf/Info.plist (DESIGN §14.18). Consumption of this value lands with
 // the M1 networking task (§9.2).
 API_BASE_URL = http://localhost:8000/golf/
+
+// Debug-only Info.plist preprocessing: Golf/Info.plist wraps its
+// NSAppTransportSecurity localhost exception in #ifdef DEBUG (DESIGN
+// §14.18); this definition makes Xcode's Info.plist preprocessor
+// (INFOPLIST_PREPROCESS = YES, set in project.yml) keep the exception in
+// Debug builds and preprocess it out of Release.
+INFOPLIST_PREPROCESSOR_DEFINITIONS = DEBUG=1

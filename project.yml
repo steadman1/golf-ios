@@ -46,6 +46,12 @@ targets:
         # The project ships its own Info.plist (Golf/Info.plist); do not let
         # Xcode generate one from INFOPLIST_KEY_* settings instead.
         GENERATE_INFOPLIST_FILE: NO
+        # Run the preprocessor over Info.plist in every configuration so the
+        # Debug-only ATS localhost exception (DESIGN §14.18, #ifdef DEBUG in
+        # Golf/Info.plist) is preprocessed out of Release builds. DEBUG=1 is
+        # defined only in Config/Debug.xcconfig
+        # (INFOPLIST_PREPROCESSOR_DEFINITIONS).
+        INFOPLIST_PREPROCESS: YES
         PRODUCT_BUNDLE_IDENTIFIER: dev.sleptsov.golf
         PRODUCT_NAME: Golf
         # Universal app: iPhone (portrait only, O5) and iPad (all four

@@ -57,12 +57,12 @@ disabled_rules:
 custom_rules:
   no_print:
     name: "No print (DESIGN §14.17)"
-    regex: "(^|[^-zA-Z])print\\s*\\("
+    regex: "(^|[^a-zA-Z_])print\\s*\\("
     message: "Use os.Logger with a subsystem and per-area categories — no print (§14.17)."
     severity: error
   no_nslog:
     name: "No NSLog (DESIGN §14.17)"
-    regex: "(^|[^-zA-Z])NSLog\\s*\\("
+    regex: "(^|[^a-zA-Z_])NSLog\\s*\\("
     message: "Use os.Logger with a subsystem and per-area categories — no NSLog (§14.17)."
     severity: error
   # §8.2, §14.20 — color literals live in Theme, inside GolfDesign.
