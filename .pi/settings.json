@@ -1,7 +1,7 @@
 {
   "packages": [
     "git:github.com/obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
-    "git:github.com/alexslep04/subagent-skills@6d86eb86ce3d890869b88b7b2b7b3aaabd2e5d03",
+    "git:github.com/alexslep04/subagent-skills@430521bf4df88f59c683692e32be37ad7167b04e",
     {
       "extensions": [],
       "source": "~/.pi/agent/skill-repos/superpowers",
