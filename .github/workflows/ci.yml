@@ -1,0 +1,70 @@
+# golf-ios CI (DESIGN §16.2).
+#
+# M0 Task 1 skeleton: lint, unit tests, app build. Task 2 adds the
+# regeneration step (run the GolfBot tools at WEB_COMMIT, then
+# `git diff --exit-code`); Task 15 adds simulator snapshot tests; the full
+# §16.2 step 4 (xcodebuild test on iPhone and iPad simulators) comes with
+# M1's contract tests.
+name: CI
+
+on:
+  push:
+    branches: [main, "agents/**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint, test, build
+    runs-on: macos-15
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Create Secrets.xcconfig placeholder
+        # Config/Debug.xcconfig and Config/Release.xcconfig include
+        # Secrets.xcconfig (never committed; see Secrets.example.xcconfig).
+        # Simulator builds need no secrets — the example is all comments.
+        run: cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
+
+      - name: Read WEB_COMMIT
+        id: web-commit
+        run: |
+          WEB_COMMIT="$(tr -d '[:space:]' < WEB_COMMIT)"
+          echo "WEB_COMMIT=$WEB_COMMIT" >> "$GITHUB_OUTPUT"
+          echo "Pinned GolfBot commit: $WEB_COMMIT"
+
+      - name: Check out GolfBot at WEB_COMMIT
+        run: |
+          git clone https://github.com/alexslep04/GolfBot.git ../GolfBot
+          git -C ../GolfBot checkout --detach "${{ steps.web-commit.outputs.WEB_COMMIT }}"
+
+      - name: Show tool versions
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun swift-format --version
+
+      - name: Lint — swift-format
+        run: xcrun swift-format lint --configuration .swift-format -r Golf GolfKit
+
+      - name: Lint — SwiftLint
+        run: |
+          if ! command -v swiftlint >/dev/null 2>&1; then
+            brew install swiftlint
+          fi
+          swiftlint --config .swiftlint.yml
+
+      - name: Test — swift test (GolfKit)
+        run: swift test --package-path GolfKit
+
+      - name: Build — Golf (iOS Simulator)
+        run: |
+          xcodebuild build \
+            -project Golf.xcodeproj \
+            -scheme Golf \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug

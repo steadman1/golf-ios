@@ -1,0 +1,13 @@
+// Debug configuration — local development (DESIGN §16.3).
+//
+// Secrets and machine-local settings (signing team, Google iOS client ID,
+// associated domain) live in Secrets.xcconfig, which is never committed:
+// copy Secrets.example.xcconfig to Secrets.xcconfig and fill it in. CI
+// writes an empty placeholder so simulator builds need no secrets.
+#include "Secrets.xcconfig"
+
+// The local dev server — `python -m uvicorn server:app --port 8000` in the
+// GolfBot checkout (DESIGN §14.21). The ATS exception for localhost lives
+// in Golf/Info.plist (DESIGN §14.18). Consumption of this value lands with
+// the M1 networking task (§9.2).
+API_BASE_URL = http://localhost:8000/golf/

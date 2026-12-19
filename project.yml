@@ -1,0 +1,63 @@
+# XcodeGen project spec for the Golf app (DESIGN §16.1).
+#
+# The generated Golf.xcodeproj is committed — CI must not need XcodeGen
+# (it is a dev-only tool). Regenerate after changing this file with:
+#
+#   xcodegen generate
+#
+# Config/Debug.xcconfig and Config/Release.xcconfig are wired per
+# configuration; Config/Secrets.example.xcconfig documents the secrets
+# those two include.
+name: Golf
+
+options:
+  minimumXcodeGenVersion: "2.44.0"
+  deploymentTarget:
+    iOS: "18.0"
+
+packages:
+  GolfKit:
+    path: GolfKit
+
+settings:
+  base:
+    # Swift 6 language mode, strict concurrency complete (DESIGN §14.1).
+    SWIFT_VERSION: "6.0"
+    # Marketing version is independent of the game's patch number (DESIGN
+    # §16.3); build numbers come from CI.
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  Golf:
+    type: application
+    platform: iOS
+    sources:
+      - path: Golf
+    dependencies:
+      - package: GolfKit
+        product: GolfFeatures
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Release: Config/Release.xcconfig
+    settings:
+      base:
+        INFOPLIST_FILE: Golf/Info.plist
+        # The project ships its own Info.plist (Golf/Info.plist); do not let
+        # Xcode generate one from INFOPLIST_KEY_* settings instead.
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_BUNDLE_IDENTIFIER: dev.sleptsov.golf
+        PRODUCT_NAME: Golf
+        # Universal app: iPhone (portrait only, O5) and iPad (all four
+        # orientations, DESIGN §3.1 D4).
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+schemes:
+  Golf:
+    build:
+      targets:
+        Golf: all
+    run:
+      config: Debug
+    archive:
+      config: Release

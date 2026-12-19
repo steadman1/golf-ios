@@ -1,0 +1,7 @@
+// Release configuration — the deployed server (DESIGN §16.3).
+//
+// Secrets and machine-local settings come from Secrets.xcconfig (never
+// committed; see Secrets.example.xcconfig).
+#include "Secrets.xcconfig"
+
+API_BASE_URL = https://sleptsov.dev/golf/

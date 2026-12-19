@@ -1,0 +1,71 @@
+# SwiftLint configuration encoding DESIGN §14 (Engineering standards).
+#
+# Rules that encode §14 requirements are `error` severity so CI's `swiftlint`
+# step fails on them (DESIGN §14.1: warnings as errors in CI). Run from the
+# repository root: `swiftlint` (this file is discovered) or
+# `swiftlint --config .swiftlint.yml`.
+
+# §14.2 — no force unwraps (`!`), force casts (`as!`), or `try!`.
+# `force_unwrapping` is opt-in in current SwiftLint; the others are enabled
+# by default and are listed here so the encoding survives version drift.
+opt_in_rules:
+  - force_unwrapping
+  - force_cast
+  - force_try
+  - discouraged_optional_boolean
+force_unwrapping:
+  severity: error
+force_cast:
+  severity: error
+force_try:
+  severity: error
+
+# §14.4 — model the domain so illegal states do not compile: an optional Bool
+# is flag soup; use an enum with associated values instead.
+discouraged_optional_boolean:
+  severity: error
+
+# Build artifacts — never lint generated files (swift build/test intermediates,
+# e.g. the swift-testing `test_entry_point.swift` under GolfKit/.build/).
+excluded:
+  - GolfKit/.build
+
+# swift-format — the checked-in `.swift-format` config — keeps trailing
+# commas in multi-line collection literals (`multiElementCollectionTrailing-
+# Commas: true`, its default). Formatting is swift-format's job (§14.20), so
+# SwiftLint's trailing_comma rule is switched off here to keep the two tools
+# from fighting over the same commas.
+disabled_rules:
+  - trailing_comma
+
+# Custom rules for the bans §14 states in prose. The regexes deliberately
+# avoid matching longer identifiers that end in the banned word (`sprint(`,
+# `fingerprint(`, `debugPrint(` stay allowed).
+custom_rules:
+  no_print:
+    name: "No print (DESIGN §14.17)"
+    regex: "(^|[^-zA-Z])print\\s*\\("
+    message: "Use os.Logger with a subsystem and per-area categories — no print (§14.17)."
+    severity: error
+  no_nslog:
+    name: "No NSLog (DESIGN §14.17)"
+    regex: "(^|[^-zA-Z])NSLog\\s*\\("
+    message: "Use os.Logger with a subsystem and per-area categories — no NSLog (§14.17)."
+    severity: error
+  # §8.2, §14.20 — color literals live in Theme, inside GolfDesign.
+  no_color_literal_outside_golf_design:
+    name: "No Color(red: outside GolfDesign (DESIGN §8.2, §14.20)"
+    regex: "Color\\(red:"
+    message: "Color literals live in Theme (GolfDesign) only — no Color(red: outside GolfDesign (§8.2, §14.20)."
+    severity: error
+    excluded:
+      - GolfKit/Sources/GolfDesign
+  # §14.9, §14.20 — one source for every number: spacing outside GolfDesign
+  # goes through Unit, never a raw point literal in .padding(.
+  no_numeric_padding_outside_golf_design:
+    name: "No numeric .padding( outside GolfDesign (DESIGN §14.9, §14.20)"
+    regex: "\\.padding\\(\\s*[0-9]"
+    message: "Spacing goes through Unit — no numeric .padding( outside GolfDesign (§14.9, §14.20)."
+    severity: error
+    excluded:
+      - GolfKit/Sources/GolfDesign
