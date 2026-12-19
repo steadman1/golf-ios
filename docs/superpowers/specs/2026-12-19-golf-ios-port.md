@@ -2,7 +2,7 @@
 
 **19 December 2026 · Architecture selected · Delivery details proposed**
 
-Reviewed [alexslep04/GolfBot at 4dd1b2b](https://github.com/alexslep04/GolfBot/tree/4dd1b2b15bb8ab00a4258a640cb234998fb423c0). The iOS repository currently contains a README and Pi configuration. The paths below describe proposed work. No app target, backend changes or distribution setup exist in this branch.
+Reviewed [alexslep04/GolfBot at 4dd1b2b](https://github.com/alexslep04/GolfBot/tree/4dd1b2b15bb8ab00a4258a640cb234998fb423c0). This study describes intended behavior, not a status report. The linked roadmap governs task inputs, checks and delivery gates.
 
 ## What should the first build prove?
 
@@ -101,7 +101,7 @@ Use one serialized room store for live frames and HTTP responses. Associate ever
 
 Start with one app target and a testable Swift package. Keep transport and pure state transitions independently testable so the Windows contributors can review JSON and protocol changes while a Mac runs Xcode and device checks. Pick the minimum OS after surveying the test devices.
 
-| Proposed path in golf-ios | Responsibility | First failing test to write |
+| Proposed path in golf-ios | Responsibility | Required regression coverage |
 | --- | --- | --- |
 | `Packages/GolfCore/Tests/GolfCoreTests/Fixtures/` | Sanitized JSON examples with upstream revision and scenario names | A fixture scan rejects cookies, tokens, private identifiers and hidden card values. |
 | `Packages/GolfCore/Sources/GolfCore/Models.swift` | Decode session, optional game, seat, slot, legal choices and scores. Ignore additive fields. | Waiting room decodes with no game. A face-down slot with a null card stays unknown. A missing mandatory version fails safely. |
@@ -122,11 +122,11 @@ Before offering social login, assess [App Review guideline 4.8](https://develope
 
 ## Delivery sequence and acceptance checks
 
-Each row ends in a demonstration. Start each piece with the listed failure case, make it pass, run adjacent regressions and commit the smallest independently reviewable change.
+These are cumulative demonstrations, not entry checks for development. Use the [roadmap verification contract](../plans/2026-12-19-ios-port.md#working-agreement-and-verification). Row 0 applies to live comparisons, not fixture work. Row 1 and A’s controlled paths belong to A exit; finish row 2’s expanded interaction coverage and row 3 at B exit, row 4 at C integration and row 5 only after authorized distribution. Use isolated test deals, never production data.
 
 | Order | Work | Evidence to move on |
 | --- | --- | --- |
-| 0. Establish a reference | Select a test deployment, test devices and minimum OS. Capture sanitized server fixtures for setup, active draw, bonus, final reveal, waiting, result and lost room. Record both seats. | Browser walkthrough and fixtures agree. Document patch, House version and upstream commit with each capture. No production player data. |
+| 0. Establish a reference | Select a test deployment, test devices and minimum OS. Reuse pinned projections and supplement missing scenarios with sanitized server fixtures for setup, active draw, bonus, final reveal, waiting, result and lost room. Record both seats. | Browser walkthrough and fixtures agree. Document patch, House version and upstream commit with each capture. No production player data. |
 | 1. Connect | Create Xcode project, shared scheme, GolfCore package and tests. Bootstrap a guest, start a controlled solo table and attach its socket. | On a real phone using a prefixed HTTPS deployment, see the same room ID via session, state and socket. A different guest cannot read the private room state. |
 | 2. Make one turn trustworthy | Add the room store, board, tap selection, basic drag and labeled alternatives. Inject duplicate, late and failed responses. | Opening choices, draw, swap, discard and End Turn work. Reconnect during a move with no duplicate action. |
 | 3. Complete Practice | Add all reachable House choices, bonus swaps, scores, final turns, streak presentation, redeal and explicit leave. Compare with the browser. | Finish a win, loss and tie on controlled deals. Force a final-reveal bonus and verify results wait. Resume a live guest session and handle its loss honestly. |
@@ -134,6 +134,8 @@ Each row ends in a demonstration. Start each piece with the listed failure case,
 | 5. Prepare a private beta | Test VoiceOver, larger text, Reduce Motion, app switcher, supported screen sizes, slow networks and server restart. Review assets and signing. | A fresh TestFlight install can complete both journeys without developer setup. Document failures, supported modes and access to the staging service. |
 
 ### Work after the beta
+
+Deferred product options, not approved A–C tasks. Before scheduling any, approve its own inputs, bounded scope, parity tests and platform checks. Account-specific requirements above apply before enabling those features; guest privacy applies immediately.
 
 | Area | Dependency and release check |
 | --- | --- |
@@ -165,9 +167,9 @@ On the pinned upstream checkout, the following commands passed using an in-memor
 | `python -m unittest discover -s tests -p "test_lifecycle120.py"` | 14 passed |
 | `node --test web/frontend.test.cjs` | 141 passed with LF |
 
-This is a targeted upstream baseline. The full Python suite, production service, native app and physical-device behavior were not tested. For future changes run the [upstream CI suite](https://github.com/alexslep04/GolfBot/blob/4dd1b2b15bb8ab00a4258a640cb234998fb423c0/.github/workflows/tests.yml) alongside Swift package tests and Xcode UI tests on macOS. Add a compatibility run against both the pinned reference and the candidate backend before each release. Older installed clients can remain in use after a web deployment, so provide a clear update path for incompatible phases.
+This is a targeted upstream baseline. The full Python suite, production service, native app and physical-device behavior were not tested. For release verification and backend changes run the [upstream CI suite](https://github.com/alexslep04/GolfBot/blob/4dd1b2b15bb8ab00a4258a640cb234998fb423c0/.github/workflows/tests.yml) alongside Swift package tests and Xcode UI tests on macOS. Add a compatibility run against both the pinned reference and the candidate backend before each release. Older installed clients can remain in use after a web deployment, so provide a clear update path for incompatible phases.
 
-**Decision order for the next design discussion**
+**Owner decisions (not entry requirements for package work)**
 
 1. Confirm the first demo’s acceptance checks in the linked implementation plan.
 2. Choose the first audience and devices. A private iPhone beta can validate the table before committing to iPad layouts and public distribution.
