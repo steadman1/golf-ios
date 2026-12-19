@@ -2,7 +2,8 @@
 #
 # M0 Task 1 skeleton: lint, unit tests, app build. Task 2 adds the
 # regeneration step (run the GolfBot tools at WEB_COMMIT, then
-# `git diff --exit-code`); Task 15 adds simulator snapshot tests; the full
+# `git diff --exit-code`); Task 4 extends it with the logic/token fixture
+# captures (Fixtures/logic/); Task 15 adds simulator snapshot tests; the full
 # §16.2 step 4 (xcodebuild test on iPhone and iPad simulators) comes with
 # M1's contract tests.
 name: CI
@@ -55,6 +56,13 @@ jobs:
           else
             echo "::notice title=Web tools absent::../GolfBot at ${{ steps.web-commit.outputs.WEB_COMMIT }} has no tools/ios/gen_icons.py yet — the regeneration check runs once the port branch merges upstream"
           fi
+          # M0 Task 4: the logic/token captures (DESIGN §15.2). Same
+          # one-way-write convention: they read GolfBot and write into the
+          # golf-ios checkout (Fixtures/logic/) only.
+          if [ -f ../GolfBot/tools/ios/fixtures/capture_logic.mjs ]; then
+            node ../GolfBot/tools/ios/fixtures/capture_logic.mjs "$GITHUB_WORKSPACE"
+            node ../GolfBot/tools/ios/fixtures/capture_tokens.mjs "$GITHUB_WORKSPACE"
+          fi
 
       - name: Regeneration diff — committed outputs match the pin
         run: |
@@ -62,6 +70,9 @@ jobs:
             git diff --exit-code -- GolfKit/Sources/GolfDesign/Resources/icons.json Golf/Assets.xcassets
           else
             echo "No diff to check: ../GolfBot at WEB_COMMIT has no tools/ios yet (see notice above)"
+          fi
+          if [ -f ../GolfBot/tools/ios/fixtures/capture_logic.mjs ]; then
+            git diff --exit-code -- Fixtures/logic/
           fi
 
       - name: Show tool versions

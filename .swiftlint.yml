@@ -13,6 +13,19 @@ opt_in_rules:
   - force_cast
   - force_try
   - discouraged_optional_boolean
+
+# §14.10–11 — name tokens after their web names. The logic fixtures keep the
+# web's CSS custom-property names verbatim (--ix, --iy, --ir, --idle-d), so
+# the Swift structs that mirror them (FixtureSupport's IdleDriftCapture and
+# its consumers) carry the same short names. (`id` is the rule's own default
+# exclusion; `excluded` replaces defaults, so it is listed too.)
+identifier_name:
+  excluded:
+    - id
+    - ix
+    - iy
+    - ir
+    - d
 force_unwrapping:
   severity: error
 force_cast:

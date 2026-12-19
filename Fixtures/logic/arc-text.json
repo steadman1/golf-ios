@@ -1,0 +1,219 @@
+{
+  "Flags": [
+    {
+      "space": false,
+      "translateY": 0.022,
+      "rotate": -2.22
+    },
+    {
+      "space": false,
+      "translateY": 0.006,
+      "rotate": -1.11
+    },
+    {
+      "space": false,
+      "translateY": 0,
+      "rotate": 0
+    },
+    {
+      "space": false,
+      "translateY": 0.006,
+      "rotate": 1.11
+    },
+    {
+      "space": false,
+      "translateY": 0.022,
+      "rotate": 2.22
+    }
+  ],
+  "Play": [
+    {
+      "space": false,
+      "translateY": 0.013,
+      "rotate": -1.66
+    },
+    {
+      "space": false,
+      "translateY": 0.001,
+      "rotate": -0.55
+    },
+    {
+      "space": false,
+      "translateY": 0.001,
+      "rotate": 0.55
+    },
+    {
+      "space": false,
+      "translateY": 0.013,
+      "rotate": 1.66
+    }
+  ],
+  "Watch": [
+    {
+      "space": false,
+      "translateY": 0.022,
+      "rotate": -2.22
+    },
+    {
+      "space": false,
+      "translateY": 0.006,
+      "rotate": -1.11
+    },
+    {
+      "space": false,
+      "translateY": 0,
+      "rotate": 0
+    },
+    {
+      "space": false,
+      "translateY": 0.006,
+      "rotate": 1.11
+    },
+    {
+      "space": false,
+      "translateY": 0.022,
+      "rotate": 2.22
+    }
+  ],
+  "Aces": [
+    {
+      "space": false,
+      "translateY": 0.013,
+      "rotate": -1.66
+    },
+    {
+      "space": false,
+      "translateY": 0.001,
+      "rotate": -0.55
+    },
+    {
+      "space": false,
+      "translateY": 0.001,
+      "rotate": 0.55
+    },
+    {
+      "space": false,
+      "translateY": 0.013,
+      "rotate": 1.66
+    }
+  ],
+  "Start a Game": [
+    {
+      "space": false,
+      "translateY": 0.17,
+      "rotate": -6.09
+    },
+    {
+      "space": false,
+      "translateY": 0.114,
+      "rotate": -4.98
+    },
+    {
+      "space": false,
+      "translateY": 0.069,
+      "rotate": -3.88
+    },
+    {
+      "space": false,
+      "translateY": 0.035,
+      "rotate": -2.77
+    },
+    {
+      "space": false,
+      "translateY": 0.013,
+      "rotate": -1.66
+    },
+    {
+      "space": true,
+      "translateY": null,
+      "rotate": null
+    },
+    {
+      "space": false,
+      "translateY": 0.001,
+      "rotate": 0.55
+    },
+    {
+      "space": true,
+      "translateY": null,
+      "rotate": null
+    },
+    {
+      "space": false,
+      "translateY": 0.035,
+      "rotate": 2.77
+    },
+    {
+      "space": false,
+      "translateY": 0.069,
+      "rotate": 3.88
+    },
+    {
+      "space": false,
+      "translateY": 0.114,
+      "rotate": 4.98
+    },
+    {
+      "space": false,
+      "translateY": 0.17,
+      "rotate": 6.09
+    }
+  ],
+  "Puzzle Rush": [
+    {
+      "space": false,
+      "translateY": 0.14,
+      "rotate": -5.54
+    },
+    {
+      "space": false,
+      "translateY": 0.09,
+      "rotate": -4.43
+    },
+    {
+      "space": false,
+      "translateY": 0.05,
+      "rotate": -3.32
+    },
+    {
+      "space": false,
+      "translateY": 0.022,
+      "rotate": -2.22
+    },
+    {
+      "space": false,
+      "translateY": 0.006,
+      "rotate": -1.11
+    },
+    {
+      "space": false,
+      "translateY": 0,
+      "rotate": 0
+    },
+    {
+      "space": true,
+      "translateY": null,
+      "rotate": null
+    },
+    {
+      "space": false,
+      "translateY": 0.022,
+      "rotate": 2.22
+    },
+    {
+      "space": false,
+      "translateY": 0.05,
+      "rotate": 3.32
+    },
+    {
+      "space": false,
+      "translateY": 0.09,
+      "rotate": 4.43
+    },
+    {
+      "space": false,
+      "translateY": 0.14,
+      "rotate": 5.54
+    }
+  ]
+}
