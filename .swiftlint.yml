@@ -25,6 +25,12 @@ opt_in_rules:
 # and UnitBezier's `x1`/`y1`/`x2`/`y2` are the CSS cubic-bezier() parameter
 # names themselves (css-transitions-1) — renaming either would break
 # search across the two codebases (§14.11).
+#
+# M0 Task 7 adds Theme's token properties: DESIGN §8.2 pins "one property per
+# CSS custom property, named after it" (`bg`, `fw`, `c`, `c2`, `ct`, `u`,
+# `p1`…`p8`, `s0`…`s7` — style.css:143-281), and Palette's `c`/`c2`/`ct`
+# mirror `--c`/`--c2`/`--ct` (B §2.4). These ARE the web's names; renaming
+# them would break the §14.11 search the rule exists to protect.
 identifier_name:
   excluded:
     - id
@@ -38,6 +44,28 @@ identifier_name:
     - y1
     - x2
     - y2
+    - bg
+    - fw
+    - c
+    - c2
+    - ct
+    - u
+    - p1
+    - p2
+    - p3
+    - p4
+    - p5
+    - p6
+    - p7
+    - p8
+    - s0
+    - s1
+    - s2
+    - s3
+    - s4
+    - s5
+    - s6
+    - s7
 force_unwrapping:
   severity: error
 force_cast:
