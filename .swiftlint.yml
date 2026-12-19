@@ -19,6 +19,12 @@ opt_in_rules:
 # the Swift structs that mirror them (FixtureSupport's IdleDriftCapture and
 # its consumers) carry the same short names. (`id` is the rule's own default
 # exclusion; `excluded` replaces defaults, so it is listed too.)
+#
+# The same rationale covers the M0 Task 6 interface the plan pins:
+# IdleDrift's `x`/`y` are the web's `--ix`/`--iy` drift amplitudes (ui.js:50),
+# and UnitBezier's `x1`/`y1`/`x2`/`y2` are the CSS cubic-bezier() parameter
+# names themselves (css-transitions-1) — renaming either would break
+# search across the two codebases (§14.11).
 identifier_name:
   excluded:
     - id
@@ -26,6 +32,12 @@ identifier_name:
     - iy
     - ir
     - d
+    - x
+    - y
+    - x1
+    - y1
+    - x2
+    - y2
 force_unwrapping:
   severity: error
 force_cast:
