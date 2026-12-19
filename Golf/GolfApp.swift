@@ -1,3 +1,4 @@
+import GolfDesign
 import GolfFeatures
 import SwiftUI
 
@@ -6,6 +7,16 @@ import SwiftUI
 /// deep-link entry land here in later milestones.
 @main
 struct GolfApp: App {
+    init() {
+        // Register the bundled Seurat face before the first render (B §3.1;
+        // O1: Debug/internal only until licensed). The web waits for its
+        // fonts before its first page (web: style.css:1-5); natively this one
+        // idempotent call covers it — the OTF lives in GolfDesign's resource
+        // bundle, so there is no UIAppFonts entry (no second copy of the
+        // font; see Golf/Info.plist).
+        FontRegistration.registerFonts()
+    }
+
     var body: some Scene {
         WindowGroup {
             ScaffoldHomeView()

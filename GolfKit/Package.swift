@@ -44,7 +44,12 @@ let package = Package(
             dependencies: ["GolfAPI"],
             // `Resources/icons.json` — the icon resource gen_icons.py
             // generates from the web's icons.js (DESIGN §16.2; B §9.1).
-            resources: [.process("Resources")],
+            // `Fonts/SeuratProB-Regular.otf` — the Seurat face registered at
+            // launch (B §3.1, §3.6; O1: Debug/internal only until licensed).
+            // The font rule names the file, not the directory: a directory-level
+            // `.process("Fonts")` would exclude the Fonts/*.swift sources from
+            // compilation (verified on this toolchain).
+            resources: [.process("Resources"), .process("Fonts/SeuratProB-Regular.otf")],
             swiftSettings: scaffoldSettings
         ),
         .target(
