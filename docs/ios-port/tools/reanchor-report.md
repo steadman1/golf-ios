@@ -1,0 +1,1186 @@
+# Citations carried from `2b39bc0` to `4b87c8f`
+
+A citation marked ⚠ in an appendix still has its OLD line numbers: the code it pointed at
+was edited, deleted or added to. Re-read that code at the new commit, bring the appendix's text
+up to date, give the citation its new numbers and delete the ⚠.
+
+## A-server-contract.md: 321 carried, 154 stale
+
+- line 3: `patches.py:2` edited; no unique match for its first lines: read the diff
+- line 3: `match_settings.py:4` edited; no unique match for its first lines: read the diff
+- line 37: `server.py:565-596` edited; old line 566 is now server.py:1146
+- line 37: `server.py:3236` edited; no unique match for its first lines: read the diff
+- line 37: `server.py:586-592` grown; old line 586 is now server.py:1189
+- line 45: `server.py:3210-3232` grown; old line 3210 is now server.py:6132
+- line 50: `README.md:89` edited; no unique match for its first lines: read the diff
+- line 50: `README.md:103` edited; no unique match for its first lines: read the diff
+- line 50: `cloudflare-sharing.ps1:47` gone; no unique match for its first lines: read the diff
+- line 63: `server.py:1570-1592` edited; old line 1570 is now server.py:3107
+- line 75: `server.py:195-215` edited; old line 198 is now server.py:349
+- line 80: `server.py:195-215` edited; old line 198 is now server.py:349
+- line 101: `server.py:605-619` edited; old line 607 is now server.py:1225
+- line 150: `server.py:177-192` edited; old line 177 is now server.py:314
+- line 156: `server.py:1106-1118` grown; old line 1107 is now server.py:2251
+- line 169: `server.py:1111-1118` grown; old line 1111 is now server.py:2257
+- line 182: `server.py:3171-3180` edited; old line 3172 is now server.py:6084
+- line 182: `tests/test_subpath.py:48` edited; no unique match for its first lines: read the diff
+- line 190: `server.py:1878-1884` edited; old line 1878 is now server.py:3651
+- line 225: `server.py:68-170` edited; old line 73 is now server.py:191
+- line 233: `server.py:1566-1568` edited; `health` is no longer defined anywhere (removed or renamed)
+- line 299: `server.py:131-149` grown; old line 132 is now server.py:250
+- line 375: `server.py:2579-2602` edited; old line 2579 is now server.py:5400
+- line 385: `server.py:1190-1196` edited; old line 1190 is now server.py:2361
+- line 393: `server.py:451-452` edited; old line 452 is now server.py:773
+- line 396: `server.py:2456-2487` grown; old line 2456 is now server.py:5246
+- line 410: `server.py:785-878` edited; old line 785 is now server.py:1524
+- line 410: `server.py:705-714` edited; old line 706 is now server.py:1397
+- line 421: `server.py:861-862` edited; no unique match for its first lines: read the diff
+- line 494: `server.py:707` edited; no unique match for its first lines: read the diff
+- line 500: `server.py:384-386` edited; `capacity` is no longer defined anywhere (removed or renamed)
+- line 501: `server.py:711` edited; no unique match for its first lines: read the diff
+- line 502: `server.py:711` edited; no unique match for its first lines: read the diff
+- line 506: `server.py:1949` edited; old line 1949 is now server.py:3759
+- line 519: `server.py:497-515` edited; old line 497 is now server.py:932
+- line 523: `server.py:478-488` grown; old line 479 is now server.py:807
+- line 525: `server.py:804` edited; no unique match for its first lines: read the diff
+- line 530: `server.py:752-759` edited; old line 752 is now server.py:1463
+- line 531: `server.py:717-743` edited; old line 717 is now server.py:1414
+- line 534: `progression.py:191-200` edited; old line 191 is now progression.py:418
+- line 541: `server.py:717-743` edited; old line 717 is now server.py:1414
+- line 607: `game.py:306-312` grown; old line 307 is now game.py:480
+- line 608: `server.py:454-464` grown; old line 454 is now server.py:775
+- line 610: `game.py:210-220` grown; old line 211 is now game.py:376
+- line 611: `server.py:459-464` grown; old line 459 is now server.py:780
+- line 616: `server.py:861-862` edited; no unique match for its first lines: read the diff
+- line 617: `server.py:863` edited; no unique match for its first lines: read the diff
+- line 618: `server.py:863` edited; no unique match for its first lines: read the diff
+- line 623: `scoring.py:303-354` edited; old line 303 is now scoring.py:447
+- line 625: `scoring.py:226-300` edited; old line 226 is now scoring.py:361
+- line 626: `server.py:872` edited; no unique match for its first lines: read the diff
+- line 627: `server.py:828-845` edited; old line 829 is now server.py:1608
+- line 630: `game.py:321-323` edited; old line 321 is now game.py:504
+- line 644: `server.py:881-889` edited; old line 887 is now server.py:1693
+- line 644: `game.py:555-581` grown; old line 556 is now game.py:947
+- line 646: `game.py:321-323` edited; old line 321 is now game.py:504
+- line 662: `server.py:826-845` edited; old line 826 is now server.py:1605
+- line 667: `game.py:452-462` edited; old line 456 is now game.py:829
+- line 673: `game.py:336-347` edited; old line 336 is now game.py:518
+- line 682: `scoring.py:303-354` edited; old line 303 is now scoring.py:447
+- line 709: `scoring.py:226-300` edited; old line 226 is now scoring.py:361
+- line 727: `server.py:490-515` edited; old line 490 is now server.py:918
+- line 727: `server.py:2559-2571` edited; old line 2559 is now server.py:5366
+- line 788: `server.py:478-488` grown; old line 479 is now server.py:807
+- line 798: `server.py:826-877` edited; old line 826 is now server.py:1605
+- line 987: `server.py:2158-2178` edited; old line 2158 is now server.py:4306
+- line 1009: `server.py:2281-2326` edited; old line 2281 is now server.py:4942
+- line 1017: `server.py:2287-2293` edited; `credit_invite` is no longer defined anywhere (removed or renamed)
+- line 1017: `accounts.py:129-136` edited; old line 132 is now accounts.py:159
+- line 1028: `server.py:437-476` edited; old line 439 is now server.py:756
+- line 1028: `game.py:111-153` edited; old line 115 is now game.py:191
+- line 1045: `game.py:231-243` edited; old line 231 is now game.py:396
+- line 1045: `game.py:336-361` edited; old line 336 is now game.py:518
+- line 1046: `game.py:391-431` edited; old line 391 is now game.py:577
+- line 1047: `game.py:524-604` edited; old line 524 is now game.py:913
+- line 1048: `game.py:210-220` grown; old line 211 is now game.py:376
+- line 1066: `server.py:2347-2359` edited; old line 2347 is now server.py:5001
+- line 1066: `server.py:160-170` edited; old line 163 is now server.py:299
+- line 1151: `game.py:316` edited; no unique match for its first lines: read the diff
+- line 1169: `server.py:2336-2345` edited; old line 2336 is now server.py:4990
+- line 1193: `server.py:2361-2385` edited; old line 2361 is now server.py:5063
+- line 1193: `server.py:68-70` edited; `Emote` is no longer defined anywhere (removed or renamed)
+- line 1204: `server.py:2489-2577` edited; old line 2489 is now server.py:5281
+- line 1215: `server.py:2546-2577` edited; old line 2546 is now server.py:5352
+- line 1221: `server.py:2579-2602` edited; old line 2579 is now server.py:5400
+- line 1229: `server.py:2627-2648` grown; old line 2627 is now server.py:5474
+- line 1235: `server.py:2180-2221` edited; old line 2181 is now server.py:4768
+- line 1256: `server.py:1331` edited; no unique match for its first lines: read the diff
+- line 1267: `server.py:1413-1445` edited; old line 1413 is now server.py:2857
+- line 1295: `server.py:1472-1522` edited; old line 1472 is now server.py:2916
+- line 1295: `server.py:152-157` edited; old line 152 is now server.py:287
+- line 1325: `server.py:1862` edited; no unique match for its first lines: read the diff
+- line 1328: `server.py:1279` edited; `notify_queue` is now defined at server.py:2474
+- line 1335: `server.py:1331` edited; no unique match for its first lines: read the diff
+- line 1338: `server.py:1379` edited; no unique match for its first lines: read the diff
+- line 1339: `server.py:1192` edited; no unique match for its first lines: read the diff
+- line 1342: `server.py:606-616` edited; old line 607 is now server.py:1225
+- line 1344: `server.py:1421` edited; no unique match for its first lines: read the diff
+- line 1347: `server.py:384-386` edited; `capacity` is no longer defined anywhere (removed or renamed)
+- line 1349: `server.py:204` edited; no unique match for its first lines: read the diff
+- line 1354: `accounts.py:12` edited; no unique match for its first lines: read the diff
+- line 1355: `server.py:1730-1731` edited; no unique match for its first lines: read the diff
+- line 1367: `web/app.js:4190-4196` edited; old line 4191 is now web/app.js:5771
+- line 1382: `server.py:2046-2093` edited; old line 2046 is now server.py:3998
+- line 1423: `server.py:1875-1876` edited; no unique match for its first lines: read the diff
+- line 1427: `server.py:2095-2119` grown; old line 2095 is now server.py:4077
+- line 1440: `server.py:1945-1951` edited; old line 1949 is now server.py:3759
+- line 1442: `server.py:1886-1904` edited; old line 1886 is now server.py:3661
+- line 1444: `server.py:1906-1911` edited; old line 1906 is now server.py:3695
+- line 1446: `server.py:1833-1863` edited; old line 1835 is now server.py:3597
+- line 1452: `server.py:1913-1961` edited; old line 1913 is now server.py:3772
+- line 1462: `server.py:1865-1876` edited; old line 1865 is now server.py:3636
+- line 1473: `web/app.js:944-948` grown; old line 944 is now web/app.js:1556
+- line 1488: `server.py:2388-2415` edited; old line 2392 is now server.py:5127
+- line 1525: `server.py:3013-3018` edited; old line 3016 is now server.py:5921
+- line 1536: `server.py:2997-3018` edited; old line 2997 is now server.py:5902
+- line 1545: `server.py:2686-2701` grown; old line 2686 is now server.py:5535
+- line 1622: `server.py:2715-2730` edited; old line 2715 is now server.py:5572
+- line 1647: `server.py:2748-2770` edited; old line 2748 is now server.py:5633
+- line 1649: `server.py:2784-2804` edited; old line 2784 is now server.py:5691
+- line 1658: `server.py:2938-2995` grown; old line 2938 is now server.py:5842
+- line 1678: `accounts.py:33-46` edited; old line 33 is now accounts.py:33
+- line 1682: `server.py:1135-1142` grown; old line 1135 is now server.py:2303
+- line 1699: `server.py:1587-1588` edited; no unique match for its first lines: read the diff
+- line 1705: `server.py:1594-1642` edited; old line 1594 is now server.py:3131
+- line 1728: `server.py:1614-1642` edited; old line 1614 is now server.py:3151
+- line 1740: `server.py:1644-1666` edited; old line 1644 is now server.py:3181
+- line 1740: `accounts.py:76-90` edited; old line 76 is now accounts.py:78
+- line 1766: `server.py:1688-1697` edited; old line 1688 is now server.py:3273
+- line 1774: `game.py:60-74` edited; old line 61 is now game.py:84
+- line 1802: `avatars.py:24-46` grown; old line 25 is now avatars.py:25
+- line 1859: `server.py:1725-1731` edited; old line 1725 is now server.py:3310
+- line 1859: `match_history.py:53-113` edited; old line 53 is now match_history.py:131
+- line 1900: `server.py:1733-1766` edited; old line 1734 is now server.py:3328
+- line 1943: `player_stats.py:188-220` edited; old line 189 is now player_stats.py:199
+- line 1962: `server.py:1768-1783` edited; old line 1768 is now server.py:3379
+- line 1962: `progression.py:333-356` edited; old line 333 is now progression.py:652
+- line 1986: `progression.py:282-307` edited; old line 283 is now progression.py:600
+- line 1988: `records.py:442-458` edited; old line 442 is now records.py:605
+- line 2014: `records.py:428-439` edited; old line 432 is now records.py:586
+- line 2018: `records.py:417-425` grown; old line 417 is now records.py:509
+- line 2031: `records.py:405-414` edited; old line 405 is now records.py:497
+- line 2044: `server.py:1524-1551` edited; old line 1524 is now server.py:2991
+- line 2045: `server.py:1553-1558` edited; old line 1553 is now server.py:3051
+- line 2047: `server.py:586-592` grown; old line 586 is now server.py:1189
+- line 2068: `server.py:1279-1300` edited; old line 1291 is now server.py:2488
+- line 2096: `server.py:1574-1592` edited; old line 1574 is now server.py:3111
+- line 2099: `server.py:1587-1588` edited; no unique match for its first lines: read the diff
+- line 2103: `server.py:3171-3180` edited; old line 3172 is now server.py:6084
+- line 2104: `server.py:3193-3206` grown; old line 3196 is now server.py:6109
+- line 2104: `cloudflare-sharing.ps1:47` gone; no unique match for its first lines: read the diff
+- line 2104: `README.md:103` edited; no unique match for its first lines: read the diff
+- line 2108: `server.py:1837` edited; no unique match for its first lines: read the diff
+- line 2134: `README.md:89` edited; no unique match for its first lines: read the diff
+
+## B-design-system.md: 672 carried, 186 stale
+
+- line 37: `style.css:5178` edited; no unique match for its first lines: read the diff
+- line 37: `style.css:5183-5185` edited; no unique match for its first lines: read the diff
+- line 53: `style.css:5184` edited; no unique match for its first lines: read the diff
+- line 93: `style.css:1863-1867` edited; no unique match for its first lines: read the diff
+- line 96: `style.css:3137-3144` edited; old line 3137 is now web/style.css:3955
+- line 100: `style.css:3752-3764` edited; no unique match for its first lines: read the diff
+- line 108: `style.css:5124` edited; no unique match for its first lines: read the diff
+- line 109: `style.css:5217` edited; no unique match for its first lines: read the diff
+- line 118: `style.css:924-929` edited; old line 924 is now web/style.css:1163
+- line 119: `style.css:972-979` edited; old line 973 is now web/style.css:1212
+- line 120: `style.css:5326-5346` edited; no unique match for its first lines: read the diff
+- line 120: `style.css:5622-5628` edited; no unique match for its first lines: read the diff
+- line 124: `style.css:5178-5324` edited; old line 5181 is now web/style.css:6278
+- line 126: `motion.js:5` edited; `reducedMotion` is no longer defined anywhere (removed or renamed)
+- line 136: `ui.js:202-212` edited; old line 203 is now web/ui.js:431
+- line 139: `style.css:4813-4816` edited; no unique match for its first lines: read the diff
+- line 141: `ui.js:246-253` edited; old line 249 is now web/ui.js:482
+- line 149: `index.html:36-60` edited; no unique match for its first lines: read the diff
+- line 150: `style.css:5184` edited; no unique match for its first lines: read the diff
+- line 161: `style.css:2808` edited; no unique match for its first lines: read the diff
+- line 162: `style.css:3093` edited; no unique match for its first lines: read the diff
+- line 196: `style.css:215` edited; no unique match for its first lines: read the diff
+- line 196: `style.css:292` edited; no unique match for its first lines: read the diff
+- line 197: `style.css:362-367` edited; old line 363 is now web/style.css:479
+- line 206: `style.css:124-131` grown; old line 125 is now web/style.css:211
+- line 207: `style.css:124-131` grown; old line 125 is now web/style.css:211
+- line 268: `app.js:1101-1113` edited; no unique match for its first lines: read the diff
+- line 288: `style.css:5568` edited; no unique match for its first lines: read the diff
+- line 312: `style.css:146-155` edited; old line 146 is now web/style.css:234
+- line 320: `style.css:2422-2431` edited; no unique match for its first lines: read the diff
+- line 321: `style.css:2432-2451` edited; old line 2437 is now web/style.css:2821
+- line 322: `style.css:2461-2475` edited; old line 2461 is now web/style.css:2848
+- line 323: `style.css:2466-2480` edited; old line 2466 is now web/style.css:2854
+- line 324: `style.css:2430` edited; no unique match for its first lines: read the diff
+- line 334: `style.css:5184` edited; no unique match for its first lines: read the diff
+- line 359: `app.js:4148-4152` edited; old line 4149 is now web/app.js:5705
+- line 359: `ui.js:471-483` edited; old line 473 is now web/ui.js:773
+- line 375: `style.css:2585-2586` edited; no unique match for its first lines: read the diff
+- line 376: `style.css:3302-3305` edited; old line 3302 is now web/style.css:8005
+- line 377: `style.css:3844-3845` edited; no unique match for its first lines: read the diff
+- line 436: `style.css:633-640` edited; old line 635 is now web/style.css:838
+- line 438: `style.css:2570-2589` edited; old line 2576 is now web/style.css:3068
+- line 439: `style.css:4069-4075` edited; old line 4069 is now web/style.css:5041
+- line 472: `ui.js:67-88` edited; old line 67 is now web/ui.js:231
+- line 472: `style.css:585-614` edited; old line 594 is now web/style.css:796
+- line 473: `ui.js:130-140` edited; old line 130 is now web/ui.js:306
+- line 473: `ui.js:490-494` edited; old line 491 is now web/ui.js:791
+- line 473: `style.css:633-640` edited; old line 635 is now web/style.css:838
+- line 479: `ui.js:67-83` edited; old line 67 is now web/ui.js:231
+- line 500: `style.css:585-614` edited; old line 594 is now web/style.css:796
+- line 521: `style.css:633-640` edited; old line 635 is now web/style.css:838
+- line 539: `style.css:1962-2018` edited; old line 1965 is now web/style.css:2279
+- line 542: `style.css:3297-3313` edited; old line 3302 is now web/style.css:8005
+- line 543: `style.css:3840-3867` edited; no unique match for its first lines: read the diff
+- line 548: `style.css:5525-5539` edited; old line 5528 is now web/style.css:6814
+- line 549: `style.css:5572-5583` edited; old line 5575 is now web/style.css:6871
+- line 555: `index.html:36-60` edited; no unique match for its first lines: read the diff
+- line 580: `style.css:590-591` edited; no unique match for its first lines: read the diff
+- line 580: `style.css:638-639` edited; no unique match for its first lines: read the diff
+- line 582: `style.css:608-610` edited; no unique match for its first lines: read the diff
+- line 584: `style.css:1368-1370` edited; no unique match for its first lines: read the diff
+- line 585: `style.css:1984-1992` edited; no unique match for its first lines: read the diff
+- line 586: `style.css:2578` edited; no unique match for its first lines: read the diff
+- line 587: `style.css:822` edited; no unique match for its first lines: read the diff
+- line 624: `app.js:1110` edited; no unique match for its first lines: read the diff
+- line 625: `app.js:1094-1098` edited; no unique match for its first lines: read the diff
+- line 631: `style.css:643-657` edited; old line 644 is now web/style.css:867
+- line 669: `ui.js:133-137` edited; old line 133 is now web/ui.js:309
+- line 669: `ui.js:492-493` edited; old line 493 is now web/ui.js:793
+- line 686: `ui.js:137` edited; no unique match for its first lines: read the diff
+- line 687: `app.js:393-397` edited; no unique match for its first lines: read the diff
+- line 691: `style.css:5330-5337` edited; no unique match for its first lines: read the diff
+- line 699: `style.css:585-599` edited; old line 594 is now web/style.css:796
+- line 701: `style.css:608-610` edited; no unique match for its first lines: read the diff
+- line 705: `style.css:633-640` edited; old line 635 is now web/style.css:838
+- line 707: `style.css:622-626` edited; old line 625 is now web/style.css:828
+- line 715: `ui.js:67-83` edited; old line 67 is now web/ui.js:231
+- line 721: `ui.js:129-140` edited; old line 129 is now web/ui.js:305
+- line 723: `ui.js:490-494` edited; old line 491 is now web/ui.js:791
+- line 744: `style.css:2429-2436` edited; no unique match for its first lines: read the diff
+- line 746: `style.css:3230-3231` edited; no unique match for its first lines: read the diff
+- line 763: `style.css:5631-5632` edited; old line 5632 is now web/style.css:6934
+- line 766: `style.css:967-987` edited; old line 973 is now web/style.css:1212
+- line 776: `style.css:475-572` grown; no unique match for its first lines: read the diff
+- line 778: `ui.js:255-309` edited; old line 255 is now web/ui.js:492
+- line 799: `app.js:415-429` edited; old line 419 is now web/app.js:789
+- line 804: `app.js:416` edited; no unique match for its first lines: read the diff
+- line 806: `app.js:459-461` edited; old line 459 is now web/app.js:831
+- line 811: `ui.js:490-494` edited; old line 491 is now web/ui.js:791
+- line 811: `style.css:771-823` edited; old line 775 is now web/style.css:999
+- line 829: `ui.js:489` edited; `LOGO_CLUB` is now defined at web/ui.js:789
+- line 833: `style.css:950-987` edited; no unique match for its first lines: read the diff
+- line 859: `style.css:4780-4797` grown; no unique match for its first lines: read the diff
+- line 916: `style.css:972-979` edited; old line 973 is now web/style.css:1212
+- line 920: `app.js:2867` edited; no unique match for its first lines: read the diff
+- line 921: `app.js:3355` edited; no unique match for its first lines: read the diff
+- line 938: `style.css:134-155` edited; old line 138 is now web/style.css:226
+- line 949: `app.js:1118-1121` edited; old line 1120 is now web/app.js:1886
+- line 951: `app.js:1904` edited; `group` is now defined at web/app.js:3036
+- line 961: `style.css:972-979` edited; old line 973 is now web/style.css:1212
+- line 965: `style.css:1615-1631` edited; old line 1619 is now web/style.css:1878
+- line 1003: `style.css:909-913` edited; old line 909 is now web/style.css:1139
+- line 1004: `style.css:914-917` edited; old line 914 is now web/style.css:1145
+- line 1006: `style.css:924-929` edited; old line 924 is now web/style.css:1163
+- line 1007: `style.css:3172-3184` edited; old line 3174 is now web/style.css:4023
+- line 1016: `app.js:1113` edited; no unique match for its first lines: read the diff
+- line 1032: `app.js:1272` edited; old line 1272 is now web/app.js:2364
+- line 1042: `app.js:393-397` edited; no unique match for its first lines: read the diff
+- line 1044: `app.js:399-405` grown; old line 401 is now web/app.js:771
+- line 1065: `app.js:1039` edited; no unique match for its first lines: read the diff
+- line 1065: `style.css:3751-3767` edited; no unique match for its first lines: read the diff
+- line 1065: `app.js:1027-1044` edited; no unique match for its first lines: read the diff
+- line 1066: `style.css:5117-5144` edited; old line 5119 is now web/style.css:6212
+- line 1091: `app.js:801-802` edited; old line 801 is now web/app.js:1261
+- line 1092: `app.js:789` edited; no unique match for its first lines: read the diff
+- line 1093: `style.css:5015-5054` edited; old line 5015 is now web/style.css:6034
+- line 1093: `app.js:790-799` edited; old line 790 is now web/app.js:1248
+- line 1094: `app.js:794-798` edited; old line 796 is now web/app.js:1256
+- line 1095: `style.css:2799-2832` edited; old line 2799 is now web/style.css:3624
+- line 1122: `ui.js:243-253` edited; old line 243 is now web/ui.js:476
+- line 1126: `app.js:1290-1309` edited; old line 1290 is now web/app.js:2373
+- line 1130: `style.css:3213-3217` edited; no unique match for its first lines: read the diff
+- line 1131: `style.css:3218-3236` edited; no unique match for its first lines: read the diff
+- line 1132: `style.css:3237-3239` edited; no unique match for its first lines: read the diff
+- line 1132: `app.js:1314` edited; no unique match for its first lines: read the diff
+- line 1133: `style.css:3240-3251` edited; no unique match for its first lines: read the diff
+- line 1134: `style.css:3252-3260` edited; no unique match for its first lines: read the diff
+- line 1135: `style.css:3261-3265` edited; no unique match for its first lines: read the diff
+- line 1135: `app.js:1314` edited; no unique match for its first lines: read the diff
+- line 1205: `ui.js:207-211` edited; old line 207 is now web/app.js:1894 (another file)
+- line 1205: `ui.js:164-169` edited; old line 165 is now web/ui.js:376
+- line 1261: `style.css:967-983` edited; old line 973 is now web/style.css:1212
+- line 1265: `style.css:5631` edited; no unique match for its first lines: read the diff
+- line 1272: `style.css:2811` edited; no unique match for its first lines: read the diff
+- line 1283: `app.js:335-374` grown; old line 336 is now web/app.js:571
+- line 1309: `style.css:5330-5337` edited; no unique match for its first lines: read the diff
+- line 1311: `style.css:5622-5628` edited; no unique match for its first lines: read the diff
+- line 1315: `motion.js:5` edited; `reducedMotion` is no longer defined anywhere (removed or renamed)
+- line 1323: `ui.js:162-171` edited; old line 162 is now web/ui.js:373
+- line 1332: `ui.js:207` edited; old line 207 is now web/app.js:1894 (another file)
+- line 1337: `ui.js:202-212` edited; old line 203 is now web/ui.js:431
+- line 1342: `style.css:529-541` grown; old line 529 is now web/style.css:667
+- line 1345: `style.css:146-155` edited; old line 146 is now web/style.css:234
+- line 1349: `style.css:2406-2512` edited; old line 2407 is now web/style.css:2785
+- line 1352: `style.css:5645-5666` edited; old line 5645 is now web/style.css:6952
+- line 1354: `app.js:1323-1329` edited; old line 1323 is now web/app.js:2411
+- line 1358: `ui.js:143-161` edited; old line 144 is now web/ui.js:342
+- line 1359: `ui.js:213-215` edited; old line 213 is now web/ui.js:443
+- line 1359: `ui.js:229-241` grown; old line 229 is now web/ui.js:459
+- line 1581: `board.js:18-32` grown; old line 19 is now web/board.js:19
+- line 1581: `app.js:3300` edited; no unique match for its first lines: read the diff
+- line 1600: `style.css:2423` edited; no unique match for its first lines: read the diff
+- line 1601: `style.css:2440` edited; no unique match for its first lines: read the diff
+- line 1602: `style.css:2454` edited; no unique match for its first lines: read the diff
+- line 1603: `style.css:2433` edited; no unique match for its first lines: read the diff
+- line 1604: `style.css:2443` edited; no unique match for its first lines: read the diff
+- line 1605: `style.css:2457` edited; no unique match for its first lines: read the diff
+- line 1606: `style.css:2462` edited; no unique match for its first lines: read the diff
+- line 1607: `style.css:2472` edited; no unique match for its first lines: read the diff
+- line 1608: `style.css:2482` edited; no unique match for its first lines: read the diff
+- line 1609: `style.css:2467` edited; no unique match for its first lines: read the diff
+- line 1610: `style.css:2477` edited; no unique match for its first lines: read the diff
+- line 1611: `style.css:2485` edited; no unique match for its first lines: read the diff
+- line 1612: `style.css:2493` edited; no unique match for its first lines: read the diff
+- line 1613: `style.css:2499` edited; no unique match for its first lines: read the diff
+- line 1614: `style.css:2502` edited; no unique match for its first lines: read the diff
+- line 1615: `style.css:2505` edited; no unique match for its first lines: read the diff
+- line 1616: `style.css:2508` edited; no unique match for its first lines: read the diff
+- line 1617: `style.css:2511` edited; no unique match for its first lines: read the diff
+- line 1623: `index.html:13-14` edited; no unique match for its first lines: read the diff
+- line 1625: `app.js:1247` edited; old line 1247 is now web/app.js:2165
+- line 1626: `app.js:1248` edited; old line 1248 is now web/app.js:2166
+- line 1627: `app.js:1249` edited; no unique match for its first lines: read the diff
+- line 1649: `board.js:1408` edited; no unique match for its first lines: read the diff
+- line 1649: `board.js:1438` edited; no unique match for its first lines: read the diff
+- line 1649: `board.js:1463` edited; no unique match for its first lines: read the diff
+- line 1649: `app.js:1342` edited; no unique match for its first lines: read the diff
+- line 1661: `app.js:1284` edited; no unique match for its first lines: read the diff
+- line 1707: `style.css:4818-4853` edited; old line 4819 is now web/style.css:5836
+- line 1707: `ui.js:311-465` edited; old line 312 is now web/ui.js:557
+- line 1725: `app.js:1284` edited; no unique match for its first lines: read the diff
+- line 1736: `style.css:1720-2943` edited; old line 1720 is now web/style.css:2014
+- line 1736: `style.css:3089-3209` edited; old line 3101 is now web/style.css:3919
+- line 1736: `style.css:3414-4397` edited; old line 3414 is now web/style.css:4311
+- line 1737: `style.css:1290-1563` edited; old line 1290 is now web/style.css:1534
+- line 1739: `ui.js:142-241` edited; old line 142 is now web/ui.js:340
+
+## C1-table-rendering.md: 331 carried, 103 stale
+
+- line 3: `web/board.js:1-1921` edited; old line 2 is now web/board.js:2
+- line 19: `style.css:5183-5185` edited; no unique match for its first lines: read the diff
+- line 20: `style.css:5178` edited; no unique match for its first lines: read the diff
+- line 42: `style.css:633-640` edited; old line 635 is now web/style.css:838
+- line 63: `board.js:389-451` grown; old line 389 is now web/board.js:633
+- line 154: `style.css:1863-1876` edited; old line 1874 is now web/style.css:2184
+- line 155: `style.css:1863-1870` edited; no unique match for its first lines: read the diff
+- line 156: `style.css:5204-5210` edited; old line 5208 is now web/style.css:2184
+- line 224: `board.js:556` edited; no unique match for its first lines: read the diff
+- line 298: `board.js:1321-1331` edited; old line 1321 is now web/board.js:2163
+- line 304: `style.css:5212-5282` edited; old line 5219 is now web/style.css:6317
+- line 346: `style.css:3093` edited; no unique match for its first lines: read the diff
+- line 374: `board.js:348-358` edited; old line 350 is now web/board.js:502
+- line 393: `board.js:352` edited; no unique match for its first lines: read the diff
+- line 394: `board.js:348` edited; `faceHtml` is now defined at web/board.js:500
+- line 394: `board.js:354` edited; `ripped` is now defined at web/board.js:513
+- line 395: `board.js:352` edited; no unique match for its first lines: read the diff
+- line 397: `style.css:2398-2431` edited; old line 2407 is now web/style.css:2785
+- line 397: `style.css:2570-2589` edited; old line 2576 is now web/style.css:3068
+- line 410: `style.css:5656-5666` edited; no unique match for its first lines: read the diff
+- line 427: `style.css:2422-2431` edited; no unique match for its first lines: read the diff
+- line 427: `style.css:2439-2441` edited; old line 2439 is now web/style.css:2823
+- line 427: `style.css:2453-2455` edited; old line 2453 is now web/style.css:2836
+- line 428: `style.css:2432-2436` edited; no unique match for its first lines: read the diff
+- line 428: `style.css:2442-2451` edited; old line 2442 is now web/style.css:2829
+- line 428: `style.css:2456-2458` edited; old line 2456 is now web/style.css:2841
+- line 432: `style.css:2461-2486` edited; old line 2461 is now web/style.css:2848
+- line 439: `style.css:2487-2569` edited; old line 2487 is now web/style.css:2882
+- line 506: `style.css:2362-2367` grown; no unique match for its first lines: read the diff
+- line 512: `style.css:2707-2720` edited; old line 2707 is now web/style.css:3380
+- line 513: `style.css:2710-2714` edited; old line 2710 is now web/style.css:3385
+- line 515: `style.css:2733-2745` edited; old line 2736 is now web/style.css:3409
+- line 517: `style.css:4813-4816` edited; no unique match for its first lines: read the diff
+- line 519: `board.js:528-558` edited; old line 528 is now web/board.js:815
+- line 535: `server.py:785-878` edited; old line 785 is now server.py:1524
+- line 543: `board.js:510-527` edited; old line 514 is now web/board.js:793
+- line 559: `board.js:528-558` edited; old line 528 is now web/board.js:815
+- line 573: `app.js:2456-2458` grown; old line 2458 is now web/app.js:3578
+- line 664: `motion.js:194-208` grown; old line 194 is now web/motion.js:211
+- line 680: `motion.js:236-301` edited; old line 236 is now web/motion.js:254
+- line 713: `board.js:614-729` edited; old line 614 is now web/board.js:1312
+- line 763: `game.py:434-441` edited; old line 435 is now game.py:808
+- line 784: `board.js:732-756` edited; old line 734 is now web/board.js:1440
+- line 790: `board.js:585-612` edited; old line 585 is now web/board.js:1274
+- line 812: `style.css:5326-5346` edited; no unique match for its first lines: read the diff
+- line 816: `board.js:1004-1179` edited; old line 1008 is now web/board.js:1769
+- line 832: `board.js:1088` edited; no unique match for its first lines: read the diff
+- line 834: `ui.js:130-141` edited; old line 130 is now web/ui.js:306
+- line 862: `board.js:1057-1064` edited; old line 1057 is now web/board.js:1823
+- line 888: `board.js:1081-1097` edited; old line 1081 is now web/board.js:1849
+- line 890: `server.py:752-759` edited; old line 752 is now server.py:1463
+- line 898: `style.css:1962-2018` edited; old line 1965 is now web/style.css:2279
+- line 932: `app.js:3672-3678` edited; old line 3673 is now web/app.js:5084
+- line 950: `board.js:18-32` grown; old line 19 is now web/board.js:19
+- line 969: `board.js:35-68` grown; old line 37 is now web/board.js:46
+- line 992: `board.js:70-81` grown; old line 71 is now web/board.js:84
+- line 1011: `board.js:844-861` grown; old line 844 is now web/board.js:1550
+- line 1023: `board.js:863-916` edited; old line 863 is now web/board.js:1570
+- line 1046: `app.js:3282-3300` edited; old line 3283 is now web/app.js:4651
+- line 1057: `style.css:134-155` edited; old line 138 is now web/style.css:226
+- line 1077: `style.css:362-367` edited; old line 363 is now web/style.css:479
+- line 1083: `style.css:215` edited; no unique match for its first lines: read the diff
+- line 1083: `style.css:292` edited; no unique match for its first lines: read the diff
+- line 1089: `board.js:1181-1228` edited; old line 1182 is now web/board.js:1960
+- line 1117: `board.js:1183-1186` edited; old line 1185 is now web/board.js:1967
+- line 1119: `board.js:1289-1320` edited; old line 1289 is now web/board.js:2122
+- line 1119: `style.css:2748-2798` grown; old line 2750 is now web/style.css:3424
+- line 1200: `app.js:59-126` edited; `emoteNames` is no longer defined anywhere (removed or renamed)
+- line 1200: `server.py:2374-2382` edited; old line 2374 is now server.py:5084
+- line 1214: `board.js:1434-1439` edited; old line 1434 is now web/board.js:2365
+- line 1223: `board.js:1354-1400` edited; old line 1354 is now web/board.js:2230
+- line 1255: `board.js:1446-1468` edited; old line 1446 is now web/board.js:2377
+- line 1287: `board.js:1392-1432` edited; old line 1392 is now web/board.js:2270
+- line 1287: `style.css:3089-3209` edited; old line 3101 is now web/style.css:3919
+- line 1289: `app.js:3707-3727` edited; old line 3708 is now web/app.js:5138
+- line 1303: `app.js:3711-3722` edited; old line 3711 is now web/app.js:5145
+- line 1309: `board.js:1701-1829` edited; old line 1701 is now web/board.js:3427
+- line 1316: `board.js:1693-1700` grown; old line 1693 is now web/board.js:2666
+- line 1365: `board.js:1832-1849` edited; old line 1832 is now web/board.js:3632
+- line 1382: `app.js:3703-3706` grown; old line 3703 is now web/app.js:5131
+- line 1384: `server.py:721-724` grown; old line 721 is now server.py:1418
+- line 1403: `style.css:5179-5182` edited; old line 5181 is now web/style.css:6278
+- line 1408: `board.js:1635-1640` edited; old line 1636 is now web/board.js:2609
+- line 1408: `ui.js:317-327` grown; old line 317 is now web/ui.js:562
+- line 1410: `board.js:1633-1650` edited; old line 1634 is now web/board.js:2608
+- line 1410: `style.css:3833-3960` edited; old line 3838 is now web/style.css:4780
+- line 1410: `style.css:4069-4075` edited; old line 4069 is now web/style.css:5041
+- line 1448: `style.css:643-657` edited; old line 644 is now web/style.css:867
+- line 1452: `board.js:1774-1785` edited; old line 1774 is now web/board.js:3523
+- line 1452: `style.css:4313-4385` edited; old line 4315 is now web/style.css:5310
+- line 1463: `board.js:1786-1819` edited; old line 1786 is now web/board.js:3544
+- line 1463: `style.css:3786-3817` edited; old line 3789 is now web/style.css:4683
+- line 1487: `style.css:3998-4058` grown; old line 3998 is now web/style.css:4953
+- line 1497: `board.js:1384-1391` edited; old line 1384 is now web/board.js:2261
+- line 1499: `board.js:1490-1630` edited; old line 1490 is now web/board.js:2443
+- line 1499: `style.css:4077-4311` grown; old line 4079 is now web/style.css:5072
+- line 1511: `app.js:3698-3702` grown; old line 3698 is now web/app.js:5125
+- line 1563: `board.js:1857-1872` edited; old line 1858 is now web/board.js:3658
+- line 1567: `board.js:1885-1920` edited; old line 1885 is now web/board.js:3689
+- line 1578: `app.js:3940-3945` edited; no unique match for its first lines: read the diff
+- line 1678: `board.js:384-487` grown; old line 385 is now web/board.js:629
+- line 1696: `board.js:561-583` grown; old line 561 is now web/board.js:1050
+- line 1765: `ui.js:67-83` edited; old line 67 is now web/ui.js:231
+
+## C2-table-interaction.md: 254 carried, 97 stale
+
+- line 9: `board.js:556` edited; no unique match for its first lines: read the diff
+- line 11: `board.js:384-451` grown; old line 385 is now web/board.js:629
+- line 12: `style.css:2362-2367` grown; no unique match for its first lines: read the diff
+- line 32: `board.js:91-113` grown; old line 100 is now web/board.js:117
+- line 77: `server.py:826-845` edited; old line 826 is now server.py:1605
+- line 81: `game.py:306-312` grown; old line 307 is now game.py:480
+- line 96: `server.py:828-845` edited; old line 829 is now server.py:1608
+- line 96: `game.py:452-462` edited; old line 456 is now game.py:829
+- line 96: `game.py:336-347` edited; old line 336 is now game.py:518
+- line 100: `board.js:1924-1957` edited; old line 1924 is now web/board.js:3731
+- line 164: `game.py:464-475` edited; old line 464 is now game.py:842
+- line 164: `server.py:989-996` edited; old line 989 is now server.py:2093
+- line 165: `game.py:468-472` edited; old line 468 is now game.py:846
+- line 167: `server.py:863` edited; no unique match for its first lines: read the diff
+- line 195: `style.css:5178` edited; no unique match for its first lines: read the diff
+- line 209: `app.js:3953-3956` grown; old line 3954 is now web/app.js:5437
+- line 221: `board.js:1885-1920` edited; old line 1885 is now web/board.js:3689
+- line 221: `app.js:3940-3952` edited; old line 3949 is now web/app.js:5425
+- line 289: `board.js:2431-2443` edited; old line 2431 is now web/board.js:4247
+- line 328: `board.js:2465-2480` grown; old line 2465 is now web/board.js:4282
+- line 328: `style.css:2733-2745` edited; old line 2736 is now web/style.css:3409
+- line 330: `style.css:4813-4816` edited; no unique match for its first lines: read the diff
+- line 332: `board.js:2535-2585` grown; old line 2535 is now web/board.js:4354
+- line 366: `board.js:2081-2085` edited; old line 2083 is now web/board.js:3893
+- line 434: `board.js:2597-2639` grown; old line 2597 is now web/board.js:4422
+- line 466: `board.js:1972-1982` grown; old line 1972 is now web/board.js:3780
+- line 505: `board.js:2063-2110` edited; old line 2063 is now web/board.js:3873
+- line 526: `style.css:2668-2726` edited; old line 2668 is now web/style.css:3341
+- line 537: `style.css:5326-5337` edited; no unique match for its first lines: read the diff
+- line 537: `style.css:4812-4816` edited; no unique match for its first lines: read the diff
+- line 543: `app.js:2623-2661` grown; old line 2623 is now web/app.js:3848
+- line 543: `server.py:160-170` edited; old line 163 is now server.py:299
+- line 543: `server.py:2347-2359` edited; old line 2347 is now server.py:5001
+- line 600: `app.js:300-323` edited; old line 303 is now web/app.js:510
+- line 605: `server.py:898-899` edited; old line 899 is now server.py:1969
+- line 610: `game.py:226-584` edited; old line 226 is now game.py:391
+- line 610: `server.py:881-889` edited; old line 887 is now server.py:1693
+- line 616: `app.js:2450-2470` grown; old line 2451 is now web/app.js:3564
+- line 643: `app.js:2397-2449` grown; old line 2397 is now web/app.js:3508
+- line 666: `board.js:2160-2202` grown; old line 2160 is now web/board.js:3971
+- line 704: `server.py:1046-1072` grown; old line 1046 is now server.py:2168
+- line 704: `server.py:2336-2345` edited; old line 2336 is now server.py:4990
+- line 706: `board.js:1073-1144` edited; old line 1073 is now web/board.js:1841
+- line 714: `server.py:711` edited; no unique match for its first lines: read the diff
+- line 726: `board.js:1693-1700` grown; old line 1693 is now web/board.js:2666
+- line 776: `board.js:2644-2658` edited; old line 2646 is now web/board.js:4478
+- line 802: `board.js:2737-2757` edited; old line 2740 is now web/board.js:4572
+- line 849: `app.js:2552-2557` grown; old line 2552 is now web/app.js:3679
+- line 849: `app.js:386-398` edited; old line 386 is now web/app.js:629
+- line 856: `app.js:2512-2551` edited; old line 2512 is now web/app.js:3639
+- line 867: `board.js:2834-2869` edited; old line 2834 is now web/board.js:4690
+- line 890: `game.py:60-74` edited; old line 61 is now game.py:84
+- line 892: `app.js:3282-3301` edited; old line 3283 is now web/app.js:4651
+- line 894: `board.js:18-32` grown; old line 19 is now web/board.js:19
+- line 901: `server.py:872` edited; no unique match for its first lines: read the diff
+- line 905: `style.css:134-155` edited; old line 138 is now web/style.css:226
+- line 907: `board.js:2819-2824` edited; old line 2819 is now web/board.js:4651
+- line 907: `board.js:35-68` grown; old line 37 is now web/board.js:46
+- line 922: `style.css:5631-5633` edited; old line 5632 is now web/style.css:6934
+- line 926: `scoring.py:226-300` edited; old line 226 is now scoring.py:361
+- line 929: `app.js:3267-3272` edited; old line 3267 is now web/app.js:4629
+- line 929: `board.js:354` edited; `ripped` is now defined at web/board.js:513
+- line 931: `app.js:3244-3266` edited; old line 3245 is now web/app.js:4598
+- line 966: `scoring.py:303-354` edited; old line 303 is now scoring.py:447
+- line 991: `board.js:844-872` grown; old line 844 is now web/board.js:1550
+- line 991: `board.js:70-81` grown; old line 71 is now web/board.js:84
+- line 997: `server.py:955-973` edited; old line 955 is now server.py:2043
+- line 1002: `app.js:2574-2586` edited; old line 2574 is now web/app.js:3760
+- line 1008: `app.js:2559-2572` edited; old line 2562 is now web/app.js:3690
+- line 1011: `app.js:2591-2616` edited; old line 2591 is now web/app.js:3817
+- line 1025: `app.js:1600-1621` edited; old line 1600 is now web/app.js:2728
+- line 1041: `app.js:1518-1524` edited; old line 1518 is now web/app.js:2623
+- line 1046: `app.js:1125-1150` edited; old line 1127 is now web/app.js:1894
+- line 1046: `app.js:1259-1269` edited; old line 1259 is now web/app.js:2270
+- line 1052: `app.js:3918-3930` edited; old line 3919 is now web/app.js:5391
+- line 1060: `app.js:2298-2324` edited; old line 2298 is now web/app.js:3400
+- line 1080: `app.js:2236-2282` edited; old line 2236 is now web/app.js:3333
+- line 1093: `app.js:3577` edited; no unique match for its first lines: read the diff
+- line 1095: `server.py:2489-2544` grown; old line 2489 is now server.py:5281
+- line 1101: `server.py:2608-2648` grown; old line 2608 is now server.py:5455
+- line 1103: `server.py:2581-2586` grown; old line 2584 is now server.py:5417
+- line 1119: `app.js:97-140` edited; old line 97 is now web/app.js:196
+- line 1119: `app.js:3707-3728` edited; old line 3708 is now web/app.js:5138
+- line 1119: `app.js:3961-3970` grown; old line 3962 is now web/app.js:5446
+- line 1125: `app.js:59-73` grown; `emoteNames` is no longer defined anywhere (removed or renamed)
+- line 1145: `ui.js:243-253` edited; old line 243 is now web/ui.js:476
+- line 1154: `ui.js:317-327` grown; old line 317 is now web/ui.js:562
+- line 1186: `board.js:1633-1639` edited; old line 1634 is now web/board.js:2608
+- line 1198: `style.css:2355-2367` grown; old line 2359 is now web/style.css:2675
+- line 1202: `board.js:653` edited; no unique match for its first lines: read the diff
+- line 1204: `board.js:1693-1700` grown; old line 1693 is now web/board.js:2666
+- line 1208: `game.py:236-238` edited; old line 236 is now game.py:402
+- line 1216: `app.js:2299-2322` edited; old line 2299 is now web/app.js:3401
+- line 1217: `ui.js:255-309` edited; old line 255 is now web/ui.js:492
+- line 1219: `style.css:4812-4816` edited; no unique match for its first lines: read the diff
+- line 1221: `board.js:1711-1724` edited; old line 1711 is now web/board.js:3439
+- line 1231: `app.js:1509-1586` edited; old line 1509 is now web/app.js:2611
+
+## D1-screens-home-setup.md: 373 carried, 179 stale
+
+- line 10: `ui.js:67-88` edited; old line 67 is now web/ui.js:231
+- line 20: `app.js:1084` edited; no unique match for its first lines: read the diff
+- line 25: `app.js:1064` edited; `signInTip` is no longer defined anywhere (removed or renamed)
+- line 28: `app.js:1270` edited; old line 1270 is now web/app.js:2361
+- line 30: `app.js:1353` edited; `emotesSheet` is no longer defined anywhere (removed or renamed)
+- line 31: `app.js:1237` edited; `notificationsPage` is now defined at web/app.js:2230
+- line 37: `app.js:1988` edited; `spectatePage` is no longer defined anywhere (removed or renamed)
+- line 50: `app.js:5-21` grown; old line 5 is now web/app.js:5
+- line 55: `game.py:60-74` edited; old line 61 is now game.py:84
+- line 58: `server.py:1135-1142` grown; old line 1135 is now server.py:2303
+- line 83: `app.js:33-47` edited; old line 35 is now web/app.js:39
+- line 85: `game.py:60-74` edited; old line 61 is now game.py:84
+- line 101: `app.js:844` edited; no unique match for its first lines: read the diff
+- line 103: `app.js:48-56` edited; `POPULAR_RULES` is no longer defined anywhere (removed or renamed)
+- line 110: `match_settings.py:5-13` edited; old line 5 is now match_settings.py:5
+- line 112: `app.js:59-80` edited; `emoteNames` is no longer defined anywhere (removed or renamed)
+- line 130: `app.js:75` edited; `TEXT_EMOTES` is now defined at web/app.js:117
+- line 131: `app.js:76` edited; `FACE_EMOTES` is now defined at web/app.js:122
+- line 133: `server.py:68-70` edited; `Emote` is no longer defined anywhere (removed or renamed)
+- line 140: `app.js:1514-1517` grown; old line 1515 is now web/app.js:2617
+- line 144: `ui.js:164-171` edited; old line 165 is now web/ui.js:376
+- line 145: `ui.js:143-161` edited; old line 144 is now web/ui.js:342
+- line 159: `app.js:163-189` edited; old line 163 is now web/app.js:345
+- line 162: `app.js:841-846` edited; old line 841 is now web/app.js:1349
+- line 170: `app.js:82-87` edited; old line 82 is now web/app.js:128
+- line 172: `ui.js:159-160` edited; old line 159 is now web/ui.js:370
+- line 176: `board.js:1402-1422` edited; old line 1402 is now web/board.js:2310
+- line 180: `board.js:1398` edited; no unique match for its first lines: read the diff
+- line 180: `style.css:3089-3103` edited; old line 3101 is now web/style.css:3919
+- line 180: `style.css:3137-3144` edited; old line 3137 is now web/style.css:3955
+- line 182: `style.css:3131-3160` edited; old line 3135 is now web/style.css:3953
+- line 184: `style.css:3163-3193` edited; old line 3174 is now web/style.css:4023
+- line 184: `board.js:1424-1432` edited; old line 1427 is now web/board.js:2337
+- line 188: `app.js:129-140` edited; old line 129 is now web/app.js:243
+- line 188: `app.js:3724-3728` grown; old line 3727 is now web/app.js:5164
+- line 192: `server.py:2367-2370` edited; old line 2367 is now server.py:5069
+- line 193: `server.py:2361-2385` edited; old line 2361 is now server.py:5063
+- line 194: `server.py:2371-2382` edited; old line 2371 is now server.py:5081
+- line 195: `app.js:3961-3970` grown; old line 3962 is now web/app.js:5446
+- line 197: `app.js:88-128` edited; old line 93 is now web/app.js:192
+- line 207: `app.js:3711-3723` edited; old line 3711 is now web/app.js:5145
+- line 250: `app.js:300-323` edited; old line 303 is now web/app.js:510
+- line 264: `app.js:334-385` grown; old line 334 is now web/app.js:569
+- line 266: `app.js:340-358` grown; old line 340 is now web/app.js:575
+- line 275: `app.js:386-414` edited; old line 386 is now web/app.js:629
+- line 275: `style.css:4398-4627` grown; no unique match for its first lines: read the diff
+- line 301: `app.js:415-417` edited; `topbar` is no longer defined anywhere (removed or renamed)
+- line 302: `app.js:423-426` edited; old line 424 is now web/app.js:794
+- line 303: `app.js:427-429` edited; `subHeader` is now defined at web/app.js:799
+- line 316: `app.js:459-461` edited; old line 459 is now web/app.js:831
+- line 318: `style.css:950-990` edited; no unique match for its first lines: read the diff
+- line 326: `app.js:464-478` grown; old line 473 is now web/app.js:847
+- line 338: `app.js:923-961` edited; old line 923 is now web/app.js:1508
+- line 338: `app.js:4187-4196` edited; old line 4187 is now web/app.js:5767
+- line 342: `server.py:2046-2093` edited; old line 2046 is now server.py:3998
+- line 351: `server.py:1865-1876` edited; old line 1865 is now server.py:3636
+- line 356: `server.py:2052-2056` grown; old line 2053 is now server.py:4017
+- line 356: `server.py:2049-2051` edited; no unique match for its first lines: read the diff
+- line 358: `app.js:934-956` edited; old line 934 is now web/app.js:1532
+- line 373: `app.js:1116` edited; no unique match for its first lines: read the diff
+- line 373: `app.js:3824` edited; no unique match for its first lines: read the diff
+- line 377: `app.js:486-513` edited; old line 488 is now web/app.js:863
+- line 388: `app.js:787-803` edited; old line 787 is now web/app.js:1234
+- line 397: `server.py:1873-1874` edited; no unique match for its first lines: read the diff
+- line 403: `server.py:1861-1862` edited; old line 1861 is now server.py:3626
+- line 405: `style.css:4956-5073` edited; old line 4961 is now web/style.css:5980
+- line 437: `board.js:1322-1331` edited; old line 1328 is now web/board.js:2170
+- line 449: `app.js:804-813` edited; `joinQueue` is now defined at web/app.js:1265
+- line 449: `app.js:3729-3740` edited; old line 3729 is now web/app.js:5166
+- line 452: `app.js:3747-3773` edited; old line 3747 is now web/app.js:5206
+- line 453: `app.js:826-840` edited; old line 826 is now web/app.js:1334
+- line 456: `server.py:1803-1863` edited; old line 1803 is now server.py:3541
+- line 456: `server.py:1913-1961` edited; old line 1913 is now server.py:3772
+- line 458: `app.js:942` edited; no unique match for its first lines: read the diff
+- line 470: `app.js:879-922` edited; old line 880 is now web/app.js:1402
+- line 472: `app.js:853-858` edited; old line 853 is now web/app.js:1361
+- line 494: `app.js:847-878` edited; old line 847 is now web/app.js:1355
+- line 494: `style.css:5101-5171` edited; old line 5102 is now web/style.css:6194
+- line 496: `app.js:3821-3826` edited; old line 3821 is now web/app.js:5296
+- line 508: `server.py:2095-2118` grown; old line 2095 is now server.py:4077
+- line 513: `app.js:1084-1119` edited; old line 1093 is now web/app.js:5595
+- line 544: `app.js:1113` edited; no unique match for its first lines: read the diff
+- line 546: `app.js:1059-1083` edited; no unique match for its first lines: read the diff
+- line 546: `style.css:2799-2834` edited; old line 2799 is now web/style.css:3624
+- line 566: `patches.py:2` edited; no unique match for its first lines: read the diff
+- line 575: `app.js:1010-1048` edited; old line 1010 is now web/app.js:1642
+- line 575: `style.css:3747-3785` edited; no unique match for its first lines: read the diff
+- line 575: `style.css:5101-5171` edited; old line 5102 is now web/style.css:6194
+- line 587: `app.js:1002-1009` edited; old line 1002 is now web/app.js:1632
+- line 604: `app.js:1151-1159` edited; old line 1152 is now web/app.js:1919
+- line 604: `app.js:1203` edited; `alertsWanted` is now defined at web/app.js:2121
+- line 606: `ui.js:215` edited; `DEVICE_PREFS` is now defined at web/ui.js:445
+- line 613: `app.js:1227-1234` grown; old line 1228 is now web/app.js:2146
+- line 623: `app.js:1204-1226` edited; old line 1204 is now web/app.js:2124
+- line 631: `app.js:1165-1177` edited; old line 1165 is now web/app.js:1933
+- line 640: `app.js:4186` edited; `firstPoll` is now defined at web/app.js:5767
+- line 648: `app.js:1235-1258` edited; old line 1235 is now web/app.js:2158
+- line 667: `app.js:1270-1286` edited; old line 1270 is now web/app.js:2361
+- line 692: `app.js:1120-1150` edited; old line 1120 is now web/app.js:1886
+- line 692: `app.js:1259-1269` edited; old line 1259 is now web/app.js:2270
+- line 692: `ui.js:142-241` edited; old line 142 is now web/ui.js:340
+- line 694: `style.css:4792-4811` grown; no unique match for its first lines: read the diff
+- line 704: `style.css:4812-4816` edited; no unique match for its first lines: read the diff
+- line 714: `ui.js:217-240` grown; old line 219 is now web/ui.js:449
+- line 714: `app.js:3335-3352` grown; old line 3337 is now web/app.js:4711
+- line 716: `app.js:1287-1329` edited; old line 1287 is now web/app.js:2370
+- line 716: `ui.js:162-171` edited; old line 162 is now web/ui.js:373
+- line 716: `ui.js:202-212` edited; old line 203 is now web/ui.js:431
+- line 716: `style.css:3210-3265` edited; no unique match for its first lines: read the diff
+- line 737: `app.js:1330-1503` edited; old line 1330 is now web/app.js:2418
+- line 737: `style.css:3266-3413` edited; old line 3266 is now web/style.css:4148
+- line 779: `app.js:1432-1436` edited; old line 1433 is now web/app.js:2533
+- line 789: `app.js:1360-1378` edited; old line 1360 is now web/app.js:2458
+- line 802: `app.js:1112` edited; no unique match for its first lines: read the diff
+- line 803: `ui.js:168-171` edited; old line 169 is now web/ui.js:381
+- line 804: `app.js:1518-1524` edited; old line 1518 is now web/app.js:2623
+- line 805: `server.py:152-157` edited; old line 152 is now server.py:287
+- line 807: `app.js:1571-1586` edited; old line 1571 is now web/app.js:2681
+- line 853: `app.js:1680-1717` edited; old line 1681 is now web/app.js:2811
+- line 905: `tournament.js:24-51` edited; old line 24 is now web/tournament.js:24
+- line 965: `server.py:2158-2178` edited; old line 2158 is now server.py:4306
+- line 967: `server.py:2748-2770` edited; old line 2748 is now server.py:5633
+- line 973: `app.js:1726-1894` edited; old line 1726 is now web/app.js:2856
+- line 973: `style.css:1290-1406` edited; old line 1290 is now web/style.css:1534
+- line 975: `avatars.py:25-38` grown; old line 25 is now avatars.py:25
+- line 1014: `app.js:1832-1841` edited; old line 1832 is now web/app.js:2962
+- line 1016: `app.js:1895-1964` edited; old line 1895 is now web/app.js:3026
+- line 1060: `app.js:1965-1980` grown; old line 1966 is now web/app.js:3097
+- line 1065: `server.py:2180-2221` edited; old line 2181 is now server.py:4768
+- line 1078: `app.js:1988-2022` edited; old line 1992 is now web/app.js:3129
+- line 1094: `server.py:2396-2406` edited; old line 2396 is now server.py:5131
+- line 1126: `app.js:3918` edited; no unique match for its first lines: read the diff
+- line 1136: `app.js:2073-2117` edited; old line 2073 is now web/app.js:3170
+- line 1174: `server.py:1413-1445` edited; old line 1413 is now server.py:2857
+- line 1203: `app.js:3601-3960` edited; old line 3601 is now web/app.js:5002
+- line 1203: `ui.js:255-309` edited; old line 255 is now web/ui.js:492
+- line 1209: `app.js:3579-3587` edited; old line 3579 is now web/app.js:4977
+- line 1212: `app.js:3588` edited; no unique match for its first lines: read the diff
+- line 1215: `app.js:3577` edited; no unique match for its first lines: read the diff
+- line 1221: `app.js:3672` edited; no unique match for its first lines: read the diff
+- line 1223: `app.js:1469-1503` edited; old line 1470 is now web/app.js:2572
+- line 1225: `app.js:3729-3740` edited; old line 3729 is now web/app.js:5166
+- line 1226: `app.js:3747-3773` edited; old line 3747 is now web/app.js:5206
+- line 1229: `app.js:3821-3826` edited; old line 3821 is now web/app.js:5296
+- line 1235: `app.js:1075-1078` edited; no unique match for its first lines: read the diff
+- line 1244: `app.js:3918` edited; no unique match for its first lines: read the diff
+- line 1249: `app.js:3707-3728` edited; old line 3708 is now web/app.js:5138
+- line 1266: `app.js:836` edited; no unique match for its first lines: read the diff
+- line 1267: `app.js:942` edited; no unique match for its first lines: read the diff
+- line 1275: `app.js:1582` edited; no unique match for its first lines: read the diff
+- line 1289: `app.js:1093` edited; old line 1093 is now web/app.js:5595
+- line 1289: `app.js:1239` edited; old line 1239 is now web/app.js:2232
+- line 1289: `app.js:1992` edited; old line 1992 is now web/app.js:3129
+- line 1289: `app.js:4116-4142` edited; old line 4117 is now web/app.js:5658
+- line 1290: `app.js:1090` edited; no unique match for its first lines: read the diff
+- line 1290: `app.js:1238` edited; old line 1238 is now web/app.js:2231
+- line 1290: `app.js:1991` edited; no unique match for its first lines: read the diff
+- line 1291: `app.js:340-358` grown; old line 340 is now web/app.js:575
+- line 1294: `app.js:1044` edited; `closePatchPopup` is now defined at web/app.js:1668
+- line 1299: `app.js:4190-4196` edited; old line 4191 is now web/app.js:5771
+- line 1300: `motion.js:5` edited; `reducedMotion` is no longer defined anywhere (removed or renamed)
+- line 1300: `style.css:5326-5345` edited; no unique match for its first lines: read the diff
+- line 1303: `app.js:1160-1226` edited; old line 1160 is now web/app.js:1928
+- line 1305: `ui.js:311-465` edited; old line 312 is now web/ui.js:557
+- line 1307: `app.js:1904` edited; `group` is now defined at web/app.js:3036
+- line 1308: `style.css:972-984` edited; old line 973 is now web/style.css:1212
+- line 1309: `ui.js:255-309` edited; old line 255 is now web/ui.js:492
+- line 1310: `ui.js:243-253` edited; old line 243 is now web/ui.js:476
+- line 1313: `app.js:1739-1885` edited; old line 1740 is now web/app.js:2870
+- line 1314: `app.js:1469-1503` edited; old line 1470 is now web/app.js:2572
+- line 1315: `app.js:1113` edited; no unique match for its first lines: read the diff
+- line 1315: `app.js:1284` edited; no unique match for its first lines: read the diff
+- line 1317: `app.js:1293-1309` edited; old line 1293 is now web/app.js:2376
+- line 1318: `style.css:5177-5324` edited; old line 5181 is now web/style.css:6278
+- line 1328: `app.js:1990` edited; no unique match for its first lines: read the diff
+- line 1329: `server.py:1871` edited; no unique match for its first lines: read the diff
+- line 1331: `app.js:3734-3744` edited; old line 3741 is now web/app.js:5200
+- line 1333: `app.js:2111` edited; no unique match for its first lines: read the diff
+- line 1344: `server.py:2388-2394` edited; old line 2392 is now server.py:5127
+
+## D2-screens-lobbies-stats-tournaments.md: 323 carried, 173 stale
+
+- line 11: `ui.js:67-127` edited; old line 67 is now web/ui.js:231
+- line 12: `style.css:622-626` edited; old line 625 is now web/style.css:828
+- line 25: `app.js:163-189` edited; old line 163 is now web/app.js:345
+- line 28: `app.js:2810` edited; `accountPage` is no longer defined anywhere (removed or renamed)
+- line 29: `app.js:2873` edited; `historyPage` is now defined at web/app.js:4452
+- line 30: `app.js:3512` edited; `leaderboardPage` is no longer defined anywhere (removed or renamed)
+- line 31: `app.js:3181` edited; `statsPage` is no longer defined anywhere (removed or renamed)
+- line 48: `app.js:423-426` edited; old line 424 is now web/app.js:794
+- line 50: `app.js:427-429` edited; `subHeader` is now defined at web/app.js:799
+- line 51: `app.js:459-461` edited; old line 459 is now web/app.js:831
+- line 65: `style.css:1605-1631` edited; old line 1607 is now web/style.css:1851
+- line 67: `app.js:359-385` grown; old line 359 is now web/app.js:598
+- line 72: `app.js:2953-2972` grown; old line 2953 is now web/app.js:4507
+- line 78: `app.js:2325-2350` edited; old line 2325 is now web/app.js:3434
+- line 93: `app.js:2336` edited; no unique match for its first lines: read the diff
+- line 122: `server.py:384-386` edited; `capacity` is no longer defined anywhere (removed or renamed)
+- line 126: `app.js:2351-2372` edited; old line 2351 is now web/app.js:3460
+- line 130: `server.py:705-714` edited; old line 706 is now server.py:1397
+- line 135: `app.js:2364-2369` edited; old line 2364 is now web/app.js:3473
+- line 157: `app.js:4125-4129` grown; old line 4125 is now web/app.js:5678
+- line 157: `server.py:2287-2293` edited; `credit_invite` is no longer defined anywhere (removed or renamed)
+- line 157: `server.py:2316-2317` edited; no unique match for its first lines: read the diff
+- line 159: `server.py:2295-2326` edited; old line 2295 is now server.py:4948
+- line 173: `app.js:2373-2394` edited; old line 2373 is now web/app.js:3482
+- line 177: `server.py:785-825` edited; old line 785 is now server.py:1524
+- line 184: `app.js:2386-2391` edited; old line 2386 is now web/app.js:3497
+- line 207: `app.js:3821-3826` edited; old line 3821 is now web/app.js:5296
+- line 208: `app.js:3953-3956` grown; old line 3954 is now web/app.js:5437
+- line 212: `app.js:2378-2383` edited; old line 2378 is now web/app.js:3492
+- line 212: `app.js:172-189` edited; old line 172 is now web/app.js:356
+- line 216: `app.js:867-877` edited; old line 868 is now web/app.js:1387
+- line 221: `server.py:2095-2119` grown; old line 2095 is now server.py:4077
+- line 245: `app.js:3918` edited; no unique match for its first lines: read the diff
+- line 272: `app.js:2404-2435` grown; old line 2404 is now web/app.js:3515
+- line 294: `server.py:1175-1204` edited; old line 1175 is now server.py:2346
+- line 294: `server.py:1192` edited; no unique match for its first lines: read the diff
+- line 321: `app.js:928-933` edited; old line 931 is now web/app.js:1520
+- line 323: `app.js:2450-2470` grown; old line 2451 is now web/app.js:3564
+- line 336: `app.js:2487-2493` grown; old line 2489 is now web/app.js:3615
+- line 361: `app.js:2623-2661` grown; old line 2623 is now web/app.js:3848
+- line 361: `server.py:898-899` edited; old line 899 is now server.py:1969
+- line 367: `app.js:2810-2828` edited; old line 2813 is now web/app.js:4134
+- line 383: `style.css:5172-5175` edited; no unique match for its first lines: read the diff
+- line 388: `app.js:2736-2809` edited; old line 2736 is now web/app.js:3989
+- line 398: `app.js:2743-2757` edited; old line 2743 is now web/app.js:4045
+- line 398: `app.js:2804-2808` edited; no unique match for its first lines: read the diff
+- line 399: `app.js:2766-2796` edited; old line 2776 is now web/app.js:5319
+- line 400: `app.js:2797-2803` edited; no unique match for its first lines: read the diff
+- line 402: `app.js:2770-2794` edited; old line 2776 is now web/app.js:5319
+- line 405: `server.py:1135-1142` grown; old line 1135 is now server.py:2303
+- line 413: `server.py:1594-1642` edited; old line 1594 is now server.py:3131
+- line 413: `server.py:1587-1588` edited; no unique match for its first lines: read the diff
+- line 413: `server.py:1695` edited; no unique match for its first lines: read the diff
+- line 422: `server.py:1605-1606` edited; no unique match for its first lines: read the diff
+- line 422: `server.py:1612-1613` edited; `complete_signin` is now defined at server.py:3151
+- line 428: `app.js:2311-2315` edited; old line 2311 is now web/app.js:3414
+- line 428: `app.js:3577` edited; no unique match for its first lines: read the diff
+- line 430: `app.js:2829-2840` edited; old line 2831 is now web/tabs.js:3048 (another file)
+- line 441: `app.js:2841-2856` edited; `previousNamesHtml` is no longer defined anywhere (removed or renamed)
+- line 443: `app.js:3971-4003` edited; old line 3972 is now web/app.js:5458
+- line 450: `app.js:1836` edited; no unique match for its first lines: read the diff
+- line 456: `app.js:4009-4032` edited; old line 4009 is now web/app.js:5494
+- line 460: `accounts.py:79` edited; no unique match for its first lines: read the diff
+- line 468: `accounts.py:11` edited; no unique match for its first lines: read the diff
+- line 470: `app.js:3827-3834` edited; old line 3827 is now web/app.js:5316
+- line 472: `app.js:3331-3352` grown; old line 3331 is now web/app.js:4705
+- line 472: `ui.js:143-240` edited; old line 144 is now web/ui.js:342
+- line 476: `ui.js:143-161` edited; old line 144 is now web/ui.js:342
+- line 476: `ui.js:215` edited; `DEVICE_PREFS` is now defined at web/ui.js:445
+- line 480: `ui.js:234-240` grown; old line 234 is now web/ui.js:464
+- line 490: `app.js:2860-2868` edited; `LIST_TABS` is no longer defined anywhere (removed or renamed)
+- line 502: `app.js:2873-2940` edited; old line 2875 is now web/app.js:4453
+- line 504: `app.js:3631-3635` edited; no unique match for its first lines: read the diff
+- line 509: `server.py:1725-1731` edited; old line 1725 is now server.py:3310
+- line 512: `match_history.py:99-113` edited; old line 99 is now match_history.py:193
+- line 529: `app.js:3903` edited; no unique match for its first lines: read the diff
+- line 535: `app.js:2904-2927` edited; no unique match for its first lines: read the diff
+- line 537: `match_history.py:56-72` edited; old line 57 is now match_history.py:139
+- line 573: `app.js:2953-2972` grown; old line 2953 is now web/app.js:4507
+- line 581: `app.js:3354-3356` edited; `leaderboardTabs` is no longer defined anywhere (removed or renamed)
+- line 581: `app.js:3475-3509` edited; no unique match for its first lines: read the diff
+- line 594: `app.js:3630` edited; no unique match for its first lines: read the diff
+- line 596: `app.js:3510-3530` edited; `leaderboardPage` is no longer defined anywhere (removed or renamed)
+- line 600: `server.py:1768-1779` edited; old line 1768 is now server.py:3379
+- line 600: `progression.py:333-356` edited; old line 333 is now progression.py:652
+- line 609: `progression.py:283-307` edited; old line 283 is now progression.py:600
+- line 612: `app.js:3357-3397` edited; old line 3358 is now web/app.js:4733
+- line 621: `style.css:5433-5438` edited; no unique match for its first lines: read the diff
+- line 636: `style.css:5466-5487` edited; old line 5476 is now web/style.css:6601
+- line 639: `style.css:5622-5628` edited; no unique match for its first lines: read the diff
+- line 642: `app.js:3878-3882` edited; no unique match for its first lines: read the diff
+- line 644: `app.js:3409-3474` edited; old line 3409 is now web/app.js:4843
+- line 658: `style.css:5495-5548` edited; old line 5495 is now web/style.css:6777
+- line 685: `records.py:442-458` edited; old line 442 is now records.py:605
+- line 685: `app.js:3440-3443` edited; old line 3441 is now web/app.js:4885
+- line 685: `app.js:3472` edited; no unique match for its first lines: read the diff
+- line 695: `app.js:3424-3432` edited; old line 3424 is now web/app.js:4861
+- line 695: `style.css:5554-5591` edited; old line 5554 is now web/style.css:6847
+- line 695: `records.py:428-439` edited; old line 432 is now records.py:586
+- line 720: `app.js:3098-3103` edited; old line 3098 is now web/app.js:4535
+- line 720: `records.py:405-414` edited; old line 405 is now records.py:497
+- line 726: `app.js:2943-2952` edited; no unique match for its first lines: read the diff
+- line 726: `app.js:2986-3001` edited; `statsQuery` is no longer defined anywhere (removed or renamed)
+- line 726: `app.js:3181-3206` edited; `statsPage` is no longer defined anywhere (removed or renamed)
+- line 734: `app.js:3077-3079` edited; old line 3078 is now web/app.js:4532
+- line 750: `app.js:3181-3241` edited; `statsPage` is no longer defined anywhere (removed or renamed)
+- line 754: `server.py:1733-1766` edited; old line 1734 is now server.py:3328
+- line 764: `app.js:3899-3902` edited; no unique match for its first lines: read the diff
+- line 768: `player_stats.py:32-56` edited; old line 32 is now player_stats.py:34
+- line 774: `app.js:3019-3054` edited; old line 3024 is now web/app.js:3031
+- line 774: `app.js:3055-3076` edited; old line 3063 is now web/app.js:3060
+- line 783: `app.js:3002-3018` edited; `statsFilterSummary` is no longer defined anywhere (removed or renamed)
+- line 786: `app.js:33-47` edited; old line 35 is now web/app.js:39
+- line 800: `app.js:2976-2985` edited; `statsRuleState` is no longer defined anywhere (removed or renamed)
+- line 810: `app.js:3055-3076` edited; old line 3063 is now web/app.js:3060
+- line 811: `app.js:3883-3888` edited; no unique match for its first lines: read the diff
+- line 812: `app.js:3889-3898` edited; no unique match for its first lines: read the diff
+- line 813: `app.js:4060-4065` edited; no unique match for its first lines: read the diff
+- line 815: `app.js:3108-3125` edited; `playerStatsHtml` is no longer defined anywhere (removed or renamed)
+- line 827: `app.js:3124` edited; `ruleActivationsHtml` is now defined at web/app.js:4541
+- line 831: `app.js:3132-3180` edited; old line 3132 is now web/app.js:4548
+- line 833: `player_stats.py:188-220` edited; old line 189 is now player_stats.py:199
+- line 855: `progression.py:202-211` edited; old line 202 is now progression.py:433
+- line 859: `app.js:3126-3131` edited; old line 3127 is now web/app.js:4542
+- line 867: `app.js:3080-3097` edited; old line 3080 is now web/app.js:4534
+- line 878: `app.js:2573-2616` edited; old line 2573 is now web/app.js:3759
+- line 884: `app.js:3532-3560` edited; old line 3532 is now web/app.js:4926
+- line 889: `patches.py:4-127` grown; old line 5 is now patches.py:5
+- line 893: `app.js:1002-1009` edited; old line 1002 is now web/app.js:1632
+- line 898: `app.js:3561-3573` edited; old line 3567 is now web/app.js:4964
+- line 927: `app.js:3576-3600` edited; old line 3576 is now web/app.js:4974
+- line 950: `app.js:3601-3960` edited; old line 3601 is now web/app.js:5002
+- line 1035: `app.js:3961-3970` grown; old line 3962 is now web/app.js:5446
+- line 1038: `app.js:4009-4032` edited; old line 4009 is now web/app.js:5494
+- line 1039: `app.js:4039-4070` edited; old line 4039 is now web/app.js:5504
+- line 1062: `app.js:4114-4136` edited; old line 4114 is now web/app.js:5655
+- line 1064: `server.py:3193-3206` grown; old line 3196 is now server.py:6109
+- line 1083: `app.js:1093` edited; old line 1093 is now web/app.js:5595
+- line 1102: `app.js:4143-4209` edited; old line 4144 is now web/app.js:5700
+- line 1105: `server.py:3171-3180` edited; old line 3172 is now server.py:6084
+- line 1122: `app.js:1090` edited; no unique match for its first lines: read the diff
+- line 1126: `app.js:2811` edited; no unique match for its first lines: read the diff
+- line 1127: `app.js:2875` edited; old line 2875 is now web/app.js:4453
+- line 1128: `app.js:3514` edited; no unique match for its first lines: read the diff
+- line 1129: `app.js:3205` edited; no unique match for its first lines: read the diff
+- line 1131: `app.js:3562` edited; no unique match for its first lines: read the diff
+- line 1132: `app.js:1238` edited; old line 1238 is now web/app.js:2231
+- line 1133: `app.js:1991` edited; no unique match for its first lines: read the diff
+- line 1145: `tournament.js:24-51` edited; old line 24 is now web/tournament.js:24
+- line 1145: `app.js:1680-1725` edited; old line 1681 is now web/app.js:2811
+- line 1176: `server.py:2748-2770` edited; old line 2748 is now server.py:5633
+- line 1182: `server.py:2715-2746` edited; old line 2715 is now server.py:5572
+- line 1201: `tournament.js:114-129` grown; old line 114 is now web/tournament.js:114
+- line 1203: `tournament.js:130-150` edited; old line 130 is now web/tournament.js:131
+- line 1212: `tournament.js:317-335` edited; old line 317 is now web/tournament.js:769
+- line 1214: `server.py:2686-2701` grown; old line 2686 is now server.py:5535
+- line 1233: `tournament.js:163-166` edited; old line 163 is now web/tournament.js:166
+- line 1237: `tournament.js:167-198` edited; old line 167 is now web/tournament.js:170
+- line 1260: `tournament.js:336-407` grown; old line 336 is now web/tournament.js:805
+- line 1300: `server.py:2938-2995` grown; old line 2938 is now server.py:5842
+- line 1301: `board.js:1765` edited; `between` is now defined at web/board.js:3515
+- line 1301: `board.js:1796-1797` edited; no unique match for its first lines: read the diff
+- line 1303: `tournament.js:270-316` edited; old line 270 is now web/tournament.js:458
+- line 1331: `tournament.js:223-257` edited; old line 224 is now web/tournament.js:275
+- line 1331: `style.css:5697-5806` edited; old line 5698 is now web/style.css:7005
+- line 1368: `tournament.js:258-269` edited; old line 258 is now web/tournament.js:423
+- line 1391: `server.py:2579-2606` edited; old line 2579 is now server.py:5400
+- line 1391: `server.py:2997-3018` edited; old line 2997 is now server.py:5902
+- line 1392: `server.py:3013-3018` edited; old line 3016 is now server.py:5921
+- line 1426: `app.js:2996` edited; no unique match for its first lines: read the diff
+- line 1426: `app.js:3212` edited; no unique match for its first lines: read the diff
+- line 1432: `tournament.js:216-232` edited; old line 216 is now web/tournament.js:220
+- line 1433: `app.js:3478-3479` edited; no unique match for its first lines: read the diff
+
+## E-controller-prefs-push-tests.md: 400 carried, 268 stale
+
+- line 9: `web/style.css:5184` edited; no unique match for its first lines: read the diff
+- line 37: `web/ui.js:234-240` grown; old line 234 is now web/ui.js:464
+- line 45: `server.py:804` edited; no unique match for its first lines: read the diff
+- line 45: `server.py:2405-2415` edited; old line 2405 is now server.py:5149
+- line 45: `server.py:2510-2525` grown; old line 2510 is now server.py:5312
+- line 47: `web/app.js:1063` edited; `signInTip` is no longer defined anywhere (removed or renamed)
+- line 51: `web/ui.js:143-161` edited; old line 144 is now web/ui.js:342
+- line 60: `web/style.css:4813-4816` edited; no unique match for its first lines: read the diff
+- line 60: `web/board.js:1184-1185` edited; old line 1185 is now web/board.js:1967
+- line 60: `web/app.js:1065` edited; no unique match for its first lines: read the diff
+- line 64: `web/app.js:1146-1148` edited; no unique match for its first lines: read the diff
+- line 71: `web/app.js:1121-1122` edited; `prefRow` is now defined at web/app.js:1888
+- line 71: `web/app.js:1128-1148` edited; old line 1129 is now web/app.js:1896
+- line 71: `web/app.js:1618` edited; no unique match for its first lines: read the diff
+- line 73: `web/style.css:4792-4811` grown; no unique match for its first lines: read the diff
+- line 75: `web/app.js:1259-1269` edited; old line 1259 is now web/app.js:2270
+- line 79: `web/app.js:59-73` grown; `emoteNames` is no longer defined anywhere (removed or renamed)
+- line 79: `web/app.js:75` edited; `TEXT_EMOTES` is now defined at web/app.js:117
+- line 79: `web/app.js:76` edited; `FACE_EMOTES` is now defined at web/app.js:122
+- line 80: `web/app.js:82-87` edited; old line 82 is now web/app.js:128
+- line 81: `web/ui.js:156-160` edited; old line 156 is now web/ui.js:367
+- line 83: `web/board.js:1421` edited; no unique match for its first lines: read the diff
+- line 89: bare `:177-180` with no file named on its line: find its file by hand
+- line 90: bare `:183-186` with no file named on its line: find its file by hand
+- line 91: bare `:187-199` with no file named on its line: find its file by hand
+- line 94: bare `:241` with no file named on its line: find its file by hand
+- line 98: `web/ui.js:202-212` edited; old line 203 is now web/ui.js:431
+- line 100: `web/ui.js:164-171` edited; old line 165 is now web/ui.js:376
+- line 109: `web/ui.js:207` edited; old line 207 is now web/app.js:1894 (another file)
+- line 109: `web/app.js:1323-1329` edited; old line 1323 is now web/app.js:2411
+- line 109: `web/app.js:1291-1322` edited; old line 1291 is now web/app.js:2374
+- line 111: `web/style.css:2459-2512` edited; old line 2459 is now web/style.css:2846
+- line 119: `web/style.css:2504-2512` edited; old line 2504 is now web/style.css:2899
+- line 125: `web/ui.js:215` edited; `DEVICE_PREFS` is now defined at web/ui.js:445
+- line 129: `web/app.js:3347-3351` grown; old line 3349 is now web/app.js:4723
+- line 131: `web/ui.js:234-240` grown; old line 234 is now web/ui.js:464
+- line 133: `accounts.py:12` edited; no unique match for its first lines: read the diff
+- line 134: `server.py:1135-1142` grown; old line 1135 is now server.py:2303
+- line 136: `tests/test_table_extras.py:90-105` edited; old line 90 is now tests/test_table_extras.py:91
+- line 156: `web/ui.js:311-381` grown; old line 312 is now web/ui.js:557
+- line 164: `web/ui.js:317-327` grown; old line 317 is now web/ui.js:562
+- line 203: `web/board.js:1634-1639` edited; old line 1634 is now web/board.js:2608
+- line 219: `web/ui.js:387-397` edited; old line 387 is now web/ui.js:681
+- line 220: `web/style.css:4818-4853` edited; old line 4819 is now web/style.css:5836
+- line 237: `web/ui.js:243-253` edited; old line 243 is now web/ui.js:476
+- line 238: `web/app.js:1112` edited; no unique match for its first lines: read the diff
+- line 239: `web/ui.js:471-483` edited; old line 473 is now web/ui.js:773
+- line 241: `web/motion.js:5` edited; `reducedMotion` is no longer defined anywhere (removed or renamed)
+- line 246: `web/style.css:5178` edited; no unique match for its first lines: read the diff
+- line 260: `web/ui.js:67-83` edited; old line 67 is now web/ui.js:231
+- line 266: `web/ui.js:130-140` edited; old line 130 is now web/ui.js:306
+- line 267: `web/ui.js:143-241` edited; old line 144 is now web/ui.js:342
+- line 268: `web/ui.js:243-253` edited; old line 243 is now web/ui.js:476
+- line 269: `web/ui.js:255-309` edited; old line 255 is now web/ui.js:492
+- line 270: `web/ui.js:311-465` edited; old line 312 is now web/ui.js:557
+- line 271: `web/ui.js:471-483` edited; old line 473 is now web/ui.js:773
+- line 272: `web/ui.js:489` edited; `LOGO_CLUB` is now defined at web/ui.js:789
+- line 273: `web/ui.js:490-494` edited; old line 491 is now web/ui.js:791
+- line 275: `web/ui.js:255-309` edited; old line 255 is now web/ui.js:492
+- line 458: `web/gamepad.js:390-410` grown; old line 391 is now web/gamepad.js:391
+- line 485: `web/app.js:416` edited; no unique match for its first lines: read the diff
+- line 485: `web/app.js:1102-1107` edited; no unique match for its first lines: read the diff
+- line 486: `web/app.js:460` edited; no unique match for its first lines: read the diff
+- line 487: `web/app.js:1272` edited; old line 1272 is now web/app.js:2364
+- line 487: `web/app.js:1356` edited; no unique match for its first lines: read the diff
+- line 487: `web/app.js:1603` edited; no unique match for its first lines: read the diff
+- line 487: `web/board.js:2851` edited; no unique match for its first lines: read the diff
+- line 488: `web/app.js:798` edited; no unique match for its first lines: read the diff
+- line 488: `web/app.js:916` edited; no unique match for its first lines: read the diff
+- line 491: `web/app.js:2271-2274` edited; old line 2271 is now web/app.js:3368
+- line 496: `web/board.js:1797-1818` edited; old line 1802 is now web/board.js:3564
+- line 643: bare `:2989-2991` with no file named on its line: find its file by hand
+- line 644: bare `:2992-2996` with no file named on its line: find its file by hand
+- line 645: bare `:2998-3003` with no file named on its line: find its file by hand
+- line 646: bare `:3005-3019` with no file named on its line: find its file by hand
+- line 647: bare `:2912-2914` with no file named on its line: find its file by hand
+- line 648: bare `:5178` with no file named on its line: find its file by hand
+- line 648: bare `:5275-5282` with no file named on its line: find its file by hand
+- line 650: `web/app.js:1619` edited; no unique match for its first lines: read the diff
+- line 746: `server.py:1524-1558` edited; old line 1524 is now server.py:2991
+- line 756: `server.py:1544-1545` edited; old line 1544 is now server.py:3037
+- line 757: `server.py:586-592` grown; old line 586 is now server.py:1189
+- line 780: `server.py:1279-1300` edited; old line 1291 is now server.py:2488
+- line 780: `server.py:1898-1903` edited; old line 1898 is now server.py:3682
+- line 782: `server.py:1297-1299` edited; no unique match for its first lines: read the diff
+- line 794: `server.py:1803-1805` edited; old line 1803 is now server.py:3541
+- line 795: `server.py:1279` edited; `notify_queue` is now defined at server.py:2474
+- line 795: `server.py:1294-1296` edited; no unique match for its first lines: read the diff
+- line 795: `server.py:594` edited; no unique match for its first lines: read the diff
+- line 797: `tests/test_push.py:66-125` edited; old line 66 is now tests/test_push.py:66
+- line 804: `web/app.js:928-933` edited; old line 931 is now web/app.js:1520
+- line 804: `web/app.js:4187-4196` edited; old line 4187 is now web/app.js:5767
+- line 812: `web/app.js:1203` edited; `alertsWanted` is now defined at web/app.js:2121
+- line 813: `web/app.js:1166-1177` edited; old line 1166 is now web/app.js:1934
+- line 814: `web/app.js:1205-1226` edited; old line 1205 is now web/app.js:2125
+- line 815: `web/app.js:4186` edited; `firstPoll` is now defined at web/app.js:5767
+- line 816: `web/app.js:1227-1234` grown; old line 1228 is now web/app.js:2146
+- line 818: `web/app.js:1237-1258` edited; old line 1238 is now web/app.js:2231
+- line 911: `web/frontend.test.cjs:7-45` edited; old line 7 is now web/frontend.test.cjs:7
+- line 986: bare `:82` with no file named on its line: find its file by hand
+- line 986: bare `:97` with no file named on its line: find its file by hand
+- line 986: bare `:118` with no file named on its line: find its file by hand
+- line 986: bare `:186` with no file named on its line: find its file by hand
+- line 986: bare `:195` with no file named on its line: find its file by hand
+- line 987: bare `:42` with no file named on its line: find its file by hand
+- line 987: bare `:23` with no file named on its line: find its file by hand
+- line 987: bare `:80` with no file named on its line: find its file by hand
+- line 987: bare `:86` with no file named on its line: find its file by hand
+- line 987: bare `:61` with no file named on its line: find its file by hand
+- line 987: bare `:91` with no file named on its line: find its file by hand
+- line 987: bare `:101` with no file named on its line: find its file by hand
+- line 987: bare `:109` with no file named on its line: find its file by hand
+- line 992: bare `:234` with no file named on its line: find its file by hand
+- line 992: bare `:253` with no file named on its line: find its file by hand
+- line 992: bare `:265` with no file named on its line: find its file by hand
+- line 992: bare `:305-343` with no file named on its line: find its file by hand
+- line 992: bare `:375` with no file named on its line: find its file by hand
+- line 992: bare `:381` with no file named on its line: find its file by hand
+- line 992: bare `:391` with no file named on its line: find its file by hand
+- line 993: bare `:136` with no file named on its line: find its file by hand
+- line 993: bare `:220` with no file named on its line: find its file by hand
+- line 993: bare `:468` with no file named on its line: find its file by hand
+- line 994: bare `:29` with no file named on its line: find its file by hand
+- line 994: bare `:46` with no file named on its line: find its file by hand
+- line 994: bare `:68` with no file named on its line: find its file by hand
+- line 994: bare `:87` with no file named on its line: find its file by hand
+- line 994: bare `:160` with no file named on its line: find its file by hand
+- line 994: bare `:212` with no file named on its line: find its file by hand
+- line 995: bare `:60` with no file named on its line: find its file by hand
+- line 995: bare `:77` with no file named on its line: find its file by hand
+- line 995: bare `:92` with no file named on its line: find its file by hand
+- line 995: bare `:100` with no file named on its line: find its file by hand
+- line 995: bare `:107` with no file named on its line: find its file by hand
+- line 995: bare `:144` with no file named on its line: find its file by hand
+- line 995: bare `:190` with no file named on its line: find its file by hand
+- line 995: bare `:217` with no file named on its line: find its file by hand
+- line 996: bare `:42` with no file named on its line: find its file by hand
+- line 996: bare `:62` with no file named on its line: find its file by hand
+- line 996: bare `:71` with no file named on its line: find its file by hand
+- line 996: bare `:94` with no file named on its line: find its file by hand
+- line 996: bare `:109` with no file named on its line: find its file by hand
+- line 996: bare `:121` with no file named on its line: find its file by hand
+- line 996: bare `:159` with no file named on its line: find its file by hand
+- line 996: bare `:178` with no file named on its line: find its file by hand
+- line 996: bare `:190` with no file named on its line: find its file by hand
+- line 996: bare `:196` with no file named on its line: find its file by hand
+- line 997: bare `:49` with no file named on its line: find its file by hand
+- line 997: bare `:54` with no file named on its line: find its file by hand
+- line 998: bare `:25` with no file named on its line: find its file by hand
+- line 998: bare `:46` with no file named on its line: find its file by hand
+- line 999: bare `:125` with no file named on its line: find its file by hand
+- line 999: bare `:209` with no file named on its line: find its file by hand
+- line 999: bare `:236` with no file named on its line: find its file by hand
+- line 999: bare `:250` with no file named on its line: find its file by hand
+- line 999: bare `:292` with no file named on its line: find its file by hand
+- line 999: bare `:306` with no file named on its line: find its file by hand
+- line 999: bare `:319` with no file named on its line: find its file by hand
+- line 999: bare `:344` with no file named on its line: find its file by hand
+- line 999: bare `:364` with no file named on its line: find its file by hand
+- line 1000: bare `:43` with no file named on its line: find its file by hand
+- line 1000: bare `:67` with no file named on its line: find its file by hand
+- line 1000: bare `:94` with no file named on its line: find its file by hand
+- line 1000: bare `:110` with no file named on its line: find its file by hand
+- line 1000: bare `:120` with no file named on its line: find its file by hand
+- line 1000: bare `:132` with no file named on its line: find its file by hand
+- line 1000: bare `:194` with no file named on its line: find its file by hand
+- line 1000: bare `:238` with no file named on its line: find its file by hand
+- line 1000: bare `:249` with no file named on its line: find its file by hand
+- line 1000: bare `:264` with no file named on its line: find its file by hand
+- line 1000: bare `:272` with no file named on its line: find its file by hand
+- line 1001: bare `:40` with no file named on its line: find its file by hand
+- line 1001: bare `:61` with no file named on its line: find its file by hand
+- line 1001: bare `:79` with no file named on its line: find its file by hand
+- line 1001: bare `:109` with no file named on its line: find its file by hand
+- line 1001: bare `:121` with no file named on its line: find its file by hand
+- line 1001: bare `:132` with no file named on its line: find its file by hand
+- line 1001: bare `:246` with no file named on its line: find its file by hand
+- line 1001: bare `:262` with no file named on its line: find its file by hand
+- line 1002: bare `:49` with no file named on its line: find its file by hand
+- line 1003: bare `:28` with no file named on its line: find its file by hand
+- line 1003: bare `:81` with no file named on its line: find its file by hand
+- line 1003: bare `:106` with no file named on its line: find its file by hand
+- line 1003: bare `:115` with no file named on its line: find its file by hand
+- line 1003: bare `:122` with no file named on its line: find its file by hand
+- line 1004: bare `:26` with no file named on its line: find its file by hand
+- line 1004: bare `:117` with no file named on its line: find its file by hand
+- line 1004: bare `:358` with no file named on its line: find its file by hand
+- line 1004: bare `:127` with no file named on its line: find its file by hand
+- line 1005: bare `:66` with no file named on its line: find its file by hand
+- line 1005: bare `:87` with no file named on its line: find its file by hand
+- line 1005: bare `:100` with no file named on its line: find its file by hand
+- line 1005: bare `:112` with no file named on its line: find its file by hand
+- line 1005: bare `:133-173` with no file named on its line: find its file by hand
+- line 1006: bare `:95` with no file named on its line: find its file by hand
+- line 1007: bare `:103` with no file named on its line: find its file by hand
+- line 1007: bare `:143` with no file named on its line: find its file by hand
+- line 1008: bare `:21` with no file named on its line: find its file by hand
+- line 1008: bare `:54` with no file named on its line: find its file by hand
+- line 1008: bare `:64` with no file named on its line: find its file by hand
+- line 1008: bare `:76` with no file named on its line: find its file by hand
+- line 1008: bare `:82` with no file named on its line: find its file by hand
+- line 1008: bare `:94` with no file named on its line: find its file by hand
+- line 1009: bare `:63` with no file named on its line: find its file by hand
+- line 1009: bare `:93` with no file named on its line: find its file by hand
+- line 1009: bare `:117` with no file named on its line: find its file by hand
+- line 1009: bare `:133` with no file named on its line: find its file by hand
+- line 1009: bare `:149` with no file named on its line: find its file by hand
+- line 1009: bare `:166` with no file named on its line: find its file by hand
+- line 1009: bare `:187` with no file named on its line: find its file by hand
+- line 1009: bare `:205` with no file named on its line: find its file by hand
+- line 1009: bare `:219` with no file named on its line: find its file by hand
+- line 1009: bare `:296` with no file named on its line: find its file by hand
+- line 1009: bare `:309` with no file named on its line: find its file by hand
+- line 1009: bare `:343` with no file named on its line: find its file by hand
+- line 1009: bare `:356` with no file named on its line: find its file by hand
+- line 1009: bare `:403` with no file named on its line: find its file by hand
+- line 1009: bare `:425` with no file named on its line: find its file by hand
+- line 1009: bare `:435` with no file named on its line: find its file by hand
+- line 1009: bare `:448` with no file named on its line: find its file by hand
+- line 1009: bare `:454` with no file named on its line: find its file by hand
+- line 1009: bare `:550` with no file named on its line: find its file by hand
+- line 1009: bare `:603` with no file named on its line: find its file by hand
+- line 1009: bare `:643` with no file named on its line: find its file by hand
+- line 1009: bare `:802` with no file named on its line: find its file by hand
+- line 1010: bare `:26` with no file named on its line: find its file by hand
+- line 1011: bare `:26` with no file named on its line: find its file by hand
+- line 1011: bare `:39` with no file named on its line: find its file by hand
+- line 1011: bare `:61` with no file named on its line: find its file by hand
+- line 1011: bare `:93` with no file named on its line: find its file by hand
+- line 1011: bare `:106` with no file named on its line: find its file by hand
+- line 1012: bare `:41` with no file named on its line: find its file by hand
+- line 1012: bare `:73` with no file named on its line: find its file by hand
+- line 1012: bare `:90` with no file named on its line: find its file by hand
+- line 1013: bare `:181` with no file named on its line: find its file by hand
+- line 1013: bare `:218` with no file named on its line: find its file by hand
+- line 1013: bare `:264` with no file named on its line: find its file by hand
+- line 1013: bare `:278` with no file named on its line: find its file by hand
+- line 1013: bare `:305` with no file named on its line: find its file by hand
+- line 1013: bare `:324` with no file named on its line: find its file by hand
+- line 1013: bare `:355` with no file named on its line: find its file by hand
+- line 1013: bare `:379` with no file named on its line: find its file by hand
+- line 1013: bare `:392` with no file named on its line: find its file by hand
+- line 1014: bare `:30` with no file named on its line: find its file by hand
+- line 1014: bare `:60-79` with no file named on its line: find its file by hand
+- line 1014: bare `:145` with no file named on its line: find its file by hand
+- line 1014: bare `:161` with no file named on its line: find its file by hand
+- line 1014: bare `:224` with no file named on its line: find its file by hand
+- line 1035: `web/app.js:2822` edited; no unique match for its first lines: read the diff
+- line 1035: `web/app.js:2837` edited; old line 2837 is now web/tabs.js:3058 (another file)
+- line 1063: `web/app.js:801-802` edited; old line 801 is now web/app.js:1261
+- line 1064: `web/app.js:1072` edited; no unique match for its first lines: read the diff
+- line 1067: `web/app.js:2837` edited; old line 2837 is now web/tabs.js:3058 (another file)
+- line 1073: `web/board.js:537-557` edited; old line 537 is now web/board.js:837
+- line 1097: `web/board.js:1408` edited; no unique match for its first lines: read the diff
+- line 1099: `web/app.js:416` edited; no unique match for its first lines: read the diff
+- line 1099: `web/app.js:460` edited; no unique match for its first lines: read the diff
+- line 1099: `web/board.js:1329` edited; no unique match for its first lines: read the diff
+- line 1103: `web/ui.js:82` edited; no unique match for its first lines: read the diff
+- line 1109: `web/app.js:1044` edited; `closePatchPopup` is now defined at web/app.js:1668
+- line 1110: `web/app.js:1038-1040` edited; no unique match for its first lines: read the diff
+- line 1111: `web/app.js:386-404` edited; old line 386 is now web/app.js:629
+- line 1112: `web/board.js:1895` edited; no unique match for its first lines: read the diff
+- line 1112: `web/board.js:1906` edited; no unique match for its first lines: read the diff
+- line 1113: `web/app.js:3047-3069` edited; old line 3052 is now web/app.js:3050
+- line 1126: `web/app.js:2525` edited; no unique match for its first lines: read the diff
+- line 1127: `web/style.css:5326-5345` edited; no unique match for its first lines: read the diff
+- line 1127: `web/style.css:5622-5628` edited; no unique match for its first lines: read the diff
+- line 1177: `web/ui.js:215` edited; `DEVICE_PREFS` is now defined at web/ui.js:445
