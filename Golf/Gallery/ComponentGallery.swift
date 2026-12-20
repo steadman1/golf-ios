@@ -17,27 +17,39 @@ struct ComponentGallery: View {
 
     /// §4.11's icon sizes in use, a representative span of the 12–64 range.
     private static let iconSizes: [Double] = [12, 16, 20, 24, 30, 40, 44, 64]
+    /// The bottom anchor the `-gallery-bottom` launch arg scrolls to — a
+    /// verification affordance so a second screenshot can show the text and
+    /// §4.10 sections together (DESIGN §14.15).
+    private static let bottomAnchorID = "gallery-bottom"
 
     var body: some View {
         GeometryReader { proxy in
-            ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
-                    header
-                    iconSizesSection
-                    holesSection
-                    glyphsSection
-                    tiltSection
-                    textSection
-                    contextsSection
+            ScrollViewReader { scrollProxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 28) {
+                        header
+                        iconSizesSection
+                        holesSection
+                        glyphsSection
+                        tiltSection
+                        textSection
+                        contextsSection
+                        Color.clear.frame(height: 1).id(Self.bottomAnchorID)
+                    }
+                    .padding(Unit.rem(1.6))
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(Unit.rem(1.6))
-                .frame(maxWidth: .infinity, alignment: .leading)
+                // The page unit the web would compute for this width (B §1.1),
+                // and the fairway context triple so a default sticker's `--fill`
+                // is this theme's `--c`, not Original's (B §2.4, §4.10).
+                .golfUnit(Unit.page(width: proxy.size.width))
+                .golfPalette(.context(in: theme))
+                .onAppear {
+                    if ProcessInfo.processInfo.arguments.contains("-gallery-bottom") {
+                        scrollProxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
+                    }
+                }
             }
-            // The page unit the web would compute for this width (B §1.1),
-            // and the fairway context triple so a default sticker's `--fill`
-            // is this theme's `--c`, not Original's (B §2.4, §4.10).
-            .golfUnit(Unit.page(width: proxy.size.width))
-            .golfPalette(.context(in: theme))
         }
         .background(theme.bg)
     }
@@ -121,6 +133,7 @@ struct ComponentGallery: View {
                 labeled("Flags (split)") { StickerText("Flags", split: true) }
                 labeled("42 (rounded)") { StickerText("42", useRoundedFont: true) }
                 labeled("Hi… (ellipsis)") { StickerText("Hi…") }
+                labeled("Hi there (space)") { StickerText("Hi there") }
             }
         }
     }

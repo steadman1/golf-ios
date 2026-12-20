@@ -236,7 +236,9 @@ public struct StickerText: View {
 /// origin; the transform scales it to points, flips Y into SwiftUI's
 /// Y-down space, and puts the pen on the baseline (DESIGN §8.3).
 private struct StickerLetterView: View {
-    let roughPath: CGPath
+    /// The roughened outline, or nil for a glyph with no vector shape (a
+    /// space) — it still advances the pen, it just draws nothing (B §4.3).
+    let roughPath: CGPath?
     let penX: CGFloat
     let baselineY: CGFloat
     let fontScale: CGFloat
@@ -246,11 +248,22 @@ private struct StickerLetterView: View {
     let shadowColor: Color?
     let shadowOffset: CGSize
 
+    @ViewBuilder
     var body: some View {
+        if let roughPath {
+            letterContent(roughPath)
+        } else {
+            // A space: advance without ink (the web's space span has no
+            // outline either).
+            Color.clear
+        }
+    }
+
+    private func letterContent(_ roughPath: CGPath) -> some View {
         let transform = CGAffineTransform(scaleX: fontScale, y: -fontScale)
             .concatenating(CGAffineTransform(translationX: penX, y: baselineY))
         let path = Path { $0.addPath(Path(roughPath), transform: transform) }
-        ZStack(alignment: .topLeading) {
+        return ZStack(alignment: .topLeading) {
             // The shadow: the letter's silhouette — fill and outline, both
             // black at the theme's strength — moved by the offset (B §4.3).
             if let shadowColor {
@@ -277,7 +290,9 @@ private struct StickerLetterView: View {
 /// immutable by Core Graphics' contract, and the struct adds nothing
 /// mutable of its own.
 private struct StickerLetter: @unchecked Sendable {
-    let roughPath: CGPath
+    /// Nil for a glyph with no vector shape (a space): it advances the pen
+    /// but draws nothing.
+    let roughPath: CGPath?
     let penX: CGFloat
     let advanceWidth: CGFloat
 }
@@ -362,19 +377,23 @@ private struct StickerTextLayout {
             let face = Self.face(for: character, base: baseFace, ellipsis: ellipsisFace)
             let faceKey = Self.faceKey(
                 for: character, useRoundedFont: useRoundedFont, fontWeight: fontWeight)
-            guard
-                let glyph = Self.glyph(for: character, in: face),
-                let smooth = Self.fontUnitPath(
-                    forGlyph: glyph, in: face, transform: &toFontUnits)
-            else {
+            guard let glyph = Self.glyph(for: character, in: face) else {
                 // A character the face cannot draw: skip it, as the web's
                 // notdef box would (and log — DESIGN §14.16).
                 stickerLogger.debug("sticker text skipped a character the face lacks")
                 continue
             }
-            let rough = cache.roughGlyph(
-                faceKey: faceKey, scalar: character.unicodeScalars.first?.value ?? 0,
-                cut: cut, smoothPath: smooth, perPx: perPx)
+            // A space (or any glyph with no vector outline) still advances
+            // the pen: CTFontCreatePathForGlyph returns nil for it, but
+            // dropping the letter would collapse "A B" to "AB" (B §4.3).
+            let rough: CGPath?
+            if let smooth = Self.fontUnitPath(forGlyph: glyph, in: face, transform: &toFontUnits) {
+                rough = cache.roughGlyph(
+                    faceKey: faceKey, scalar: character.unicodeScalars.first?.value ?? 0,
+                    cut: cut, smoothPath: smooth, perPx: perPx)
+            } else {
+                rough = nil
+            }
 
             var advance = CGSize.zero
             _ = CTFontGetAdvancesForGlyphs(face, .horizontal, [glyph], &advance, 1)

@@ -166,14 +166,26 @@ private struct StickerIconBody: View {
         // overhang (tight hugs the glyph — B §4.2), and fills the frame's
         // height exactly.
         let glyphOffsetX = tight ? 0 : geometry.stroke * unit
+        // The Canvas clips to its own frame, but the web's <svg> overflows
+        // (overflow: visible) and its negative margins shrink the layout box
+        // without clipping (B §4.2): the centered outline shows `stroke` px
+        // outside the glyph and the hard shadow reaches down-right. Give the
+        // Canvas a bleed that covers both, draw inside it, then pin the layout
+        // back to the intended box — without clipping the overflow.
+        let shadowReach = Unit.rem(
+            max(sticker.shadowOffsetRem.width, sticker.shadowOffsetRem.height), unit: unit)
+        let bleed = geometry.stroke * unit + shadowReach + Unit.rem(0.2, unit: unit)
+        let layoutWidth = Unit.rem(geometry.layoutBoxRem.width, unit: unit)
+        let layoutHeight = Unit.rem(geometry.layoutBoxRem.height, unit: unit)
         // Symbol space → frame points: scale, then shift the bounds' origin
         // onto the glyph's spot (CGAffineTransform is row-vector: the
-        // receiver applies first).
+        // receiver applies first). The bleed shifts everything right/down so
+        // the stroke overhang and shadow stay inside the Canvas.
         let transform = CGAffineTransform(scaleX: glyphScale, y: glyphScale)
             .concatenating(
                 CGAffineTransform(
-                    translationX: glyphOffsetX - bounds.minX * glyphScale,
-                    y: -bounds.minY * glyphScale
+                    translationX: bleed + glyphOffsetX - bounds.minX * glyphScale,
+                    y: bleed - bounds.minY * glyphScale
                 ))
         // The shadow's transform carries the hard offset on top of the
         // glyph transform — zero blur, down-right on screen (B §4.5).
@@ -221,10 +233,8 @@ private struct StickerIconBody: View {
                 context.fill(Path(layer.path), with: .color(ink ? inkColor : colors.stroke))
             }
         }
-        .frame(
-            width: Unit.rem(geometry.layoutBoxRem.width, unit: unit),
-            height: Unit.rem(geometry.layoutBoxRem.height, unit: unit)
-        )
+        .frame(width: layoutWidth + bleed * 2, height: layoutHeight + bleed * 2)
+        .frame(width: layoutWidth, height: layoutHeight)
         .modifier(sticker)
     }
 

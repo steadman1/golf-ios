@@ -110,6 +110,15 @@ public struct IdleDriftModifier: ViewModifier {
     /// so the loop never completes (see `IdleDriftLoopAnimation`).
     private static let negativeAnchorOffset: Double = -1_000_000_000
 
+    /// Low Power Mode can flip while the app runs, so the drift has to stop
+    /// and resume live (B §7.6) — read it from state, refreshed by the
+    /// power-state notification, not once per body.
+    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+
+    /// Fires when Low Power Mode toggles (B §7.6).
+    private static let powerStateDidChange = NotificationCenter.default.publisher(
+        for: NSNotification.Name.NSProcessInfoPowerStateDidChange)
+
     /// Creates the drift frame.
     ///
     /// - Parameters:
@@ -127,7 +136,6 @@ public struct IdleDriftModifier: ViewModifier {
 
     @ViewBuilder
     public func body(content: Content) -> some View {
-        let lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
         let effectiveScale = scale * idleScale
         let drifts = enabled && !reduceMotion && !lowPower && effectiveScale > 0
         if drifts {
@@ -138,9 +146,15 @@ public struct IdleDriftModifier: ViewModifier {
             ) {
                 content
             }
+            .onReceive(Self.powerStateDidChange) { _ in
+                lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+            }
         } else {
             // Still, at rest: no animation, no transform (B §7.5–7.6).
             content
+                .onReceive(Self.powerStateDidChange) { _ in
+                    lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+                }
         }
     }
 }
@@ -197,6 +211,13 @@ private struct DriftContainer<Content: View>: View {
                 ) {
                     trigger = 1
                 }
+            }
+            .onDisappear {
+                // If SwiftUI preserves this container's @State across a
+                // disappear/reappear (Low Power flips the drift off and back
+                // on), reset the trigger so reappearing restarts the loop
+                // 0 → 1 instead of sitting at its old target.
+                trigger = 0
             }
     }
 }
