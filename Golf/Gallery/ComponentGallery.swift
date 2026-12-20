@@ -5,8 +5,8 @@ import SwiftUI
 /// M0 Task 10 — the component gallery (plan step 4): every sticker variant —
 /// icon sizes across §4.11's range, compound holes and cut layers, flat
 /// glyphs, tilt and mirror, text stickers and split numerals, the §4.10
-/// fill/stroke contexts, and M0 Task 11's arched titles — in the active theme,
-/// at phone and iPad widths.
+/// fill/stroke contexts, M0 Task 11's arched titles, and M0 Task 13's sticker
+/// buttons — in the active theme, at phone and iPad widths.
 ///
 /// This is the visual-verification surface (DESIGN §14.15): run it in the
 /// simulator with `-theme <golf|poker|night|pool|focus>` (and optionally
@@ -25,6 +25,10 @@ struct ComponentGallery: View {
     /// The arched-titles anchor the `-gallery-arch` launch arg scrolls to —
     /// the M0 Task 11 verification shot frames this section (DESIGN §14.15).
     private static let archAnchorID = "gallery-arch"
+    /// The sticker-buttons anchor the `-gallery-controls` launch arg scrolls
+    /// to — the M0 Task 13 verification shot frames this section
+    /// (DESIGN §14.15).
+    private static let controlsAnchorID = "gallery-controls"
 
     var body: some View {
         GeometryReader { proxy in
@@ -39,6 +43,7 @@ struct ComponentGallery: View {
                         textSection
                         archedTitlesSection
                         contextsSection
+                        controlsSection
                         Color.clear.frame(height: 1).id(Self.bottomAnchorID)
                     }
                     .padding(Unit.rem(1.6))
@@ -55,6 +60,9 @@ struct ComponentGallery: View {
                     }
                     if ProcessInfo.processInfo.arguments.contains("-gallery-arch") {
                         scrollProxy.scrollTo(Self.archAnchorID, anchor: .top)
+                    }
+                    if ProcessInfo.processInfo.arguments.contains("-gallery-controls") {
+                        scrollProxy.scrollTo(Self.controlsAnchorID, anchor: .top)
                     }
                 }
             }
@@ -205,6 +213,43 @@ struct ComponentGallery: View {
                 }
             }
         }
+    }
+
+    /// M0 Task 13's sticker buttons (B §5.3; DESIGN §8.6): the three variants
+    /// and the `.btn` content table — plain, with a tilted icon, with a
+    /// subtitle and badge, disabled — plus the stacked `.close-btn` and the
+    /// `.icon-btn` gear. Every activation plays the `tap` haptic (DESIGN
+    /// §11.5); the press scales are this gallery's interactive verification
+    /// (B §4.12).
+    private var controlsSection: some View {
+        section("Sticker buttons") {
+            row {
+                labeled(".btn") { StickerButton("Accept") {} }
+                labeled(".btn + tilted icon") {
+                    StickerButton(btn: "Accept", systemImage: "bolt.fill", systemImageTilt: -6) {}
+                }
+            }
+            row {
+                labeled(".btn + subtitle + badge") {
+                    StickerButton(btn: "Accept", subtitle: "Ranked", badge: "3") {}
+                }
+                labeled(".btn disabled") {
+                    StickerButton(btn: "Accept", disabled: true) {}
+                }
+            }
+            row {
+                labeled(".close-btn Back") {
+                    StickerButton(closeBtn: "Back", icon: "arrowshape.backward.fill") {}
+                }
+                labeled(".close-btn Refresh") {
+                    StickerButton(closeBtn: "Refresh", icon: "arrow.clockwise", iconSize: 30) {}
+                }
+                labeled(".icon-btn gear") {
+                    StickerButton(iconBtn: "gear", label: "Settings") {}
+                }
+            }
+        }
+        .id(Self.controlsAnchorID)
     }
 
     // MARK: - Helpers

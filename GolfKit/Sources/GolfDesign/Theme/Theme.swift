@@ -322,4 +322,24 @@ public struct Theme: Sendable, Equatable {
     /// Focus only: every label. // web: style.css:420
     public let fText: Color?
 
+    // MARK: - Theme family
+
+    /// Whether this is one of the web's dark themes — Poker, Night Golf and
+    /// Focus: the three the shared dark-theme override blocks key on
+    /// (style.css:130-132, 215-219, 478-490; B §8.1's theme list). Original
+    /// and Pool are the light themes. The core controls read it for their
+    /// quiet dark-theme outlines: `.btn`/`.chip` borders mix toward the fill
+    /// (style.css:488-490) and the gear's outline mixes toward the paper
+    /// (style.css:986-988).
+    ///
+    /// web: style.css:488, 986 (the two component rules keyed on the dark set)
+    public var isDarkTheme: Bool {
+        switch id {
+        case .poker, .night, .focus:
+            return true
+        case .golf, .pool:
+            return false
+        }
+    }
+
 }

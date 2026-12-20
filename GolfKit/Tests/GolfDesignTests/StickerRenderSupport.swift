@@ -17,6 +17,13 @@ func renderImage(_ view: some View, scale: CGFloat = 2) -> CGImage? {
 
 /// Stages a view in `theme` with Reduce Motion forced to `reduceMotion`.
 ///
+/// The theme carries its context triple too: on the web, switching `data-theme`
+/// re-points `--c`/`--c2`/`--ct` at the theme's own fairway colors
+/// (style.css:193-195 under each theme block), so a faithful stage sets the
+/// palette the theme would wear. A caller that scopes a surface's own triple
+/// (`.golfPalette(.seat(2))`) inside the view still wins — the inner
+/// environment value overrides the stage's (probed).
+///
 /// This SDK exposes `accessibilityReduceMotion` as get-only; the underscored
 /// key is the settable environment backing the public getter reads — the same
 /// seam `IdleDriftModifier` gates on (B §7.5).
@@ -24,6 +31,7 @@ func renderImage(_ view: some View, scale: CGFloat = 2) -> CGImage? {
 func stickerStage(_ view: some View, theme: Theme, reduceMotion: Bool) -> some View {
     view
         .golfTheme(theme)
+        .golfPalette(.context(in: theme))
         .environment(\._accessibilityReduceMotion, reduceMotion)
 }
 

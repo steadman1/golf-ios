@@ -86,8 +86,10 @@ import Testing
 
 /// B §6.8's layer table verbatim: 480 pt tile at 0.19 over 38 s, 640 pt tile
 /// at 0.13 over 52 s (style.css:706-723). Sizes are points, not rem (DESIGN
-/// §8.7).
-@Test func testCausticsConstants() throws {
+/// §8.7). `@MainActor` — the constants live on `Caustics`, a `View` the SDK
+/// isolates to the main actor, so reading them here joins that domain (the
+/// established seam for View-touching tests).
+@Test @MainActor func testCausticsConstants() throws {
     #expect(Caustics.mainTileSize == 480)
     #expect(Caustics.mainOpacity == 0.19)
     #expect(Caustics.mainDuration == 38)

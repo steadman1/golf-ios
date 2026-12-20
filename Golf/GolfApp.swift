@@ -25,22 +25,32 @@ struct GolfApp: App {
 
 /// M0's foundation surface (Task 10 step 4): the component gallery, themed by
 /// the `-theme <golf|poker|night|pool|focus>` launch argument and optionally
-/// frozen by `-reduce-motion`. The real Home pager with its five tabs lands in
-/// M4; until then the window is the gallery the sticker work is verified on.
+/// frozen by `-reduce-motion`. `-gallery-page` swaps the sticker gallery for
+/// the full-screen page scaffold (M0 Task 13; DESIGN §14.15). The real Home
+/// pager with its five tabs lands in M4; until then the window is the gallery
+/// the sticker work is verified on.
 private struct GalleryRootView: View {
     private let theme: Theme
     private let reduceMotion: Bool
+    private let showsPage: Bool
 
     init() {
         let arguments = ProcessInfo.processInfo.arguments
         theme = Self.launchTheme(arguments)
         reduceMotion = arguments.contains("-reduce-motion")
+        showsPage = arguments.contains("-gallery-page")
     }
 
     var body: some View {
-        ComponentGallery()
-            .golfTheme(theme)
-            .modifier(ForceReduceMotion(active: reduceMotion))
+        Group {
+            if showsPage {
+                PageScaffoldGallery()
+            } else {
+                ComponentGallery()
+            }
+        }
+        .golfTheme(theme)
+        .modifier(ForceReduceMotion(active: reduceMotion))
     }
 
     /// `-theme`'s value picks the theme; anything unrecognised (or no flag)
@@ -71,6 +81,25 @@ private struct ForceReduceMotion: ViewModifier {
             content.environment(\._accessibilityReduceMotion, true)
         } else {
             content
+        }
+    }
+}
+
+/// M0 Task 13 — the page scaffold verified full-screen (DESIGN §14.15;
+/// B §5.2): the web's page head — Back at the bar's left, the gear at its
+/// right, the arched title with its subtitle centered underneath
+/// (app.js:793-798's `pageHead`) — over the `.page` column on the theme's
+/// backdrop, with sticker buttons as the page's content. Run with
+/// `-theme <...> -gallery-page` (and `-reduce-motion` to freeze the title's
+/// idle drift for a stable shot).
+private struct PageScaffoldGallery: View {
+    var body: some View {
+        PageScaffold(title: "Flags", subtitle: "Earn them all") {
+            VStack(spacing: 16) {
+                StickerButton(btn: "Accept", systemImage: "bolt.fill", systemImageTilt: -6) {}
+                StickerButton(btn: "How to play", systemImage: "list.bullet.clipboard.fill") {}
+                StickerButton(closeBtn: "Refresh", icon: "arrow.clockwise", iconSize: 30) {}
+            }
         }
     }
 }
