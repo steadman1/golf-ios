@@ -33,8 +33,10 @@ extension RoughEdge {
 
     /// The end index of a number token starting at `start` — the second
     /// alternative of the web's regex, `-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?`
-    /// (ui.js:101) — or nil when no number matches there.
-    private static func numberTokenEnd(_ characters: [Character], from start: Int) -> Int? {
+    /// (ui.js:101) — or nil when no number matches there. Internal (not
+    /// private) so `IconPath`'s tokenizer (M0 Task 9) scans numbers with this
+    /// one validated scanner instead of a second copy.
+    static func numberTokenEnd(_ characters: [Character], from start: Int) -> Int? {
         guard let baseEnd = scanNumberBaseEnd(characters, from: start) else { return nil }
         return scanExponentEnd(characters, from: baseEnd)
     }

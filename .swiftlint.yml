@@ -31,6 +31,12 @@ opt_in_rules:
 # `p1`…`p8`, `s0`…`s7` — style.css:143-281), and Palette's `c`/`c2`/`ct`
 # mirror `--c`/`--c2`/`--ct` (B §2.4). These ARE the web's names; renaming
 # them would break the §14.11 search the rule exists to protect.
+#
+# M0 Task 9 adds the glyph-roughening math names: `t` is the curve parameter
+# and `s = 1 - t` its complement (`_cubic`/`_quad`, roughen.py:70-88), `v` the
+# second noise coordinate (`displace`, roughen.py:60-67; `u` is already
+# excluded above) — the names roughen.py and ui.js carry, kept so the port
+# reads against the Python twin line for line (§14.10-11).
 identifier_name:
   excluded:
     - id
@@ -50,6 +56,9 @@ identifier_name:
     - c2
     - ct
     - u
+    - s
+    - t
+    - v
     - p1
     - p2
     - p3
