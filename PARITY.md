@@ -141,3 +141,110 @@ The rules this table follows, quoted from DESIGN §2.4:
 
 *The table opens at M0 Task 1 and fills as the port reaches each appendix's
 Open items (§2.4); Task 15's gallery review added the two rows above.*
+
+## 4. M0 CPython spike (D13)
+
+The M0 CPython spike (DESIGN §17-M0, §18; plan
+`docs/superpowers/plans/2026-12-19-m0-cpython-spike.md`): a bare `PythonSpike`
+app target embeds the official PEP 730 Python iOS XCFramework, imports
+GolfBot's own `offline_table` bundle through a thin C shim (no PythonKit —
+D11's empty dependency list), and runs `start`/`act`/`bot_move`/`state`. The
+transcript (`PythonSpikeTests/TranscriptTests.swift`) mirrors
+`tests/test_offline_table.py`'s load pattern — the web CI's witness — and
+passes on the simulator (`xcodebuild test -scheme PythonSpike` → TEST
+SUCCEEDED). This section records the go/no-go numbers (the plan's Task 4)
+that M7's budget decisions rest on (§18: "the M0 spike measures before
+anything depends on it").
+
+### The pins
+
+- **Engine bundle** — `engine-bundle.json` is generated from `WEB_COMMIT`
+  `4b87c8f3a74876b534863e534a609a321012e80f` (patch `1.7.0`) by GolfBot's
+  `tools/ios/bundle_engine.py`: `offline_table.py`'s exact import closure (30
+  modules, ~15,000 lines) plus `RULES.md`, versioned by the sha256 of the file
+  set (`08386509c46637bb…`). The app bakes it in rather than fetching it to
+  run (D14, guideline 2.5.2); CI regenerates it from the pinned checkout and
+  fails on any diff (§16.2 step 1).
+- **Python** — the official PEP 730 iOS XCFramework, **3.15.3**, fetched (never
+  committed — `Vendor/` is gitignored) and sha256-pinned by
+  `tools/ios/fetch_python.sh`:
+  `0b397be1701f9a82169a0105fb726ec094b42cf0c8e8e53a0a23eb459481278e`.
+  **Why 3.15.3 and not 3.14**: python.org publishes no iOS XCFramework for any
+  3.14.x — the official PEP 730 iOS builds start at 3.15.0b1 (the
+  downloads/ios page and the 3.14.x FTP directories carry zero iOS entries).
+  The web's Pyodide is 3.14, but the engine is plain Python that GolfBot's CI
+  exercises on 3.11 and 3.14, so 3.15.3 (the newest stable official build) is
+  forward-compatible territory the spike's own transcript witnesses; DESIGN
+  §17-M0's revisit rule still applies if the spike fails.
+
+### The numbers
+
+Measured on the **iPhone 18 Pro simulator** (Xcode 27.3), Release
+configuration. **No physical iOS device is connected** (`xcrun devicectl list
+devices` lists simulated devices only), so every physical-device row is
+`PENDING — device needed`: the M0 exit criterion is a device run, and this plan
+cannot fake it (the plan's Task 3 Step 3). Methods are recorded beside every
+number. The harness is `simctl` plus the app's own `-measure` mode
+(`PythonSpike/SpikeMeasurement.swift`), which times the cold start and samples
+`phys_footprint` and writes them to a file the harness reads back; bundle size
+is the sum of `stat -f%z` over the built `.app`.
+
+| Metric | Simulator (iPhone 18 Pro, Release) | Physical device |
+|---|---|---|
+| **Bundle size** | | |
+| Total built `.app` | 254.5 MB (266,879,296 bytes) | PENDING — device needed |
+| — Python.framework (interpreter dylib) | 12.1 MB (12,681,568 bytes) | PENDING — device needed |
+| — stdlib extension frameworks (68 modules — the lib-dynload `.so`s converted to signed frameworks) | 19.4 MB (20,324,187 bytes) | PENDING — device needed |
+| — installed stdlib (`python/lib/python3.15`) | 218.9 MB (229,534,490 bytes) — of which `test/` 162.4 MB, `idlelib` 7.1 MB, runtime 49.3 MB | PENDING — device needed |
+| — `engine-bundle.json` alone | 829.7 KB (849,585 bytes) | PENDING — device needed |
+| — app binary + code signature + Info.plist | 3.3 MB (binary 489 KB; the `_CodeSignature` manifest 2.85 MB — it hashes the bundle's ~9,000 files) | PENDING — device needed |
+| Delta over a bare app | ≈ 254 MB, by subtraction (total − app binary − signature − Info.plist): the Python runtime payload (251.2 MB — framework + extensions + stdlib + bundle) plus the ~2.85 MB code-signature manifest the stdlib's file count forces; a bare app of this shape carries well under 1 MB | PENDING — device needed |
+| **Cold start** (lazy init, §6.7 — three runs; the simulator warms across them, so a range) | | |
+| launch → first frame | 406–562 ms (median ~479) — host wall clock around `simctl launch` to the app's first `onAppear`; includes simctl spawn and the dyld load of the 12.1 MB Python.framework (the app binary links it directly, `otool -L`). The app-code share (C constructor → first frame) is 162–272 ms; the interpreter is NOT initialized here | PENDING — device needed |
+| `spike_init` (`Py_InitializeFromConfig` + bundle extract + `import offline_table`) | 192–277 ms (median ~232) — timed in-app, called directly so it stands apart from the first engine call | PENDING — device needed |
+| first `start` engine call | 5–15 ms | PENDING — device needed |
+| first Swift snapshot decode | ~1–1.5 ms | PENDING — device needed |
+| warm `bot_move` (Golfbot's bounded search, capped at 1 s) | 22–496 ms, median ~307 (n=43) | PENDING — device needed |
+| warm `act` (the player's move — no search) | 0.24–2.98 ms, median ~2.3 (n=36) | PENDING — device needed |
+| **Memory** (`phys_footprint` via `task_vm_info` — what iOS charges against the app's memory limit) | | |
+| at launch, before `spike_init` | ~20.5 MB | PENDING — device needed |
+| after `spike_init` (bundle loaded + `offline_table` imported) | ~39 MB (+18.5 MB over launch) | PENDING — device needed |
+| after the Task 3 transcript (steady) | ~39–43 MB | PENDING — device needed |
+| peak | ~39–43 MB — sampled at stage boundaries; the workload's memory grows with the game, so steady sits at the peak. A continuous peak (Instruments' Allocations) is the device-run refinement | PENDING — device needed |
+
+### What the numbers say (observations for M7 — not a verdict on D13)
+
+- **Lazy init works as designed (§6.7).** The ~232 ms interpreter init is *not*
+  in the launch → first-frame path: launch pays for the app and the dyld load
+  of the Python framework, and the interpreter starts on the first engine call.
+  The launch → first-frame number is the bare spike app's, on the simulator;
+  the §15.4 budget (< 1.5 s cold launch to interactive home on the oldest
+  supported class) is a device question, pending the device run.
+- **The bundle is dominated by non-runtime stdlib.** The installed stdlib's
+  `test/` suite is 162.4 MB of its 218.9 MB — CPython's regression tests, not
+  needed to run the engine. A shipping build must strip `test/`, `idlelib` and
+  the bytecode caches; the engine's actual import closure is ~30 modules, far
+  less than the 49.3 MB "runtime" stdlib the build phase installs. The Python
+  runtime itself (framework + extensions + engine bundle) is ~32 MB. This is
+  the bundle-size lever M7's budget decision rests on.
+- **The app binary links Python.framework directly** (`otool -L`:
+  `@rpath/Python.framework/Python`, `_PyConfig_*` bound at launch), so the
+  framework is dyld-loaded at launch even though the interpreter is lazy.
+  Keeping launch wholly untouched would mean `dlopen`-ing it on first use — an
+  M7 shape question, recorded here.
+
+### Verdict
+
+**D13 simulator-verified; physical device run PENDING — device needed.**
+
+The PEP 730 build runs on this Xcode/simulator combination: the bundle imports
+with nothing missing, the transcript plays a real Solo game to its end through
+the embedded interpreter (start → scripted `act` moves → `bot_move` → `state`,
+the draw pile shrinking, Golfbot answering, the version moving on), and the §6.7
+failure policy holds — a malformed `act` answers the engine's 422 error JSON and
+a stale version the server's own 409 words, never a crash. The size/launch/
+memory numbers above are the simulator's. The M0 exit criterion — the spike ran
+a real offline table **on a device** and its numbers recorded — is not yet met,
+because no device is connected; DESIGN.md is left untouched (the spike did not
+fail, it is unfinished on the device side). When a device is paired, re-run the
+transcript and the `-measure` harness on it and fill the device column.

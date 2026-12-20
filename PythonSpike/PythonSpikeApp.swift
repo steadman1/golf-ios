@@ -83,6 +83,9 @@ struct SpikeRootView: View {
                 if ProcessInfo.processInfo.arguments.contains("-smoke") {
                     run(.start, arguments: arguments)
                 }
+                // The Task 4 measurement mode: `-measure` records the
+                // cold-start and memory numbers to a file (SpikeMeasurement).
+                SpikeMeasurement.maybeRun(engine: engine)
             }
         }
     }

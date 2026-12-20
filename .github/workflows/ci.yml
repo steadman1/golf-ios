@@ -140,17 +140,32 @@ jobs:
 
       # M0 CPython spike (DESIGN §6.7, §17-M0): the PEP 730 Python XCFramework
       # is fetched, never committed (Vendor/ is gitignored) — fetch_python.sh
-      # verifies its sha256 and skips a verified fetch. The spike's scheme
-      # builds for the simulator the runner's Xcode ships (the project targets
-      # Xcode 27, whose simulators include iPhone 18 Pro); the Golf scheme is
-      # untouched — the spike gates nothing in the app.
+      # verifies its sha256 and skips a verified fetch. The spike's scheme is
+      # then tested on an available iPhone simulator (the same discovery the
+      # snapshot step above uses — the runner's Xcode decides which); the Golf
+      # scheme is untouched — the spike gates nothing in the app, but it must
+      # keep running: the embedded interpreter is the risk D13 rests on.
       - name: Fetch the Python XCFramework (M0 CPython spike)
         run: bash tools/ios/fetch_python.sh
 
-      - name: Build — PythonSpike (iOS Simulator)
+      - name: Test — PythonSpike (iOS Simulator)
+        # The spike's smoke tests and the offline-table transcript
+        # (PythonSpikeTests/) run hosted by PythonSpike.app on the simulator —
+        # the plan's Task 3 witness that the bundle imports and a real Solo game
+        # plays to its end through the embedded interpreter.
         run: |
-          xcodebuild build \
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices):
+              for device in devices[runtime]:
+                  if device["isAvailable"] and device["name"].startswith("iPhone"):
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit(1)
+          ') || { echo "::error title=No simulator::no available iPhone simulator on this runner"; exit 1; }
+          echo "Running PythonSpike tests on simulator $UDID"
+          xcodebuild test \
             -project Golf.xcodeproj \
             -scheme PythonSpike \
-            -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
-            -configuration Debug
+            -destination "platform=iOS Simulator,id=$UDID"

@@ -17,6 +17,7 @@
 		4399ABC69C185231F2E680DB /* Transcript.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C973D3351E769DE611ED69 /* Transcript.swift */; };
 		488D26ACFA852BAC4AAFB54C /* galleryMatchesBaseline.gallery-pool-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */; };
 		5B17E362E738DA81978B402A /* GallerySnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */; };
+		7699384C98D40AFFA8C6F4FD /* SpikeMeasurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A89BD365BAAF3444FF2FC0 /* SpikeMeasurement.swift */; };
 		81A698C8F3E5CD40FA2206FB /* galleryMatchesBaseline.gallery-golf-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */; };
 		892C78B56BC94CA51436D513 /* SpikeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */; };
 		8B0861B7C2B141BFFD5DDA12 /* galleryMatchesBaseline.gallery-focus-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */; };
@@ -30,6 +31,7 @@
 		D6424E58C010D01501297825 /* GolfFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = D52DCE48A8B954F33E52EDD0 /* GolfFeatures */; };
 		DAD40321BE2EB3C3235B70E8 /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9991701E668BB31EA18AAB5 /* Python.xcframework */; };
 		DE40C97939BE39A377286ECF /* galleryMatchesBaseline.gallery-pool-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */; };
+		E3F555D1023A8EA45DD010E4 /* SpikeMeasureMarker.c in Sources */ = {isa = PBXBuildFile; fileRef = 13757243D0028C5A49A333EF /* SpikeMeasureMarker.c */; };
 		E9FE6EC1981DD61B15B76E7A /* GalleryRender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */; };
 		EDD4D7FFC2FA55519EF0D8D8 /* galleryMatchesBaseline.gallery-poker-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */; };
 		F07833B9C20C29EBF0D6476B /* BackdropSources.json in Resources */ = {isa = PBXBuildFile; fileRef = 926376290A8AEBA15D0DFC1C /* BackdropSources.json */; };
@@ -70,7 +72,9 @@
 /* Begin PBXFileReference section */
 		00062478B0B2C93354E0EC16 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		02638004F06CC2BD4C448180 /* PythonSpike.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PythonSpike.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0501CDEF55C6D415974EAF07 /* SpikeMeasureMarker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpikeMeasureMarker.h; sourceTree = "<group>"; };
 		1233555224B05F2F42D170EA /* SpikeShim.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpikeShim.c; sourceTree = "<group>"; };
+		13757243D0028C5A49A333EF /* SpikeMeasureMarker.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpikeMeasureMarker.c; sourceTree = "<group>"; };
 		147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-pool-phone.png"; sourceTree = "<group>"; };
 		231DCB24D241F7C61896D2D1 /* SpikeEngineSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeEngineSmokeTests.swift; sourceTree = "<group>"; };
 		2A14CB79F8F29E6F52E82D05 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
@@ -78,6 +82,7 @@
 		332A3273CD82D58CADBFC707 /* galleryMatchesBaseline.gallery-night-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-night-phone.png"; sourceTree = "<group>"; };
 		3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-pool-ipad.png"; sourceTree = "<group>"; };
 		549527D9240842480231E7CB /* PythonSpikeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PythonSpikeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		59A89BD365BAAF3444FF2FC0 /* SpikeMeasurement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeMeasurement.swift; sourceTree = "<group>"; };
 		5D0E9800A69808BF09E1ABDB /* Golf.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Golf.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryRender.swift; sourceTree = "<group>"; };
 		722334944D3730C47DAC60F6 /* PythonSpike-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "PythonSpike-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -200,6 +205,9 @@
 				722334944D3730C47DAC60F6 /* PythonSpike-Bridging-Header.h */,
 				A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */,
 				C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */,
+				13757243D0028C5A49A333EF /* SpikeMeasureMarker.c */,
+				0501CDEF55C6D415974EAF07 /* SpikeMeasureMarker.h */,
+				59A89BD365BAAF3444FF2FC0 /* SpikeMeasurement.swift */,
 				1233555224B05F2F42D170EA /* SpikeShim.c */,
 				D6C973D3351E769DE611ED69 /* Transcript.swift */,
 				34FFD29DE7583F168E38CC97 /* include */,
@@ -473,6 +481,8 @@
 			files = (
 				335535B78ABCED336A3D99BC /* PythonSpikeApp.swift in Sources */,
 				892C78B56BC94CA51436D513 /* SpikeEngine.swift in Sources */,
+				E3F555D1023A8EA45DD010E4 /* SpikeMeasureMarker.c in Sources */,
+				7699384C98D40AFFA8C6F4FD /* SpikeMeasurement.swift in Sources */,
 				3E16AA1C3EAFD4916C9FE457 /* SpikeShim.c in Sources */,
 				4399ABC69C185231F2E680DB /* Transcript.swift in Sources */,
 			);
