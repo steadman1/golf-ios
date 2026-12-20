@@ -10,17 +10,23 @@
 		1A8BBEE2E3FD2A9D539A8176 /* galleryMatchesBaseline.gallery-poker-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = F63102B4A01BD065C5910F6F /* galleryMatchesBaseline.gallery-poker-ipad.png */; };
 		1C014B72BCF49EA58B16634B /* GolfApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BE579BAC7EE841489CC007 /* GolfApp.swift */; };
 		29C2FDFC924437CAE037B054 /* galleryMatchesBaseline.gallery-focus-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */; };
+		335535B78ABCED336A3D99BC /* PythonSpikeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */; };
+		3E16AA1C3EAFD4916C9FE457 /* SpikeShim.c in Sources */ = {isa = PBXBuildFile; fileRef = 1233555224B05F2F42D170EA /* SpikeShim.c */; };
 		42E229E42523A0BD16E949E4 /* galleryMatchesBaseline.gallery-golf-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */; };
 		488D26ACFA852BAC4AAFB54C /* galleryMatchesBaseline.gallery-pool-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */; };
 		5B17E362E738DA81978B402A /* GallerySnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */; };
 		81A698C8F3E5CD40FA2206FB /* galleryMatchesBaseline.gallery-golf-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */; };
+		892C78B56BC94CA51436D513 /* SpikeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */; };
 		8B0861B7C2B141BFFD5DDA12 /* galleryMatchesBaseline.gallery-focus-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */; };
 		A1273DC00EBDDFEC9223BEEF /* galleryMatchesBaseline.gallery-night-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = F14004BB723BB7662B356F43 /* galleryMatchesBaseline.gallery-night-ipad.png */; };
 		A8D701076E69F8B7EF9D3C77 /* galleryMatchesBaseline.gallery-night-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 332A3273CD82D58CADBFC707 /* galleryMatchesBaseline.gallery-night-phone.png */; };
 		B71C4E10727B32445B2B6454 /* GolfDesign in Frameworks */ = {isa = PBXBuildFile; productRef = 7404B824DAB220A29D6AAF1E /* GolfDesign */; };
 		B9F18052F67B1AABB04CF297 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00062478B0B2C93354E0EC16 /* Assets.xcassets */; };
+		BC90215CE35088FC9F39973A /* Python.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B9991701E668BB31EA18AAB5 /* Python.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		BD4081C2840A371947FFD67B /* ComponentGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B84E5DF00B00C1D46AC13B /* ComponentGallery.swift */; };
+		C9C6CA3B732F6731919623C9 /* SpikeEngineSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231DCB24D241F7C61896D2D1 /* SpikeEngineSmokeTests.swift */; };
 		D6424E58C010D01501297825 /* GolfFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = D52DCE48A8B954F33E52EDD0 /* GolfFeatures */; };
+		DAD40321BE2EB3C3235B70E8 /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9991701E668BB31EA18AAB5 /* Python.xcframework */; };
 		DE40C97939BE39A377286ECF /* galleryMatchesBaseline.gallery-pool-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */; };
 		E9FE6EC1981DD61B15B76E7A /* GalleryRender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */; };
 		EDD4D7FFC2FA55519EF0D8D8 /* galleryMatchesBaseline.gallery-poker-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */; };
@@ -36,24 +42,54 @@
 			remoteGlobalIDString = CE275002A47190CF7D2471C6;
 			remoteInfo = Golf;
 		};
+		4C34B60B12118A2505E274CB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C69C73A075B91F0576D2B626 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E93195AD9C13705D59D6E75C;
+			remoteInfo = PythonSpike;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3A20DFD15098A598688E9A0F /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				BC90215CE35088FC9F39973A /* Python.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		00062478B0B2C93354E0EC16 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		02638004F06CC2BD4C448180 /* PythonSpike.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PythonSpike.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1233555224B05F2F42D170EA /* SpikeShim.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpikeShim.c; sourceTree = "<group>"; };
 		147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-pool-phone.png"; sourceTree = "<group>"; };
+		231DCB24D241F7C61896D2D1 /* SpikeEngineSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeEngineSmokeTests.swift; sourceTree = "<group>"; };
 		2A14CB79F8F29E6F52E82D05 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-golf-ipad.png"; sourceTree = "<group>"; };
 		332A3273CD82D58CADBFC707 /* galleryMatchesBaseline.gallery-night-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-night-phone.png"; sourceTree = "<group>"; };
 		3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-pool-ipad.png"; sourceTree = "<group>"; };
+		549527D9240842480231E7CB /* PythonSpikeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PythonSpikeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5D0E9800A69808BF09E1ABDB /* Golf.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Golf.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryRender.swift; sourceTree = "<group>"; };
+		722334944D3730C47DAC60F6 /* PythonSpike-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "PythonSpike-Bridging-Header.h"; sourceTree = "<group>"; };
 		74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-poker-phone.png"; sourceTree = "<group>"; };
 		86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-focus-phone.png"; sourceTree = "<group>"; };
 		926376290A8AEBA15D0DFC1C /* BackdropSources.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BackdropSources.json; sourceTree = "<group>"; };
+		A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PythonSpikeApp.swift; sourceTree = "<group>"; };
 		A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GallerySnapshotTests.swift; sourceTree = "<group>"; };
 		AA668FAFAB453D76467A7C3D /* GolfDesignSnapshotTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GolfDesignSnapshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE69864605133E7C1FA0857E /* SpikeShim.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpikeShim.h; sourceTree = "<group>"; };
 		B0B84E5DF00B00C1D46AC13B /* ComponentGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentGallery.swift; sourceTree = "<group>"; };
+		B9991701E668BB31EA18AAB5 /* Python.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Python.xcframework; path = Vendor/Python/Python.xcframework; sourceTree = "<group>"; };
 		BC26C85E733B6DD73D7BE2EE /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeEngine.swift; sourceTree = "<group>"; };
 		D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-focus-ipad.png"; sourceTree = "<group>"; };
 		E02408E5073B5B69396A677A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-golf-phone.png"; sourceTree = "<group>"; };
@@ -69,6 +105,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				D6424E58C010D01501297825 /* GolfFeatures in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		77E429B76AD413198695A8AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DAD40321BE2EB3C3235B70E8 /* Python.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -104,11 +148,21 @@
 			path = __Snapshots__;
 			sourceTree = "<group>";
 		};
+		34FFD29DE7583F168E38CC97 /* include */ = {
+			isa = PBXGroup;
+			children = (
+				AE69864605133E7C1FA0857E /* SpikeShim.h */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
 		645630E2EAF73BE6102308BF /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				5D0E9800A69808BF09E1ABDB /* Golf.app */,
 				AA668FAFAB453D76467A7C3D /* GolfDesignSnapshotTests.xctest */,
+				02638004F06CC2BD4C448180 /* PythonSpike.app */,
+				549527D9240842480231E7CB /* PythonSpikeTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -120,6 +174,9 @@
 				30B5D377C18B1037CA8D800F /* Golf */,
 				B0D5340CD9D6041D868ECCE6 /* GolfDesignSnapshotTests */,
 				9D56D68C22775F34B043BB2B /* Packages */,
+				8B5DA9950A6778538A1DC319 /* PythonSpike */,
+				FF6209740F0A267B141D08D3 /* PythonSpikeTests */,
+				A7D143A6B98BC5F00EFDA842 /* Frameworks */,
 				645630E2EAF73BE6102308BF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -131,6 +188,18 @@
 				2A14CB79F8F29E6F52E82D05 /* Release.xcconfig */,
 			);
 			path = Config;
+			sourceTree = "<group>";
+		};
+		8B5DA9950A6778538A1DC319 /* PythonSpike */ = {
+			isa = PBXGroup;
+			children = (
+				722334944D3730C47DAC60F6 /* PythonSpike-Bridging-Header.h */,
+				A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */,
+				C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */,
+				1233555224B05F2F42D170EA /* SpikeShim.c */,
+				34FFD29DE7583F168E38CC97 /* include */,
+			);
+			path = PythonSpike;
 			sourceTree = "<group>";
 		};
 		9D56D68C22775F34B043BB2B /* Packages */ = {
@@ -166,6 +235,14 @@
 			path = Gallery;
 			sourceTree = "<group>";
 		};
+		A7D143A6B98BC5F00EFDA842 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B9991701E668BB31EA18AAB5 /* Python.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		B0D5340CD9D6041D868ECCE6 /* GolfDesignSnapshotTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -175,6 +252,14 @@
 			);
 			name = GolfDesignSnapshotTests;
 			path = GolfKit/Tests/GolfDesignSnapshotTests;
+			sourceTree = "<group>";
+		};
+		FF6209740F0A267B141D08D3 /* PythonSpikeTests */ = {
+			isa = PBXGroup;
+			children = (
+				231DCB24D241F7C61896D2D1 /* SpikeEngineSmokeTests.swift */,
+			);
+			path = PythonSpikeTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -202,6 +287,24 @@
 			productReference = AA668FAFAB453D76467A7C3D /* GolfDesignSnapshotTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		CD76A6AF29251FA98D46AEF6 /* PythonSpikeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AEFD5678E6099DB54644CFA6 /* Build configuration list for PBXNativeTarget "PythonSpikeTests" */;
+			buildPhases = (
+				2B3C27C591C4B6A174605ADB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BB86C44B45AED92CFCE628FA /* PBXTargetDependency */,
+			);
+			name = PythonSpikeTests;
+			packageProductDependencies = (
+			);
+			productName = PythonSpikeTests;
+			productReference = 549527D9240842480231E7CB /* PythonSpikeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		CE275002A47190CF7D2471C6 /* Golf */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D03E7C769EF05DB1AE0ABDAF /* Build configuration list for PBXNativeTarget "Golf" */;
@@ -220,6 +323,26 @@
 			);
 			productName = Golf;
 			productReference = 5D0E9800A69808BF09E1ABDB /* Golf.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E93195AD9C13705D59D6E75C /* PythonSpike */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 685E9B58C7B12B32EC78518F /* Build configuration list for PBXNativeTarget "PythonSpike" */;
+			buildPhases = (
+				BAF6F5D211328694DAB8A7E4 /* Sources */,
+				77E429B76AD413198695A8AC /* Frameworks */,
+				3A20DFD15098A598688E9A0F /* Embed Frameworks */,
+				E8E815FC49E12750079AE2FE /* BuildPythonStdlib */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PythonSpike;
+			packageProductDependencies = (
+			);
+			productName = PythonSpike;
+			productReference = 02638004F06CC2BD4C448180 /* PythonSpike.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -253,6 +376,8 @@
 			targets = (
 				CE275002A47190CF7D2471C6 /* Golf */,
 				99B91455904CF2A6C842B2FB /* GolfDesignSnapshotTests */,
+				E93195AD9C13705D59D6E75C /* PythonSpike */,
+				CD76A6AF29251FA98D46AEF6 /* PythonSpikeTests */,
 			);
 		};
 /* End PBXProject section */
@@ -286,7 +411,37 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		E8E815FC49E12750079AE2FE /* BuildPythonStdlib */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = BuildPythonStdlib;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nsource \"$PROJECT_DIR/Vendor/Python/Python.xcframework/build/utils.sh\"\ninstall_python \"Vendor/Python/Python.xcframework\"\ncp \"$PROJECT_DIR/GolfKit/Sources/GolfEngine/Resources/engine-bundle.json\" \"$CODESIGNING_FOLDER_PATH/engine-bundle.json\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
+		2B3C27C591C4B6A174605ADB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9C6CA3B732F6731919623C9 /* SpikeEngineSmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		81C4FB93AEDA57A9401257DF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -305,6 +460,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BAF6F5D211328694DAB8A7E4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				335535B78ABCED336A3D99BC /* PythonSpikeApp.swift in Sources */,
+				892C78B56BC94CA51436D513 /* SpikeEngine.swift in Sources */,
+				3E16AA1C3EAFD4916C9FE457 /* SpikeShim.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -312,6 +477,11 @@
 			isa = PBXTargetDependency;
 			target = CE275002A47190CF7D2471C6 /* Golf */;
 			targetProxy = 1F86E125264E6B8D731F7CAB /* PBXContainerItemProxy */;
+		};
+		BB86C44B45AED92CFCE628FA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E93195AD9C13705D59D6E75C /* PythonSpike */;
+			targetProxy = 4C34B60B12118A2505E274CB /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -475,6 +645,92 @@
 			};
 			name = Debug;
 		};
+		428AECC079BBD4F62EF069CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PythonSpike.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PythonSpike";
+			};
+			name = Debug;
+		};
+		790C0FF418F46E729E01F890 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PythonSpike.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PythonSpike";
+			};
+			name = Release;
+		};
+		8928C49593EF8EF59779419D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/Python\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sleptsov.golf.spike;
+				PRODUCT_NAME = PythonSpike;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "PythonSpike/PythonSpike-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = 1;
+				USER_SCRIPT_SANDBOXING = NO;
+			};
+			name = Release;
+		};
+		C65C839A13387B112B507252 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/Python\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sleptsov.golf.spike;
+				PRODUCT_NAME = PythonSpike;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "PythonSpike/PythonSpike-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = 1;
+				USER_SCRIPT_SANDBOXING = NO;
+			};
+			name = Debug;
+		};
 		EA0E1BA9FF6CE2729A7A6FDA /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -523,11 +779,29 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		685E9B58C7B12B32EC78518F /* Build configuration list for PBXNativeTarget "PythonSpike" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C65C839A13387B112B507252 /* Debug */,
+				8928C49593EF8EF59779419D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		8DF148B11AA445A11085D497 /* Build configuration list for PBXNativeTarget "GolfDesignSnapshotTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				34FFBD7EC34FC5704A086D8F /* Debug */,
 				EA0E1BA9FF6CE2729A7A6FDA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AEFD5678E6099DB54644CFA6 /* Build configuration list for PBXNativeTarget "PythonSpikeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				428AECC079BBD4F62EF069CE /* Debug */,
+				790C0FF418F46E729E01F890 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

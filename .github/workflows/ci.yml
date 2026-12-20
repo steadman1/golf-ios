@@ -137,3 +137,20 @@ jobs:
             -scheme Golf \
             -destination 'generic/platform=iOS Simulator' \
             -configuration Debug
+
+      # M0 CPython spike (DESIGN §6.7, §17-M0): the PEP 730 Python XCFramework
+      # is fetched, never committed (Vendor/ is gitignored) — fetch_python.sh
+      # verifies its sha256 and skips a verified fetch. The spike's scheme
+      # builds for the simulator the runner's Xcode ships (the project targets
+      # Xcode 27, whose simulators include iPhone 18 Pro); the Golf scheme is
+      # untouched — the spike gates nothing in the app.
+      - name: Fetch the Python XCFramework (M0 CPython spike)
+        run: bash tools/ios/fetch_python.sh
+
+      - name: Build — PythonSpike (iOS Simulator)
+        run: |
+          xcodebuild build \
+            -project Golf.xcodeproj \
+            -scheme PythonSpike \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
+            -configuration Debug
