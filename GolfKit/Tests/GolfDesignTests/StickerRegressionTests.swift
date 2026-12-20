@@ -86,3 +86,52 @@ import Testing
             "the shadow must extend below the layout box, not be sliced at it")
     }
 }
+
+/// The crossed-flag icon carries three layers in array order — back flag,
+/// the white knockout separator, front flag — and `ui.js:248` draws them in
+/// that order (B §4.2: layers draw in `data.l` array order). The separator
+/// must land BETWEEN the flags, not on top: the front flag has to keep its
+/// green fill instead of being buried under the white cut. Both flags must
+/// read green in the golf theme.
+@Test @MainActor func testFlagBothFlagsKeepGreenFill() throws {
+    let image = try #require(
+        renderImage(
+            stickerStage(
+                StickerIcon("flag.2.crossed.fill", size: 40, idle: false),
+                theme: .golf,
+                reduceMotion: true
+            )
+            .golfPalette(.context(in: .golf))
+            .frame(width: 200, height: 200)),
+        "the flag should render")
+    let pixels = Pixels(image)
+    guard let bounds = pixels.inkBounds else {
+        Issue.record("the flag should draw ink")
+        return
+    }
+    func greenCount(from startX: Int, to endX: Int) -> Int {
+        var count = 0
+        for y in Int(bounds.minY)...Int(bounds.maxY) {
+            for x in startX...endX {
+                let sample = pixels.pixel(atX: x, atY: y)
+                guard sample.alpha > 8 else { continue }
+                let isGreen =
+                    sample.green > 100
+                    && sample.green > sample.red + 20 && sample.green > sample.blue + 20
+                if isGreen {
+                    count += 1
+                }
+            }
+        }
+        return count
+    }
+    let midX = Int(bounds.midX)
+    let leftGreen = greenCount(from: Int(bounds.minX), to: midX)
+    let rightGreen = greenCount(from: midX, to: Int(bounds.maxX))
+    #expect(
+        leftGreen > rightGreen / 3,
+        "back flag keeps green, not buried under the separator (left=\(leftGreen), right=\(rightGreen))"
+    )
+    #expect(
+        rightGreen > 40, "the front (right) flag must keep its green fill (right=\(rightGreen))")
+}

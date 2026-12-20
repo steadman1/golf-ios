@@ -206,31 +206,43 @@ private struct StickerIconBody: View {
         let inkColor = fillOverride ?? Color.primary
 
         return Canvas { context, _ in
+            // The shadow is the whole <svg> silhouette (the CSS drop-shadow
+            // lands on the element), so every layer contributes: cut layers
+            // fill only (their web path carries no stroke), body layers
+            // stroke+fill.
             if hasShadow {
-                for layer in layers where !layer.isCut {
+                for layer in layers {
                     context.transform = shadowTransform
-                    context.fill(Path(layer.path), with: .color(colors.shadow))
-                    context.stroke(Path(layer.path), with: .color(colors.shadow), style: outline)
+                    if layer.isCut {
+                        if !ink {
+                            context.fill(Path(layer.path), with: .color(colors.shadow))
+                        }
+                    } else {
+                        context.stroke(
+                            Path(layer.path), with: .color(colors.shadow), style: outline)
+                        context.fill(Path(layer.path), with: .color(colors.shadow))
+                    }
                 }
             }
-            // Body layers: the centered stroke painted UNDER the fill
-            // (paint-order: stroke fill — B §4.2). The fill uses the default
-            // nonzero winding — the same rule the web's inline SVG uses — so
-            // the symbol's own winding keeps compound holes (the gear's
-            // center, the 4.circle ring) hollow, while overlapping cut bars
-            // (the xmark's X) stay solid instead of knocking each other out.
-            for layer in layers where !layer.isCut {
+            // The body, in array order exactly as ui.js:248 emits it (B §4.2:
+            // the layers draw in `data.l` order). A cut layer — the crossed
+            // flag's knockout separator — paints BETWEEN the body layers it
+            // separates, so the front flag lands on top of the separator
+            // instead of being buried under it. Centered stroke under the fill
+            // (paint-order: stroke fill); the fill uses the default nonzero
+            // winding so compound holes stay hollow while overlapping cut bars
+            // stay solid.
+            for layer in layers {
                 context.transform = transform
-                if !ink {
-                    context.stroke(Path(layer.path), with: .color(colors.stroke), style: outline)
+                if layer.isCut {
+                    context.fill(Path(layer.path), with: .color(ink ? inkColor : colors.stroke))
+                } else {
+                    if !ink {
+                        context.stroke(
+                            Path(layer.path), with: .color(colors.stroke), style: outline)
+                    }
+                    context.fill(Path(layer.path), with: .color(ink ? inkColor : colors.fill))
                 }
-                context.fill(Path(layer.path), with: .color(ink ? inkColor : colors.fill))
-            }
-            // Cut-out layers on top, filled in the stroke color, no stroke
-            // (B §4.2) — the detail reads as the outline showing through.
-            for layer in layers where layer.isCut {
-                context.transform = transform
-                context.fill(Path(layer.path), with: .color(ink ? inkColor : colors.stroke))
             }
         }
         .frame(width: layoutWidth + bleed * 2, height: layoutHeight + bleed * 2)
