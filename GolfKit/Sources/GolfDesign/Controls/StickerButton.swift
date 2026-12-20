@@ -154,19 +154,23 @@ public struct StickerButton: View {
     /// riding its top-right corner.
     private var btnContent: some View {
         HStack(spacing: Unit.rem(0.8, unit: unit)) {
-            if let leadingIcon {
+            if let leadingIcon, showsBtnLeadingIcon {
                 StickerIcon(
                     leadingIcon, size: leadingIconSize, tilt: leadingIconTilt,
                     mirrored: leadingIconMirrored, fill: palette.c2, stroke: palette.c)
             }
             labelColumn
-            if let trailingIcon {
+            if let trailingIcon, showsBtnTrailingIcon {
                 StickerIcon(
                     trailingIcon, size: trailingIconSize, tilt: trailingIconTilt,
                     mirrored: trailingIconMirrored, fill: palette.c2, stroke: palette.c)
             }
         }
-        .padding(Unit.rem(1, unit: unit))
+        // The web's box-sizing: border-box sits the 0.4 rem border OUTSIDE the
+        // 1 rem padding (style.css:604, 1197-1198): 1.4 rem from the outer
+        // edge to the content, so a full 1.0 rem of fill shows inside the
+        // border rather than the 0.6 rem an inward strokeBorder would leave.
+        .padding(Unit.rem(1.4, unit: unit))
         .frame(minHeight: Unit.rem(7.2, unit: unit))
         .background {
             RoundedRectangle(cornerRadius: Unit.rem(2.4, unit: unit))
@@ -181,6 +185,19 @@ public struct StickerButton: View {
                 badgeBubble(badge)
             }
         }
+    }
+
+    /// Focus keeps only the icons that do something (style.css:6952-6957):
+    /// "every .btn already says what it is in words, so the picture beside
+    /// them goes" — a `.btn`'s tilted (decorative) icon is dropped there. An
+    /// untilted `.btn` icon stays; Back and the table's own actions keep
+    /// theirs because they are `.close-btn`/`.icon-btn`, not `.btn`.
+    private var showsBtnLeadingIcon: Bool {
+        !(theme.id == .focus && leadingIconTilt != nil)
+    }
+
+    private var showsBtnTrailingIcon: Bool {
+        !(theme.id == .focus && trailingIconTilt != nil)
     }
 
     /// The label and its `.sub` line (style.css:1201, 1268-1273).

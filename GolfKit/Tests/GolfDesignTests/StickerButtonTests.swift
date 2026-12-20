@@ -295,6 +295,31 @@ private func matches(_ pixel: Pixel, _ color: Color, tolerance: Int = 16) -> Boo
         "the icon's placement must move its ink")
 }
 
+/// Focus keeps only the icons that do something (style.css:6952-6957):
+/// "every .btn already says what it is in words, so the picture beside them
+/// goes" — a `.btn`'s tilted (decorative) icon is dropped on Focus, so the
+/// button renders exactly as the plain one. Back and the table's own actions
+/// keep theirs because they are `.close-btn`/`.icon-btn`, not `.btn`.
+@Test @MainActor func testStickerButtonFocusHidesTiltedIcon() throws {
+    let tilted = try #require(
+        renderImage(
+            stickerStage(
+                StickerButton(btn: "Accept", systemImage: "bolt.fill", systemImageTilt: -6) {},
+                theme: .focus, reduceMotion: true
+            )
+            .frame(width: 280, height: 120)),
+        "the tilted-icon button should render on focus")
+    let plain = try #require(
+        renderImage(
+            stickerStage(StickerButton("Accept") {}, theme: .focus, reduceMotion: true)
+                .frame(width: 280, height: 120)),
+        "the plain button should render on focus")
+    #expect(
+        differingPixelCount(tilted, plain) == 0,
+        "focus hides the .btn's tilted icon: \(differingPixelCount(tilted, plain)) px differ"
+    )
+}
+
 /// The count of pixels that differ between two same-sized renders — the
 /// mirror flip, the icon's placement and the subtitle line all move ink this
 /// way. Self-contained so this file needs no helper from its sibling.

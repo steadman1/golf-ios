@@ -95,9 +95,12 @@ private struct ForceReduceMotion: ViewModifier {
 private struct PageScaffoldGallery: View {
     var body: some View {
         PageScaffold(title: "Flags", subtitle: "Earn them all") {
-            VStack(spacing: 16) {
+            VStack(alignment: .leading, spacing: 16) {
                 StickerButton(btn: "Accept", systemImage: "bolt.fill", systemImageTilt: -6) {}
-                StickerButton(btn: "How to play", systemImage: "list.bullet.clipboard.fill") {}
+                StickerButton(
+                    btn: "How to play", systemImage: "list.bullet.clipboard.fill",
+                    systemImageTilt: -6
+                ) {}
                 StickerButton(closeBtn: "Refresh", icon: "arrow.clockwise", iconSize: 30) {}
             }
         }
