@@ -4,8 +4,9 @@ import SwiftUI
 
 /// M0 Task 10 — the component gallery (plan step 4): every sticker variant —
 /// icon sizes across §4.11's range, compound holes and cut layers, flat
-/// glyphs, tilt and mirror, text stickers and split numerals, and the §4.10
-/// fill/stroke contexts — in the active theme, at phone and iPad widths.
+/// glyphs, tilt and mirror, text stickers and split numerals, the §4.10
+/// fill/stroke contexts, and M0 Task 11's arched titles — in the active theme,
+/// at phone and iPad widths.
 ///
 /// This is the visual-verification surface (DESIGN §14.15): run it in the
 /// simulator with `-theme <golf|poker|night|pool|focus>` (and optionally
@@ -21,6 +22,9 @@ struct ComponentGallery: View {
     /// verification affordance so a second screenshot can show the text and
     /// §4.10 sections together (DESIGN §14.15).
     private static let bottomAnchorID = "gallery-bottom"
+    /// The arched-titles anchor the `-gallery-arch` launch arg scrolls to —
+    /// the M0 Task 11 verification shot frames this section (DESIGN §14.15).
+    private static let archAnchorID = "gallery-arch"
 
     var body: some View {
         GeometryReader { proxy in
@@ -33,6 +37,7 @@ struct ComponentGallery: View {
                         glyphsSection
                         tiltSection
                         textSection
+                        archedTitlesSection
                         contextsSection
                         Color.clear.frame(height: 1).id(Self.bottomAnchorID)
                     }
@@ -47,6 +52,9 @@ struct ComponentGallery: View {
                 .onAppear {
                     if ProcessInfo.processInfo.arguments.contains("-gallery-bottom") {
                         scrollProxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
+                    }
+                    if ProcessInfo.processInfo.arguments.contains("-gallery-arch") {
+                        scrollProxy.scrollTo(Self.archAnchorID, anchor: .top)
                     }
                 }
             }
@@ -138,6 +146,39 @@ struct ComponentGallery: View {
         }
     }
 
+    /// The arched title family (M0 Task 11; B §5.2): a tab title, the same
+    /// with spaces, a section title a size down, a seat title in seat 2's
+    /// colors, the >15-character shrink, and the subtitle line. The tab and
+    /// section titles are blue on every theme (`--p1b`/`--p1`) whatever the
+    /// tab's color; only the seat title takes its seat's context triple.
+    private var archedTitlesSection: some View {
+        section("Arched titles") {
+            VStack(alignment: .center, spacing: 18) {
+                labeled("Flags — tab") {
+                    ArchedTitle("Flags").frame(maxWidth: .infinity)
+                }
+                labeled("Start a Game — tab with spaces") {
+                    ArchedTitle("Start a Game").frame(maxWidth: .infinity)
+                }
+                labeled("Puzzle Rush — section") {
+                    ArchedTitle("Puzzle Rush", style: .section).frame(maxWidth: .infinity)
+                }
+                labeled("Seat 2 — seat 2 colors") {
+                    ArchedTitle("Seat 2", style: .seat)
+                        .golfPalette(.seat(2, in: theme))
+                        .frame(maxWidth: .infinity)
+                }
+                labeled("A Very Long Table Name Here — over 15 chars") {
+                    ArchedTitle("A Very Long Table Name Here").frame(maxWidth: .infinity)
+                }
+                labeled("Aces — with subtitle") {
+                    ArchedTitle("Aces", subtitle: "Earn them all").frame(maxWidth: .infinity)
+                }
+            }
+        }
+        .id(Self.archAnchorID)
+    }
+
     /// §4.10's table: where a sticker gets its `--fill` / `--stroke`.
     private var contextsSection: some View {
         section("§4.10 contexts") {
@@ -213,5 +254,27 @@ struct ComponentGallery: View {
     ComponentGallery()
         .golfTheme(.golf)
         .environment(\._accessibilityReduceMotion, true)
+        .frame(width: 393, height: 852)
+}
+
+// M0 Task 11 — the arched titles verified on every theme (DESIGN §14.15):
+// the tab titles stay blue (`--p1b`/`--p1`) on each, only the seat title
+// takes its seat's colors.
+
+#Preview("iPhone · night") {
+    ComponentGallery()
+        .golfTheme(.night)
+        .frame(width: 393, height: 852)
+}
+
+#Preview("iPhone · pool") {
+    ComponentGallery()
+        .golfTheme(.pool)
+        .frame(width: 393, height: 852)
+}
+
+#Preview("iPhone · focus") {
+    ComponentGallery()
+        .golfTheme(.focus)
         .frame(width: 393, height: 852)
 }
