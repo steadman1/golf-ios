@@ -15,6 +15,28 @@ import SwiftUI
 /// under fill, hard shadow, idle drift — so what you see is what ships.
 struct ComponentGallery: View {
     @Environment(\.theme) private var theme
+    /// M0 Task 14: the app-root overlay owners the triggers raise (DESIGN
+    /// §5.3) — optional because the hosts draw nothing until a presenter or
+    /// center is injected at the composition root.
+    @Environment(\.sheetPresenter) private var sheetPresenter
+    @Environment(\.toastCenter) private var toastCenter
+
+    /// M0 Task 14's demo sheet — what the gallery's trigger and the
+    /// `-gallery-sheet` launch arg present (DESIGN §14.15): a title in the
+    /// head and a few rows, enough to verify the sheet's chrome (scrim, card,
+    /// border, sticky Close, tail) against the web.
+    static let demoSheet = AnySheetRoute(id: "gallery-demo", title: "Settings") {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Sound effects")
+            Text("Haptics")
+            Text("Notifications")
+            StickerIcon("star.fill", size: 30)
+        }
+    }
+
+    /// M0 Task 14's demo toast — what the gallery's trigger and the
+    /// `-gallery-toast` launch arg raise.
+    static let demoToastMessage = "Someone joined the Ranked queue. Tap Ranked to play them."
 
     /// §4.11's icon sizes in use, a representative span of the 12–64 range.
     private static let iconSizes: [Double] = [12, 16, 20, 24, 30, 40, 44, 64]
@@ -44,6 +66,7 @@ struct ComponentGallery: View {
                         archedTitlesSection
                         contextsSection
                         controlsSection
+                        overlaysSection
                         Color.clear.frame(height: 1).id(Self.bottomAnchorID)
                     }
                     .padding(Unit.rem(1.6))
@@ -250,6 +273,28 @@ struct ComponentGallery: View {
             }
         }
         .id(Self.controlsAnchorID)
+    }
+
+    /// M0 Task 14's overlay triggers (DESIGN §14.15): the sheet and the toast,
+    /// raised on demand so `SheetHost` and `ToastHost` — which draw above the
+    /// gallery at the app root (DESIGN §5.3, §8.6) — can be verified against
+    /// the web. The `-gallery-sheet` and `-gallery-toast` launch args raise the
+    /// same two on launch (GolfApp wires them).
+    private var overlaysSection: some View {
+        section("Sheet & toast") {
+            row {
+                labeled("Present sheet") {
+                    StickerButton("Present sheet") {
+                        sheetPresenter?.present(ComponentGallery.demoSheet)
+                    }
+                }
+                labeled("Raise toast") {
+                    StickerButton("Raise toast") {
+                        toastCenter?.show(ComponentGallery.demoToastMessage)
+                    }
+                }
+            }
+        }
     }
 
     // MARK: - Helpers

@@ -1,3 +1,4 @@
+import GolfCore
 import GolfDesign
 import SwiftUI
 
@@ -26,31 +27,65 @@ struct GolfApp: App {
 /// M0's foundation surface (Task 10 step 4): the component gallery, themed by
 /// the `-theme <golf|poker|night|pool|focus>` launch argument and optionally
 /// frozen by `-reduce-motion`. `-gallery-page` swaps the sticker gallery for
-/// the full-screen page scaffold (M0 Task 13; DESIGN §14.15). The real Home
-/// pager with its five tabs lands in M4; until then the window is the gallery
-/// the sticker work is verified on.
+/// the full-screen page scaffold (M0 Task 13; DESIGN §14.15). `-gallery-sheet`
+/// and `-gallery-toast` raise the sheet and the toast on launch (M0 Task 14),
+/// for their verification shots. The real Home pager with its five tabs lands
+/// in M4; until then the window is the gallery the sticker work is verified
+/// on.
 private struct GalleryRootView: View {
+    /// M0 Task 14: the app-root overlay owners (DESIGN §5.3). `@State` keeps
+    /// one instance across the view's re-inits; the hosts read them from the
+    /// environment and draw nothing until something is presented or raised.
+    @State private var sheetPresenter = SheetPresenter()
+    @State private var toastCenter = ToastCenter()
+
     private let theme: Theme
     private let reduceMotion: Bool
     private let showsPage: Bool
+    private let showsSheet: Bool
+    private let showsToast: Bool
 
     init() {
         let arguments = ProcessInfo.processInfo.arguments
         theme = Self.launchTheme(arguments)
         reduceMotion = arguments.contains("-reduce-motion")
         showsPage = arguments.contains("-gallery-page")
+        showsSheet = arguments.contains("-gallery-sheet")
+        showsToast = arguments.contains("-gallery-toast")
     }
 
     var body: some View {
-        Group {
-            if showsPage {
-                PageScaffoldGallery()
-            } else {
-                ComponentGallery()
+        // The root reads the screen's width for the page unit (`--u`, B §1.1)
+        // — the sheet's content and the toast pill read it from the
+        // environment — then layers the gallery with the overlay hosts above
+        // it: the sheet, then the toast (toasts draw above sheets, DESIGN
+        // §8.6; style.css:5881's z-index 200 over the shade's 100).
+        GeometryReader { proxy in
+            ZStack {
+                Group {
+                    if showsPage {
+                        PageScaffoldGallery()
+                    } else {
+                        ComponentGallery()
+                    }
+                }
+                SheetHost()
+                ToastHost()
+            }
+            .golfTheme(theme)
+            .golfUnit(Unit.page(width: proxy.size.width))
+            .golfSheetPresenter(sheetPresenter)
+            .golfToastCenter(toastCenter)
+            .modifier(ForceReduceMotion(active: reduceMotion))
+            .onAppear {
+                if showsSheet {
+                    sheetPresenter.present(ComponentGallery.demoSheet)
+                }
+                if showsToast {
+                    toastCenter.show(ComponentGallery.demoToastMessage)
+                }
             }
         }
-        .golfTheme(theme)
-        .modifier(ForceReduceMotion(active: reduceMotion))
     }
 
     /// `-theme`'s value picks the theme; anything unrecognised (or no flag)

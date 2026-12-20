@@ -43,6 +43,11 @@ opt_in_rules:
 # schema `d` already carries), and `at` / `sw` are ui.js's — `at` is the
 # half-pixel size keying in `roughLayers` (ui.js:220-230, the cache key's
 # `floor(size*2+0.5)/2`) and `sw` the outline-width option (ui.js:235).
+#
+# M0 Task 14 adds the toast drag's deltas: `dx` / `dy` are app.js's own names
+# for the swipe's horizontal and vertical travel — `dismissesOnRelease(dx:dy:)`
+# (app.js:474) and `throwIsSideways(dx:dy:)` (app.js:481) — kept so the toast's
+# drag math reads against the web line for line (§14.10-11).
 identifier_name:
   excluded:
     - id
@@ -77,6 +82,8 @@ identifier_name:
     - p6
     - p7
     - p8
+    - dx
+    - dy
     - s0
     - s1
     - s2

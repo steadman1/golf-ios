@@ -31,11 +31,30 @@ public struct IdleScaleKey: EnvironmentKey {
     public static let defaultValue: Double = 1
 }
 
+/// The environment key holding a sheet's stickers still while it is entering
+/// (B §5.15's `.sheet.entering`; style.css:5529-5535). `SheetPresenter` sets
+/// it for the 500 ms rise window and a late-content fill's motion; the
+/// `IdleDriftModifier` reads it beside Reduce Motion and Low Power — the
+/// third reason a sticker does not drift. The web's reason is Safari's (a
+/// drifting sticker is its own layer, redrawn into the moving sheet every
+/// frame); the visual is the point — the stickers hold still while the sheet
+/// rises and copies once it lands (B §6.7's note; the plan's Task 14).
+public struct SheetEnteringKey: EnvironmentKey {
+    /// Not entering — the normal world.
+    public static let defaultValue: Bool = false
+}
+
 extension EnvironmentValues {
     /// The current `--idle-scale` (B §4.7).
     public var idleScale: Double {
         get { self[IdleScaleKey.self] }
         set { self[IdleScaleKey.self] = newValue }
+    }
+
+    /// Whether a sheet is entering — its stickers hold still (B §5.15).
+    public var sheetEntering: Bool {
+        get { self[SheetEnteringKey.self] }
+        set { self[SheetEnteringKey.self] = newValue }
     }
 }
 
@@ -89,7 +108,8 @@ struct IdleDriftLoopAnimation: CustomAnimation {
 /// (DESIGN §14.14).
 ///
 /// It stops completely — the content renders at its resting pose — under
-/// Reduce Motion (B §7.5), in Low Power Mode (B §7.6), or when `enabled` is
+/// Reduce Motion (B §7.5), in Low Power Mode (B §7.6), while a sheet is
+/// entering over it (B §5.15's `.sheet.entering`), or when `enabled` is
 /// false (`idle: false` stickers, ui.js:240).
 public struct IdleDriftModifier: ViewModifier {
     /// What the sticker is — its seed, not where it is (B §4.7).
@@ -105,6 +125,7 @@ public struct IdleDriftModifier: ViewModifier {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.idleScale) private var idleScale
+    @Environment(\.sheetEntering) private var sheetEntering
 
     /// The offset that keeps the animated value below the trigger's target
     /// so the loop never completes (see `IdleDriftLoopAnimation`).
@@ -137,7 +158,8 @@ public struct IdleDriftModifier: ViewModifier {
     @ViewBuilder
     public func body(content: Content) -> some View {
         let effectiveScale = scale * idleScale
-        let drifts = enabled && !reduceMotion && !lowPower && effectiveScale > 0
+        let drifts =
+            enabled && !reduceMotion && !lowPower && effectiveScale > 0 && !sheetEntering
         if drifts {
             DriftContainer(
                 drift: IdleDrift.parameters(seed: seed, nth: nth),
