@@ -182,7 +182,11 @@ private struct SheetPresentation: View {
 
     /// The sheet's scrolling body: the head row over the route's content, in
     /// the sheet's padding — the bottom padding carries the tail so the last
-    /// line scrolls into view above it (style.css:5542-5543, 5556).
+    /// line scrolls into view above it (style.css:5542-5543, 5556). The body
+    /// wears `--ct` as its foreground (style.css:5559's `color: var(--ct)`),
+    /// so the route's content — plain `Text` and labels included — paints in
+    /// the theme's text color instead of falling back to the system primary
+    /// (white under a dark appearance).
     private func sheetBody(
         route: any SheetRoute, proxy: GeometryProxy, unit: Double, tail: CGFloat
     ) -> some View {
@@ -191,6 +195,7 @@ private struct SheetPresentation: View {
             route.makeSheetContent()
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .foregroundStyle(palette.ct)
         .padding(.horizontal, Unit.rem(1.6, unit: unit))
         .padding(.top, Unit.rem(2, unit: unit))
         .padding(

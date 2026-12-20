@@ -39,6 +39,28 @@ private func matches(_ pixels: Pixels, x: Int, y: Int, _ color: Color) -> Bool {
         && close(pixel.alpha, Double(resolved.opacity))
 }
 
+/// Whether a pixel carries the sheet head's ink — the title's `--ct` or the
+/// Close sticker's `--c` outline — so the content scan can start below the
+/// head (the head is the only ct/c ink above the route's content).
+private func carriesHeadInk(_ pixels: Pixels, x: Int, y: Int) -> Bool {
+    matches(pixels, x: x, y: y, Theme.golf.ct) || matches(pixels, x: x, y: y, Theme.golf.c)
+}
+
+/// Counts the image's near-white pixels — the signature of content that fell
+/// back to the dark appearance's `Color.primary` instead of wearing `--ct`.
+private func countWhiteInk(_ pixels: Pixels) -> Int {
+    var white = 0
+    for y in 0..<pixels.height {
+        for x in 0..<pixels.width {
+            let sample = pixels.pixel(atX: x, atY: y)
+            if sample.red > 250 && sample.green > 250 && sample.blue > 250 {
+                white += 1
+            }
+        }
+    }
+    return white
+}
+
 // MARK: - The freeze gate
 
 /// Stickers hold still while a sheet is entering: the `sheetEntering`
@@ -163,6 +185,71 @@ private func matches(_ pixels: Pixels, x: Int, y: Int, _ color: Color) -> Bool {
     // Full radius: the bottom-left corner is rounded — scrim 2 pt in.
     expectPixelMatches(
         pixels, x: cardLeft + 2, y: cardBottom - 2, Theme.golf.scrim, "wide corner")
+}
+
+/// The sheet's body text wears `--ct`, never the system primary: the web's
+/// `.sheet` sets `color: var(--ct)` (style.css:5559), so a plain `Text` in the
+/// sheet's content paints in the theme's `--ct` even under a dark system
+/// appearance. SwiftUI's `Text` with no foreground style falls back to
+/// `Color.primary` — white under `.dark` — so without the host setting the
+/// body's foreground style, the content would render white on Golf's pale
+/// `--c2`. The scan splits the card at the head's last inked row: above it is
+/// the title (already `--ct` by its own style) and the Close sticker; below it,
+/// left of the Close sticker, only the route's content renders — so dark ink
+/// there is the content's `--ct`, and white ink anywhere is the fallback.
+@Test @MainActor func testSheetBodyTextWearsCtUnderDarkAppearance() throws {
+    FontRegistration.registerFonts()
+    let presenter = SheetPresenter()
+    presenter.present(
+        AnySheetRoute(id: "body-ink", title: "Settings") { Text("Settings item") })
+    let image = try #require(
+        renderImage(
+            SheetHost()
+                .golfTheme(.golf)
+                .golfPalette(.context(in: .golf))
+                .golfSheetPresenter(presenter)
+                .environment(\.colorScheme, .dark)
+                .frame(width: 500, height: 900),
+            scale: 2))
+    let pixels = Pixels(image)
+    let width = pixels.width
+    let height = pixels.height
+
+    // The card's top and bottom: the first/last --c2 pixel down the center.
+    var cardTop: Int?
+    var cardBottom: Int?
+    for y in 0..<height where cardTop == nil && matches(pixels, x: width / 2, y: y, Theme.golf.c2) {
+        cardTop = y
+    }
+    for y in stride(from: height - 1, through: 0, by: -1)
+    where cardBottom == nil && matches(pixels, x: width / 2, y: y, Theme.golf.c2) {
+        cardBottom = y
+    }
+    let top = try #require(cardTop)
+    let bottom = try #require(cardBottom)
+
+    // The head's last inked row in the card's upper band (title + Close);
+    // the content starts below it.
+    var headInkLast = top
+    for y in top..<min(top + 120, bottom) {
+        for x in (width - 200)..<(width - 20) where carriesHeadInk(pixels, x: x, y: y) {
+            headInkLast = max(headInkLast, y)
+        }
+    }
+
+    // No white ink anywhere: the dark-appearance primary must never surface.
+    let whiteInk = countWhiteInk(pixels)
+    #expect(whiteInk == 0, "the sheet body wears --ct, not the dark-mode primary (white)")
+
+    // The content (below the head, left of the Close sticker) renders --ct's
+    // dark ink — not white, and not absent.
+    var contentCtInk = 0
+    for y in (headInkLast + 6)..<(bottom - 4) {
+        for x in 20..<(width / 2) where matches(pixels, x: x, y: y, Theme.golf.ct) {
+            contentCtInk += 1
+        }
+    }
+    #expect(contentCtInk > 0, "the sheet content's --ct ink renders under dark appearance")
 }
 
 // MARK: - ToastHost
