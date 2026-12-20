@@ -51,10 +51,12 @@ static const char *const k_bootstrap =
     "    sys.path.insert(0, _dest)\n"
     "import offline_table\n";
 
-// The last-resort answer when even the error string cannot be allocated: the
-// contract is "never NULL", so this static stands in.
-static const char *const k_unanswerable =
-    "{\"error\": \"The engine could not answer right now.\", \"status\": 500}";
+// The last-resort answer when even the error string cannot be allocated:
+// heap-allocated like every other return, so spike_free_string stays safe on
+// whatever a call hands back (a static stand-in would crash free()).
+static const char *unanswerable(void) {
+    return strdup("{\"error\": \"The engine could not answer right now.\", \"status\": 500}");
+}
 
 // Interpreter state, guarded by g_lock: 0 = not initialized, 1 = ready,
 // -1 = failed (g_init_error says why). g_table is offline_table's module
@@ -146,7 +148,8 @@ static char *json_escape(const char *src) {
 }
 
 // The engine's error shape ({"error": …, "status": …}, as offline_table.py's
-// _error answers): heap-allocated, caller-owned, never NULL.
+// _error answers): heap-allocated, caller-owned; NULL only under true memory
+// exhaustion, which the caller's NULL handling covers.
 static const char *error_json(const char *message, int status) {
     char *escaped = message != NULL ? json_escape(message) : NULL;
     const char *text = escaped != NULL ? escaped : "the engine raised an exception";
@@ -154,7 +157,7 @@ static const char *error_json(const char *message, int status) {
     char *out = needed > 0 ? malloc((size_t)needed + 1) : NULL;
     if (out == NULL) {
         free(escaped);
-        return k_unanswerable;
+        return NULL;
     }
     snprintf(out, (size_t)needed + 1, "{\"error\": \"%s\", \"status\": %d}", text, status);
     free(escaped);
@@ -325,7 +328,7 @@ static const char *run_call(const char *name, const char *json_args, int takes_a
         }
     }
     PyGILState_Release(gil);
-    return result != NULL ? result : k_unanswerable;
+    return result != NULL ? result : unanswerable();
 }
 
 const char *spike_start(const char *json_args) {

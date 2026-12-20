@@ -15,7 +15,9 @@
 // the shim (strdup) and stays valid until the caller passes it to
 // spike_free_string(). The caller owns it; the shim never frees it itself and
 // never returns a pointer into interpreter memory. spike_free_string(NULL) is
-// a no-op. No returned pointer is ever NULL.
+// a no-op. A call returns NULL only under true memory exhaustion — every
+// other failure, Python's included, answers with the engine's error JSON;
+// callers must handle NULL (SpikeEngine does).
 //
 // Threading: spike_init() is idempotent and safe from any thread; every call
 // takes the GIL for its duration (PyGILState_Ensure), so all of them are safe
