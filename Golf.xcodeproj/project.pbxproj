@@ -7,20 +7,59 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A8BBEE2E3FD2A9D539A8176 /* galleryMatchesBaseline.gallery-poker-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = F63102B4A01BD065C5910F6F /* galleryMatchesBaseline.gallery-poker-ipad.png */; };
 		1C014B72BCF49EA58B16634B /* GolfApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BE579BAC7EE841489CC007 /* GolfApp.swift */; };
-		AA1000000000000000000068 /* ComponentGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000066 /* ComponentGallery.swift */; };
+		29C2FDFC924437CAE037B054 /* galleryMatchesBaseline.gallery-focus-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */; };
+		42E229E42523A0BD16E949E4 /* galleryMatchesBaseline.gallery-golf-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */; };
+		488D26ACFA852BAC4AAFB54C /* galleryMatchesBaseline.gallery-pool-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */; };
+		5B17E362E738DA81978B402A /* GallerySnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */; };
+		81A698C8F3E5CD40FA2206FB /* galleryMatchesBaseline.gallery-golf-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */; };
+		8B0861B7C2B141BFFD5DDA12 /* galleryMatchesBaseline.gallery-focus-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */; };
+		A1273DC00EBDDFEC9223BEEF /* galleryMatchesBaseline.gallery-night-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = F14004BB723BB7662B356F43 /* galleryMatchesBaseline.gallery-night-ipad.png */; };
+		A8D701076E69F8B7EF9D3C77 /* galleryMatchesBaseline.gallery-night-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 332A3273CD82D58CADBFC707 /* galleryMatchesBaseline.gallery-night-phone.png */; };
+		B71C4E10727B32445B2B6454 /* GolfDesign in Frameworks */ = {isa = PBXBuildFile; productRef = 7404B824DAB220A29D6AAF1E /* GolfDesign */; };
 		B9F18052F67B1AABB04CF297 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00062478B0B2C93354E0EC16 /* Assets.xcassets */; };
+		BD4081C2840A371947FFD67B /* ComponentGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B84E5DF00B00C1D46AC13B /* ComponentGallery.swift */; };
 		D6424E58C010D01501297825 /* GolfFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = D52DCE48A8B954F33E52EDD0 /* GolfFeatures */; };
+		DE40C97939BE39A377286ECF /* galleryMatchesBaseline.gallery-pool-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */; };
+		E9FE6EC1981DD61B15B76E7A /* GalleryRender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */; };
+		EDD4D7FFC2FA55519EF0D8D8 /* galleryMatchesBaseline.gallery-poker-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */; };
+		F07833B9C20C29EBF0D6476B /* BackdropSources.json in Resources */ = {isa = PBXBuildFile; fileRef = 926376290A8AEBA15D0DFC1C /* BackdropSources.json */; };
+		F12CD9B46028210F37716A63 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 1A68F5AEE8C23C12B7CB0103 /* SnapshotTesting */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1F86E125264E6B8D731F7CAB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C69C73A075B91F0576D2B626 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CE275002A47190CF7D2471C6;
+			remoteInfo = Golf;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		00062478B0B2C93354E0EC16 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-pool-phone.png"; sourceTree = "<group>"; };
 		2A14CB79F8F29E6F52E82D05 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-golf-ipad.png"; sourceTree = "<group>"; };
+		332A3273CD82D58CADBFC707 /* galleryMatchesBaseline.gallery-night-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-night-phone.png"; sourceTree = "<group>"; };
+		3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-pool-ipad.png"; sourceTree = "<group>"; };
 		5D0E9800A69808BF09E1ABDB /* Golf.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Golf.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryRender.swift; sourceTree = "<group>"; };
+		74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-poker-phone.png"; sourceTree = "<group>"; };
+		86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-focus-phone.png"; sourceTree = "<group>"; };
+		926376290A8AEBA15D0DFC1C /* BackdropSources.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BackdropSources.json; sourceTree = "<group>"; };
+		A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GallerySnapshotTests.swift; sourceTree = "<group>"; };
+		AA668FAFAB453D76467A7C3D /* GolfDesignSnapshotTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GolfDesignSnapshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0B84E5DF00B00C1D46AC13B /* ComponentGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentGallery.swift; sourceTree = "<group>"; };
 		BC26C85E733B6DD73D7BE2EE /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-focus-ipad.png"; sourceTree = "<group>"; };
 		E02408E5073B5B69396A677A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-golf-phone.png"; sourceTree = "<group>"; };
+		F14004BB723BB7662B356F43 /* galleryMatchesBaseline.gallery-night-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-night-ipad.png"; sourceTree = "<group>"; };
 		F5BE579BAC7EE841489CC007 /* GolfApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GolfApp.swift; sourceTree = "<group>"; };
-		AA1000000000000000000066 /* ComponentGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentGallery.swift; sourceTree = "<group>"; };
+		F63102B4A01BD065C5910F6F /* galleryMatchesBaseline.gallery-poker-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-poker-ipad.png"; sourceTree = "<group>"; };
 		FB432DE22B8E5A2E14C39E0F /* GolfKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GolfKit; path = GolfKit; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
@@ -33,6 +72,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9EF0F20A3F0B289D91C943B6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B71C4E10727B32445B2B6454 /* GolfDesign in Frameworks */,
+				F12CD9B46028210F37716A63 /* SnapshotTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -40,25 +88,27 @@
 			isa = PBXGroup;
 			children = (
 				00062478B0B2C93354E0EC16 /* Assets.xcassets */,
+				926376290A8AEBA15D0DFC1C /* BackdropSources.json */,
 				F5BE579BAC7EE841489CC007 /* GolfApp.swift */,
-				AA1000000000000000000067 /* Gallery */,
 				E02408E5073B5B69396A677A /* Info.plist */,
+				A477CD43F229B25EDE53098F /* Gallery */,
 			);
 			path = Golf;
 			sourceTree = "<group>";
 		};
-		AA1000000000000000000067 /* Gallery */ = {
+		31A43FFE9669FDC5F3FA300B /* __Snapshots__ */ = {
 			isa = PBXGroup;
 			children = (
-				AA1000000000000000000066 /* ComponentGallery.swift */,
+				A1D3EF38AEAAB8F65F435729 /* GallerySnapshotTests */,
 			);
-			path = Gallery;
+			path = __Snapshots__;
 			sourceTree = "<group>";
 		};
 		645630E2EAF73BE6102308BF /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				5D0E9800A69808BF09E1ABDB /* Golf.app */,
+				AA668FAFAB453D76467A7C3D /* GolfDesignSnapshotTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -68,6 +118,7 @@
 			children = (
 				7383A9B397D5A9B76666743D /* Config */,
 				30B5D377C18B1037CA8D800F /* Golf */,
+				B0D5340CD9D6041D868ECCE6 /* GolfDesignSnapshotTests */,
 				9D56D68C22775F34B043BB2B /* Packages */,
 				645630E2EAF73BE6102308BF /* Products */,
 			);
@@ -90,9 +141,67 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
+		A1D3EF38AEAAB8F65F435729 /* GallerySnapshotTests */ = {
+			isa = PBXGroup;
+			children = (
+				D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */,
+				86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */,
+				2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */,
+				E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */,
+				F14004BB723BB7662B356F43 /* galleryMatchesBaseline.gallery-night-ipad.png */,
+				332A3273CD82D58CADBFC707 /* galleryMatchesBaseline.gallery-night-phone.png */,
+				F63102B4A01BD065C5910F6F /* galleryMatchesBaseline.gallery-poker-ipad.png */,
+				74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */,
+				3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */,
+				147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */,
+			);
+			path = GallerySnapshotTests;
+			sourceTree = "<group>";
+		};
+		A477CD43F229B25EDE53098F /* Gallery */ = {
+			isa = PBXGroup;
+			children = (
+				B0B84E5DF00B00C1D46AC13B /* ComponentGallery.swift */,
+			);
+			path = Gallery;
+			sourceTree = "<group>";
+		};
+		B0D5340CD9D6041D868ECCE6 /* GolfDesignSnapshotTests */ = {
+			isa = PBXGroup;
+			children = (
+				6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */,
+				A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */,
+				31A43FFE9669FDC5F3FA300B /* __Snapshots__ */,
+			);
+			name = GolfDesignSnapshotTests;
+			path = GolfKit/Tests/GolfDesignSnapshotTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		99B91455904CF2A6C842B2FB /* GolfDesignSnapshotTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8DF148B11AA445A11085D497 /* Build configuration list for PBXNativeTarget "GolfDesignSnapshotTests" */;
+			buildPhases = (
+				81C4FB93AEDA57A9401257DF /* Sources */,
+				CEAFD20964432C131D131046 /* Resources */,
+				9EF0F20A3F0B289D91C943B6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B958BEFD54749A7863B942AA /* PBXTargetDependency */,
+			);
+			name = GolfDesignSnapshotTests;
+			packageProductDependencies = (
+				7404B824DAB220A29D6AAF1E /* GolfDesign */,
+				1A68F5AEE8C23C12B7CB0103 /* SnapshotTesting */,
+			);
+			productName = GolfDesignSnapshotTests;
+			productReference = AA668FAFAB453D76467A7C3D /* GolfDesignSnapshotTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		CE275002A47190CF7D2471C6 /* Golf */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D03E7C769EF05DB1AE0ABDAF /* Build configuration list for PBXNativeTarget "Golf" */;
@@ -134,6 +243,7 @@
 			mainGroup = 6B4108B65FAB5C9999AD180E;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				729B55F2756A66DBC707BB2E /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
 				D266C7E2F6ACAF16D62D82AC /* XCLocalSwiftPackageReference "GolfKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -142,6 +252,7 @@
 			projectRoot = "";
 			targets = (
 				CE275002A47190CF7D2471C6 /* Golf */,
+				99B91455904CF2A6C842B2FB /* GolfDesignSnapshotTests */,
 			);
 		};
 /* End PBXProject section */
@@ -152,22 +263,57 @@
 			buildActionMask = 2147483647;
 			files = (
 				B9F18052F67B1AABB04CF297 /* Assets.xcassets in Resources */,
+				F07833B9C20C29EBF0D6476B /* BackdropSources.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEAFD20964432C131D131046 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29C2FDFC924437CAE037B054 /* galleryMatchesBaseline.gallery-focus-ipad.png in Resources */,
+				8B0861B7C2B141BFFD5DDA12 /* galleryMatchesBaseline.gallery-focus-phone.png in Resources */,
+				81A698C8F3E5CD40FA2206FB /* galleryMatchesBaseline.gallery-golf-ipad.png in Resources */,
+				42E229E42523A0BD16E949E4 /* galleryMatchesBaseline.gallery-golf-phone.png in Resources */,
+				A1273DC00EBDDFEC9223BEEF /* galleryMatchesBaseline.gallery-night-ipad.png in Resources */,
+				A8D701076E69F8B7EF9D3C77 /* galleryMatchesBaseline.gallery-night-phone.png in Resources */,
+				1A8BBEE2E3FD2A9D539A8176 /* galleryMatchesBaseline.gallery-poker-ipad.png in Resources */,
+				EDD4D7FFC2FA55519EF0D8D8 /* galleryMatchesBaseline.gallery-poker-phone.png in Resources */,
+				488D26ACFA852BAC4AAFB54C /* galleryMatchesBaseline.gallery-pool-ipad.png in Resources */,
+				DE40C97939BE39A377286ECF /* galleryMatchesBaseline.gallery-pool-phone.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		81C4FB93AEDA57A9401257DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E9FE6EC1981DD61B15B76E7A /* GalleryRender.swift in Sources */,
+				5B17E362E738DA81978B402A /* GallerySnapshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B919B54CFB23F25246017036 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BD4081C2840A371947FFD67B /* ComponentGallery.swift in Sources */,
 				1C014B72BCF49EA58B16634B /* GolfApp.swift in Sources */,
-				AA1000000000000000000068 /* ComponentGallery.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B958BEFD54749A7863B942AA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CE275002A47190CF7D2471C6 /* Golf */;
+			targetProxy = 1F86E125264E6B8D731F7CAB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		1A543A4A7D0E2337135FA3BC /* Debug */ = {
@@ -313,6 +459,38 @@
 			};
 			name = Release;
 		};
+		34FFBD7EC34FC5704A086D8F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Golf.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Golf";
+			};
+			name = Debug;
+		};
+		EA0E1BA9FF6CE2729A7A6FDA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Golf.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Golf";
+			};
+			name = Release;
+		};
 		FAA3A47367F74F69D9A2CAD7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BC26C85E733B6DD73D7BE2EE /* Debug.xcconfig */;
@@ -345,6 +523,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		8DF148B11AA445A11085D497 /* Build configuration list for PBXNativeTarget "GolfDesignSnapshotTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34FFBD7EC34FC5704A086D8F /* Debug */,
+				EA0E1BA9FF6CE2729A7A6FDA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		D03E7C769EF05DB1AE0ABDAF /* Build configuration list for PBXNativeTarget "Golf" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -363,7 +550,27 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		729B55F2756A66DBC707BB2E /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.19.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
+		1A68F5AEE8C23C12B7CB0103 /* SnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 729B55F2756A66DBC707BB2E /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTesting;
+		};
+		7404B824DAB220A29D6AAF1E /* GolfDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GolfDesign;
+		};
 		D52DCE48A8B954F33E52EDD0 /* GolfFeatures */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GolfFeatures;

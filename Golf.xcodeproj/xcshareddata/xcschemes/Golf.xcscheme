@@ -22,6 +22,20 @@
                ReferencedContainer = "container:Golf.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "99B91455904CF2A6C842B2FB"
+               BuildableName = "GolfDesignSnapshotTests.xctest"
+               BlueprintName = "GolfDesignSnapshotTests"
+               ReferencedContainer = "container:Golf.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -40,7 +54,20 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "99B91455904CF2A6C842B2FB"
+               BuildableName = "GolfDesignSnapshotTests.xctest"
+               BlueprintName = "GolfDesignSnapshotTests"
+               ReferencedContainer = "container:Golf.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"

@@ -18,6 +18,11 @@ options:
 packages:
   GolfKit:
     path: GolfKit
+  # M0 Task 15 — swift-snapshot-testing, test-only (DESIGN §3.1 D11 allows
+  # dev-only tools; nothing here ships in the app). Pinned to the 1.19 line.
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    from: "1.19.0"
 
 settings:
   base:
@@ -58,12 +63,49 @@ targets:
         # orientations, DESIGN §3.1 D4).
         TARGETED_DEVICE_FAMILY: "1,2"
 
+  # M0 Task 15 — the snapshot tests (DESIGN §15.1's snapshot layer): the
+  # component gallery rendered on the iOS Simulator per theme and size, with
+  # Reduce Motion on, held against committed baselines. A unit-test bundle
+  # hosted by the Golf app (TEST_HOST): the gallery and the Backdrop assets
+  # live in the app target and its asset catalog, and the tests render the
+  # real view hierarchy (UIHostingController in a window, as §15.3's
+  # reference shots do). Sources live under GolfKit/Tests/ per the plan, but
+  # this target — not the package — owns them: `swift test --package-path
+  # GolfKit` never sees them (they are not a package target), so the macOS
+  # suite stays green while xcodebuild runs these on the simulator.
+  GolfDesignSnapshotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: GolfKit/Tests/GolfDesignSnapshotTests
+        # The recorded baselines are generated artifacts, not sources —
+        # without the exclusion XcodeGen bakes the PNGs in as build inputs
+        # and a re-record (which rewrites them) breaks the next build.
+        exclude:
+          - __Snapshots__
+    dependencies:
+      - target: Golf
+      - package: GolfKit
+        product: GolfDesign
+      - package: SnapshotTesting
+        product: SnapshotTesting
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Golf.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Golf"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
 schemes:
   Golf:
     build:
       targets:
         Golf: all
+        GolfDesignSnapshotTests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - GolfDesignSnapshotTests
     archive:
       config: Release

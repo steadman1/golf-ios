@@ -16,19 +16,19 @@ the gallery against web reference shots in all five themes.
 
 | Area (appendix section) | Status | How verified (test / fixture / side-by-side review) |
 |---|---|---|
-| `B §1` Units & scaling | todo | — |
-| `B §2` Design tokens | todo | — |
-| `B §3` Typography | todo | — |
-| `B §4` Sticker primitive | todo | — |
-| `B §5.2` Page head | todo | — |
-| `B §5.3` Buttons | todo | — |
-| `B §5.15` Scrim, modal, sheet | todo | — |
-| `B §5.17` Toast | todo | — |
-| `B §6` Backdrops | todo | — |
-| `B §7.3–7.6` Motion & reduced motion | todo | — |
-| `B §8` Theming mechanics | todo | — |
-| `B §9` Icons | todo | — |
-| `B §10` Asset inventory | todo | — |
+| `B §1` Units & scaling | verified | `UnitTests.swift` (the `--u` rule, `Unit.page`/`Unit.table` worked tables, style.css:141/201 citations); the gallery renders at 402×874 and 820×1180 with the page unit `min(1, W/402)` — identical rem scale on both sizes, side-by-side in `Reference/gallery-<theme>-<phone\|ipad>.png` vs the simulator shots (`/tmp/m0-t15-review/compare-*.png`, Task 15 review) |
+| `B §2` Design tokens | verified | `testThemeExposesExactlyTheCssTokenNames` + `testLiteralTokenValuesMatchStyleCss` (ThemeTests.swift) against `Fixtures/logic/tokens.json` (capture_tokens.mjs); all five themes side-by-side in the Task 15 gallery review |
+| `B §3` Typography | verified | `TypographyTests.swift` (the Seurat face, its single weight, the rounded design traits, the ellipsis glyph source); the gallery's text-sticker row (whole, split, rounded, ellipsis, space) side-by-side on all five themes — the ellipsis divergence is listed under *Suspected web issues* |
+| `B §4` Sticker primitive | verified | `RoughEdgeTests.swift` (paths bit-exact against `Fixtures/logic/rough-paths.json` for every icon × size), `IconPathTests.swift`, `StickerTests.swift` + the sticker render tests (paint order, cut-outs, shadow, tilt); the gallery's icon-sizes / holes / glyphs / tilt / text rows side-by-side on all five themes |
+| `B §5.2` Page head | verified | `PageScaffoldTests.swift` (title/subtitle exposure, the bar's Back/gear); Task 13's page-scaffold side-by-side review; the gallery's arched-title family (tab/section/seat/long/subtitle) side-by-side on all five themes |
+| `B §5.3` Buttons | verified | `StickerButtonTests.swift` + `PressRuleTests.swift` (the press rule against ui.js:497-555); Task 13's controls side-by-side review; the gallery's button row (plain/tilted/sub+badge/disabled/close-btn/icon-btn) |
+| `B §5.15` Scrim, modal, sheet | verified | `SheetToastTests.swift` + `SheetToastRenderTests.swift` (chrome, the entering freeze, the wide centered card, `--ct` body text); the Task 15 sheet pairs on all five themes (`compare-<theme>-phone-sheet.png`) — the scrim's missing blur is an M0 deferral listed under *Intentional differences* |
+| `B §5.17` Toast | verified | `ToastCenterTests.swift` + `ToastCenterTests`' replacement/timer/drag cases + `SheetToastRenderTests.swift` (pill bounds, the corner ✕); the Task 15 toast pairs on all five themes (`compare-<theme>-phone-toast.png`) |
+| `B §6` Backdrops | verified | `BackdropTests.swift` (B §6.1's worked table to 0.1 pt, §6.8's pool formula, Focus's empty image, the 759/760 page-color rule, every theme's render); the backdrop behind the gallery side-by-side on all five themes × both sizes, Pool's caustics web included |
+| `B §7.3–7.6` Motion & reduced motion | verified | `IdleDriftTests.swift` (parameters against `Fixtures/logic/idle-drift.json`, the pose still under Reduce Motion, continuity across redraws); every Task 15 shot — web and iOS alike — captured with Reduce Motion on, so every sheet is a settled pose; the low-power rule stays the *proposed* row in §2 |
+| `B §8` Theming mechanics | verified | `ThemeTests.swift` + `ThemeLockTests.swift` (the five themes, the lock, the earned-flag rule); the five-theme side-by-side gallery review, every theme's tokens visible on its stickers, titles and sheet |
+| `B §9` Icons | verified | `IconResourceTests.swift` (icons.json's 158 symbols against `web/icons.js`), the CI regeneration gate on `GolfKit/Sources/GolfDesign/Resources/icons.json` (gen_icons.py), `RoughEdgeTests.swift`'s per-size rough paths; the gallery's icon rows side-by-side |
+| `B §10` Asset inventory | verified | the CI regeneration gate on `Golf/Assets.xcassets` (sync_assets.py), the catalog's actool compile in every xcodebuild run, `BackdropTests.swift`'s per-theme image sets; the backdrops side-by-side on all five themes |
 
 ## 2. Intentional differences
 
@@ -59,6 +59,8 @@ marked **proposed**, pending the owner.
 | The page waits for web fonts before drawing | Nothing to wait for | Fonts are bundled |
 | Screen wake lock while a controller is connected (E §10) | `isIdleTimerDisabled` under the same condition | Platform API |
 | Web derives idle-drift `nth` from per-render occurrence counts (ui.js:26-31) | iOS passes `nth` explicitly at duplicate call sites — same seeded generator and parameter function | SwiftUI has no render pass; explicit `nth` keeps duplicate stickers decorrelated across redraws (M0 Task 6) |
+| The sheet's shade blurs what is behind it (`backdrop-filter: var(--scrim-blur)`, style.css:5519-5524) | M0: the scrim's color and alpha (`--scrim`), no blur — natively the blur needs the app-root overlay coordination that lands with M1's Router/DialogHost layering (DESIGN §8.6) | M0 deferral, recorded at Task 14 and reviewed at Task 15 (`compare-<theme>-phone-sheet.png`: the dim matches, the blur does not yet) |
+| The page top bar's right slot carries the logo (`logoHtml`, app.js:787/796) | The Settings gear stands in until M4's home pager and the real page chrome land | M4 scope; recorded at Task 13's ruling, visible in any `-gallery-page` shot |
 
 ### Owner defaults in force (DESIGN §3.2)
 
@@ -120,6 +122,8 @@ The rules this table follows, quoted from DESIGN §2.4:
 
 | Web behavior | What iOS implemented (the web behavior) | Proposed fix |
 |---|---|---|
+| Sticker text drawn from a rough cut renders U+2026 at mid-height: the baseline fix is a second `@font-face` for `"FOT-Seurat Pro"` with `unicode-range: U+2026` (style.css:15-28), but every sticker text piece is marked onto a rough family — `"Golf Rough Seurat 14…80"` — which has no such override, so the rough face's own mid-height ellipsis wins (observed at Task 15: `Reference/gallery-<theme>-*.png` vs the simulator shots, the `Hi…` sample) | U+2026 drawn from SF Pro Rounded Bold wherever Seurat would draw it — the base face's own fix, applied to the rough path too (Typography/StickerText, Tasks 8/10; the web's comment at style.css:15-18 states the baseline as the intent) | Declare the `unicode-range: U+2026` override face for each rough family as well (or have roughen.py bake the baseline ellipsis into the rough cuts), so rough sticker text matches plain sticker text |
+| `openSheet` unfreezes a rising sheet's stickers 290 ms early: its 500 ms `entering` removal (app.js:641-644) fires even when `fillSheet`'s motion re-added `entering` later (put at 450 ms, motion to 790 ms), so late content can rise over drifting stickers | iOS freezes until the latest motion ends — the union of the rise window and the late-content window (Task 14's ruling) | Remove the class only when the rise animation itself ends (`animationend`, or the same timeout the motion uses), so a re-added `entering` is never cut short |
 
-*No entries yet — the table opens at M0 Task 1 and fills as the port reaches
-each appendix's Open items (§2.4).*
+*The table opens at M0 Task 1 and fills as the port reaches each appendix's
+Open items (§2.4); Task 15's gallery review added the two rows above.*

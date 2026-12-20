@@ -94,6 +94,33 @@ jobs:
       - name: Test — swift test (GolfKit)
         run: swift test --package-path GolfKit
 
+      - name: Test — xcodebuild test (snapshot tests, iOS Simulator)
+        # DESIGN §16.2 step 4, M0 scope: the snapshot tests run on an iPhone
+        # simulator (the full step — iPhone AND iPad, store/engine/UI smoke —
+        # comes with M1's contract tests). The device is whichever iPhone the
+        # runner has; the baselines are theme/size renders, not device ones.
+        # SNAPSHOT_TESTING_RECORD=never: a missing or changed baseline must
+        # fail the run, never re-record itself into a pass (the library's
+        # default records missing snapshots and would go green silently).
+        env:
+          SNAPSHOT_TESTING_RECORD: never
+        run: |
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices):
+              for device in devices[runtime]:
+                  if device["isAvailable"] and device["name"].startswith("iPhone"):
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit(1)
+          ') || { echo "::error title=No simulator::no available iPhone simulator on this runner"; exit 1; }
+          echo "Running snapshot tests on simulator $UDID"
+          xcodebuild test \
+            -project Golf.xcodeproj \
+            -scheme Golf \
+            -destination "platform=iOS Simulator,id=$UDID"
+
       - name: Build — Golf (iOS Simulator)
         run: |
           xcodebuild build \
