@@ -5,7 +5,8 @@
 # `git diff --exit-code`); Task 4 extends it with the logic/token fixture
 # captures (Fixtures/logic/); Task 15 adds simulator snapshot tests; the full
 # §16.2 step 4 (xcodebuild test on iPhone and iPad simulators) comes with
-# M1's contract tests.
+# M1's contract tests. The M0 CPython spike adds the engine bundle
+# (engine-bundle.json) to the regeneration step (DESIGN §6.7).
 name: CI
 
 on:
@@ -53,6 +54,11 @@ jobs:
           if [ -f ../GolfBot/tools/ios/gen_icons.py ]; then
             python3 ../GolfBot/tools/ios/gen_icons.py "$GITHUB_WORKSPACE"
             python3 ../GolfBot/tools/ios/sync_assets.py "$GITHUB_WORKSPACE"
+            # M0 CPython spike Task 1: the engine bundle — offline_table's
+            # import closure plus RULES.md, stamped at the pin (DESIGN §6.7).
+            if [ -f ../GolfBot/tools/ios/bundle_engine.py ]; then
+              python3 ../GolfBot/tools/ios/bundle_engine.py "$GITHUB_WORKSPACE"
+            fi
           else
             echo "::notice title=Web tools absent::../GolfBot at ${{ steps.web-commit.outputs.WEB_COMMIT }} has no tools/ios/gen_icons.py yet — the regeneration check runs once the port branch merges upstream"
           fi
@@ -73,6 +79,9 @@ jobs:
           fi
           if [ -f ../GolfBot/tools/ios/fixtures/capture_logic.mjs ]; then
             git diff --exit-code -- Fixtures/logic/
+          fi
+          if [ -f ../GolfBot/tools/ios/bundle_engine.py ]; then
+            git diff --exit-code -- GolfKit/Sources/GolfEngine/Resources/engine-bundle.json
           fi
 
       - name: Show tool versions

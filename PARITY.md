@@ -7,6 +7,20 @@ and the engine bundle are generated from GolfBot at the commit pinned in
 `WEB_COMMIT` (currently `4b87c8f3a74876b534863e534a609a321012e80f`, patch
 1.7.0). A feature is not done until its checklist rows are `verified`.
 
+## Engine bundle pin (M0 CPython spike)
+
+`GolfKit/Sources/GolfEngine/Resources/engine-bundle.json` is the offline
+engine bundle (DESIGN §6.7): `offline_table.py`'s exact import closure (30
+modules, ~15,000 lines) plus `RULES.md`, stamped at `WEB_COMMIT`
+(`4b87c8f3a74876b534863e534a609a321012e80f`, patch 1.7.0) by GolfBot's
+`tools/ios/bundle_engine.py` and versioned by a sha256 of the file set
+(`08386509c46637bb…` at the time of writing). The app bakes it into the
+bundle instead of fetching it (D14, guideline 2.5.2) and refuses a save of
+another bundle version; CI regenerates it from the pinned checkout and fails
+on any diff (§16.2 step 1). `GolfEngineTests/EngineBundleTests.swift` pins
+the shape and the stamp; the `GolfEngine` target proper lands with M7, and
+the spike's measured numbers with M0 Tasks 3–4.
+
 ## 1. Checklist
 
 One row per appendix section in M0 scope (DESIGN §2.3: status `todo / built /

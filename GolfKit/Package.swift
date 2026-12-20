@@ -37,6 +37,14 @@ let package = Package(
         .target(
             name: "GolfEngine",
             dependencies: ["GolfAPI"],
+            // `Resources/engine-bundle.json` — the offline engine bundle
+            // GolfBot's tools/ios/bundle_engine.py stamps from the pinned web
+            // source (DESIGN §6.7; M0 CPython spike): offline_table.py's exact
+            // import closure plus RULES.md, versioned by a sha256 of the file
+            // set, baked into the app instead of fetched (D14, guideline
+            // 2.5.2). The spike copy lives here; the real GolfEngine target
+            // (M7) consumes it the same way.
+            resources: [.process("Resources/engine-bundle.json")],
             swiftSettings: scaffoldSettings
         ),
         .target(
@@ -65,6 +73,11 @@ let package = Package(
         .testTarget(
             name: "GolfCoreTests",
             dependencies: ["GolfCore"],
+            swiftSettings: scaffoldSettings
+        ),
+        .testTarget(
+            name: "GolfEngineTests",
+            dependencies: ["GolfEngine"],
             swiftSettings: scaffoldSettings
         ),
         .testTarget(
