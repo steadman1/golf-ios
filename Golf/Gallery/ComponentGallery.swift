@@ -59,7 +59,17 @@ struct ComponentGallery: View {
                 }
             }
         }
-        .background(theme.bg)
+        // M0 Task 12: the backdrop behind the stickers (the web's fixed
+        // `#backdrop`, index.html:46; B §6.1) and — Pool only, over
+        // everything like the web's `#caustics` at z-index 1000
+        // (index.html:48; style.css:692-699) — the caustics sheet. The
+        // ScrollView stays transparent so the backdrop shows behind it.
+        .background(Backdrop(theme: theme))
+        .overlay {
+            if theme.id == .pool {
+                Caustics()
+            }
+        }
     }
 
     private var header: some View {
