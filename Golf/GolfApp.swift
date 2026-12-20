@@ -1,5 +1,4 @@
 import GolfDesign
-import GolfFeatures
 import SwiftUI
 
 /// The Golf app entry point (DESIGN §6.6): a thin shell over the GolfKit
@@ -19,16 +18,59 @@ struct GolfApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ScaffoldHomeView()
+            GalleryRootView()
         }
     }
 }
 
-/// M0 Task 1 placeholder home: the real Home pager with its five tabs lands
-/// in M4. Until then the window shows the feature module's compile marker,
-/// which also proves the app's `GolfKit` dependency is wired.
-private struct ScaffoldHomeView: View {
+/// M0's foundation surface (Task 10 step 4): the component gallery, themed by
+/// the `-theme <golf|poker|night|pool|focus>` launch argument and optionally
+/// frozen by `-reduce-motion`. The real Home pager with its five tabs lands in
+/// M4; until then the window is the gallery the sticker work is verified on.
+private struct GalleryRootView: View {
+    private let theme: Theme
+    private let reduceMotion: Bool
+
+    init() {
+        let arguments = ProcessInfo.processInfo.arguments
+        theme = Self.launchTheme(arguments)
+        reduceMotion = arguments.contains("-reduce-motion")
+    }
+
     var body: some View {
-        Text(GolfFeaturesScaffold.moduleName)
+        ComponentGallery()
+            .golfTheme(theme)
+            .modifier(ForceReduceMotion(active: reduceMotion))
+    }
+
+    /// `-theme`'s value picks the theme; anything unrecognised (or no flag)
+    /// draws Original, the theme every install starts on (ui.js:375-383).
+    private static func launchTheme(_ arguments: [String]) -> Theme {
+        guard let index = arguments.firstIndex(of: "-theme"), index + 1 < arguments.count
+        else { return .golf }
+        switch arguments[index + 1] {
+        case "poker": return .poker
+        case "night": return .night
+        case "pool": return .pool
+        case "focus": return .focus
+        default: return .golf
+        }
+    }
+}
+
+/// `-reduce-motion` freezes the idle drift for verification (B §7.5). This
+/// SDK exposes `accessibilityReduceMotion` as get-only; the underscored key is
+/// the settable environment backing the public getter reads — the same seam
+/// `IdleDriftModifier` gates on. Applied only when the flag is present, so the
+/// system setting stands otherwise.
+private struct ForceReduceMotion: ViewModifier {
+    let active: Bool
+
+    func body(content: Content) -> some View {
+        if active {
+            content.environment(\._accessibilityReduceMotion, true)
+        } else {
+            content
+        }
     }
 }

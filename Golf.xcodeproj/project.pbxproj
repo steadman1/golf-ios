@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1C014B72BCF49EA58B16634B /* GolfApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BE579BAC7EE841489CC007 /* GolfApp.swift */; };
+		AA1000000000000000000068 /* ComponentGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000066 /* ComponentGallery.swift */; };
 		B9F18052F67B1AABB04CF297 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00062478B0B2C93354E0EC16 /* Assets.xcassets */; };
 		D6424E58C010D01501297825 /* GolfFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = D52DCE48A8B954F33E52EDD0 /* GolfFeatures */; };
 /* End PBXBuildFile section */
@@ -19,6 +20,7 @@
 		BC26C85E733B6DD73D7BE2EE /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		E02408E5073B5B69396A677A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F5BE579BAC7EE841489CC007 /* GolfApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GolfApp.swift; sourceTree = "<group>"; };
+		AA1000000000000000000066 /* ComponentGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentGallery.swift; sourceTree = "<group>"; };
 		FB432DE22B8E5A2E14C39E0F /* GolfKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GolfKit; path = GolfKit; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
@@ -39,9 +41,18 @@
 			children = (
 				00062478B0B2C93354E0EC16 /* Assets.xcassets */,
 				F5BE579BAC7EE841489CC007 /* GolfApp.swift */,
+				AA1000000000000000000067 /* Gallery */,
 				E02408E5073B5B69396A677A /* Info.plist */,
 			);
 			path = Golf;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000067 /* Gallery */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000066 /* ComponentGallery.swift */,
+			);
+			path = Gallery;
 			sourceTree = "<group>";
 		};
 		645630E2EAF73BE6102308BF /* Products */ = {
@@ -152,6 +163,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1C014B72BCF49EA58B16634B /* GolfApp.swift in Sources */,
+				AA1000000000000000000068 /* ComponentGallery.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

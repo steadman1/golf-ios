@@ -37,6 +37,12 @@ opt_in_rules:
 # second noise coordinate (`displace`, roughen.py:60-67; `u` is already
 # excluded above) — the names roughen.py and ui.js carry, kept so the port
 # reads against the Python twin line for line (§14.10-11).
+#
+# M0 Task 10 adds the sticker family's wire names: `b` and `l` are icons.json's
+# own keys for a symbol's bounds and layers (gen_icons.py, Task 2 — the same
+# schema `d` already carries), and `at` / `sw` are ui.js's — `at` is the
+# half-pixel size keying in `roughLayers` (ui.js:220-230, the cache key's
+# `floor(size*2+0.5)/2`) and `sw` the outline-width option (ui.js:235).
 identifier_name:
   excluded:
     - id
@@ -44,6 +50,10 @@ identifier_name:
     - iy
     - ir
     - d
+    - b
+    - l
+    - at
+    - sw
     - x
     - y
     - x1
