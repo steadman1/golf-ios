@@ -9,10 +9,12 @@
 /* Begin PBXBuildFile section */
 		1A8BBEE2E3FD2A9D539A8176 /* galleryMatchesBaseline.gallery-poker-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = F63102B4A01BD065C5910F6F /* galleryMatchesBaseline.gallery-poker-ipad.png */; };
 		1C014B72BCF49EA58B16634B /* GolfApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BE579BAC7EE841489CC007 /* GolfApp.swift */; };
+		1ECF317F696D66A939C4E88C /* TranscriptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4196CA780628FE3435A48 /* TranscriptTests.swift */; };
 		29C2FDFC924437CAE037B054 /* galleryMatchesBaseline.gallery-focus-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */; };
 		335535B78ABCED336A3D99BC /* PythonSpikeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */; };
 		3E16AA1C3EAFD4916C9FE457 /* SpikeShim.c in Sources */ = {isa = PBXBuildFile; fileRef = 1233555224B05F2F42D170EA /* SpikeShim.c */; };
 		42E229E42523A0BD16E949E4 /* galleryMatchesBaseline.gallery-golf-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */; };
+		4399ABC69C185231F2E680DB /* Transcript.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C973D3351E769DE611ED69 /* Transcript.swift */; };
 		488D26ACFA852BAC4AAFB54C /* galleryMatchesBaseline.gallery-pool-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */; };
 		5B17E362E738DA81978B402A /* GallerySnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */; };
 		81A698C8F3E5CD40FA2206FB /* galleryMatchesBaseline.gallery-golf-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */; };
@@ -81,6 +83,7 @@
 		722334944D3730C47DAC60F6 /* PythonSpike-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "PythonSpike-Bridging-Header.h"; sourceTree = "<group>"; };
 		74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-poker-phone.png"; sourceTree = "<group>"; };
 		86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-focus-phone.png"; sourceTree = "<group>"; };
+		91E4196CA780628FE3435A48 /* TranscriptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptTests.swift; sourceTree = "<group>"; };
 		926376290A8AEBA15D0DFC1C /* BackdropSources.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BackdropSources.json; sourceTree = "<group>"; };
 		A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PythonSpikeApp.swift; sourceTree = "<group>"; };
 		A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GallerySnapshotTests.swift; sourceTree = "<group>"; };
@@ -91,6 +94,7 @@
 		BC26C85E733B6DD73D7BE2EE /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeEngine.swift; sourceTree = "<group>"; };
 		D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-focus-ipad.png"; sourceTree = "<group>"; };
+		D6C973D3351E769DE611ED69 /* Transcript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transcript.swift; sourceTree = "<group>"; };
 		E02408E5073B5B69396A677A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-golf-phone.png"; sourceTree = "<group>"; };
 		F14004BB723BB7662B356F43 /* galleryMatchesBaseline.gallery-night-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-night-ipad.png"; sourceTree = "<group>"; };
@@ -197,6 +201,7 @@
 				A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */,
 				C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */,
 				1233555224B05F2F42D170EA /* SpikeShim.c */,
+				D6C973D3351E769DE611ED69 /* Transcript.swift */,
 				34FFD29DE7583F168E38CC97 /* include */,
 			);
 			path = PythonSpike;
@@ -258,6 +263,7 @@
 			isa = PBXGroup;
 			children = (
 				231DCB24D241F7C61896D2D1 /* SpikeEngineSmokeTests.swift */,
+				91E4196CA780628FE3435A48 /* TranscriptTests.swift */,
 			);
 			path = PythonSpikeTests;
 			sourceTree = "<group>";
@@ -439,6 +445,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C9C6CA3B732F6731919623C9 /* SpikeEngineSmokeTests.swift in Sources */,
+				1ECF317F696D66A939C4E88C /* TranscriptTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -467,6 +474,7 @@
 				335535B78ABCED336A3D99BC /* PythonSpikeApp.swift in Sources */,
 				892C78B56BC94CA51436D513 /* SpikeEngine.swift in Sources */,
 				3E16AA1C3EAFD4916C9FE457 /* SpikeShim.c in Sources */,
+				4399ABC69C185231F2E680DB /* Transcript.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
