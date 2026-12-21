@@ -104,31 +104,52 @@ public protocol HTTPTransport: Sendable {
     func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse)
 }
 
+/// Keep the original response for GolfAPI, even for same-origin redirects.
+final class RedirectGuard: NSObject, URLSessionTaskDelegate {
+    func urlSession(
+        _ session: URLSession, task: URLSessionTask,
+        willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
+        completionHandler: @escaping @Sendable (URLRequest?) -> Void
+    ) {
+        completionHandler(nil)
+    }
+}
+
 /// Production transport backed by a shared ``URLSession``: one session and
 /// cookie store per player, so the session cookie is attached consistently.
-public final class URLSessionTransport: HTTPTransport, @unchecked Sendable {
-    private let session: URLSession
+public final class URLSessionTransport: HTTPTransport {
+    let session: URLSession
+    #if canImport(FoundationNetworking)
+    private let ownsSession: Bool
+    #endif
 
-    public init(session: URLSession) {
-        self.session = session
+    /// Create one session to share between this player's HTTP and socket clients.
+    public static func makeSession(configuration: URLSessionConfiguration) -> URLSession {
+        URLSession(configuration: configuration, delegate: RedirectGuard(), delegateQueue: nil)
     }
 
+    /// FoundationNetworking requires a session delegate for HTTP redirects.
+    /// Pass a session from makeSession to share the exact instance there.
+    /// Otherwise reuse its configuration and cookie store in a guarded session.
+    public init(session: URLSession) {
+        #if canImport(FoundationNetworking)
+        ownsSession = !(session.delegate is RedirectGuard)
+        self.session = ownsSession ? Self.makeSession(configuration: session.configuration) : session
+        #else
+        self.session = session
+        #endif
+    }
+
+    #if canImport(FoundationNetworking)
+    deinit {
+        if ownsSession { session.invalidateAndCancel() }
+    }
+    #endif
+
     public func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
-        try await withCheckedThrowingContinuation {
-            (continuation: CheckedContinuation<(Data, HTTPURLResponse), Error>) in
-            let task = session.dataTask(with: request) { data, response, error in
-                if let error {
-                    continuation.resume(throwing: error)
-                    return
-                }
-                guard let http = response as? HTTPURLResponse else {
-                    continuation.resume(throwing: GolfAPIError.invalidResponse)
-                    return
-                }
-                continuation.resume(returning: (data ?? Data(), http))
-            }
-            task.resume()
-        }
+        let (data, response) = try await session.data(for: request, delegate: RedirectGuard())
+        guard let http = response as? HTTPURLResponse else { throw GolfAPIError.invalidResponse }
+        return (data, http)
     }
 }
 
@@ -154,12 +175,13 @@ public struct GolfAPI: Sendable {
         self.transport = transport
     }
 
-    /// Creates a client over a caller-supplied shared ``URLSession``.
+    /// Use ``URLSessionTransport/makeSession(configuration:)`` to share the
+    /// exact session across all platforms, including FoundationNetworking.
     public init(baseURL: URL, session: URLSession) {
         self.init(baseURL: baseURL, transport: URLSessionTransport(session: session))
     }
 
-    /// Creates a client over the shared ``URLSession`` for a base URL string.
+    /// Creates a client using the shared session's cookie store.
     public init(baseURLString: String) throws {
         guard let url = URL(string: baseURLString), url.scheme != nil, url.host != nil else {
             throw GolfAPIError.invalidBaseURL
@@ -263,9 +285,7 @@ public struct GolfAPI: Sendable {
         }
     }
 
-    /// Rejects cross-origin redirects before the session cookie could travel.
-    /// The portable layer never follows redirects; production URLSession follows
-    /// same-origin redirects before GolfAPI ever observes the response.
+    /// Classifies the original 3xx after the transport refuses to follow it.
     private func checkRedirect(_ response: HTTPURLResponse, requestURL: URL?) throws {
         guard (300..<400).contains(response.statusCode) else { return }
         guard let location = headerValue(response, "Location") else {
@@ -275,7 +295,7 @@ public struct GolfAPI: Sendable {
         if let absolute = URL(string: location), absolute.scheme != nil, absolute.host != nil {
             target = absolute
         } else if let requestURL, let resolved = URL(string: location, relativeTo: requestURL) {
-            target = resolved
+            target = resolved.absoluteURL
         } else {
             throw GolfAPIError.invalidResponse
         }
