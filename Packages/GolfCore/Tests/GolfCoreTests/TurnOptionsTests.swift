@@ -12,6 +12,21 @@ final class TurnOptionsTests: XCTestCase {
 
     // MARK: - Decision matrix
 
+    func testPracticeOpeningsAllowServerFlips() throws {
+        for key in ["practice", "soloAgain"] {
+            let room = try fixture(key, as: RoomSnapshot.self)
+            let legal = try XCTUnwrap(room.game?.legal)
+            XCTAssertTrue(legal.setRules)
+            XCTAssertEqual(legal.flip, Array(0..<6))
+            let options = TurnOptions(room: room)
+            for index in legal.flip {
+                XCTAssertEqual(options.move(for: .flip(index)),
+                               .flip(index: index, version: room.version), key)
+            }
+            XCTAssertNil(options.move(for: .draw))
+        }
+    }
+
     func testSeatOneOpeningAllowsOnlyLegalFlips() throws {
         let options = TurnOptions(room: try fixture("seatOne", as: RoomSnapshot.self))
         for index in 0..<6 {
@@ -113,23 +128,39 @@ final class TurnOptionsTests: XCTestCase {
 
     // MARK: - Narrowed targets across the opening
 
-    func testFlipThenDrawAndDrawThenFlipKeepTheSameNarrowedTargets() throws {
-        let afterOpeningFlip = TurnOptions(room: try fixture("choose", as: RoomSnapshot.self))
-        let afterDraw = TurnOptions(room: try fixture("drawn", as: RoomSnapshot.self))
-        // Reached by flipping or by drawing, the same slots stay swappable.
-        let swappableAfterFlip = (0..<6).filter { afterOpeningFlip.move(for: .swap($0)) != nil }
-        let swappableAfterDraw = (0..<6).filter { afterDraw.move(for: .swap($0)) != nil }
-        XCTAssertEqual(swappableAfterFlip, swappableAfterDraw)
-        XCTAssertEqual(swappableAfterFlip, [0, 1, 2, 3, 4, 5])
-        // And the same slots stay flippable.
-        let flippableAfterFlip = (0..<6).filter { afterOpeningFlip.move(for: .flip($0)) != nil }
-        let flippableAfterDraw = (0..<6).filter { afterDraw.move(for: .flip($0)) != nil }
-        XCTAssertEqual(flippableAfterFlip, flippableAfterDraw)
-        XCTAssertEqual(flippableAfterFlip, [2, 3, 4, 5])
-        // The follow-up decision differs: only the pre-draw state may draw.
-        XCTAssertEqual(afterOpeningFlip.move(for: .draw), .draw(version: 5))
-        XCTAssertNil(afterDraw.move(for: .draw))
-        XCTAssertEqual(afterDraw.move(for: .discard), .discard(version: 6))
+    func testBothActionOrdersAllowOnlyTheServerSelectedSwapAndDiscard() throws {
+        let drawn = try fixture("drawn", as: RoomSnapshot.self)
+        XCTAssertEqual(TurnOptions(room: drawn).move(for: .flip(4)), .flip(index: 4, version: 6))
+        assertNarrowedDecision(try fixture("narrow", as: RoomSnapshot.self), target: 4)
+
+        // Seat 1 can draw after revealing slot 2. Also script slot 4 to match the captured order.
+        for target in [2, 4] {
+            var response = try fixtureObject("revealed")
+            var game = try XCTUnwrap(response["game"] as? [String: Any])
+            var legal = try XCTUnwrap(game["legal"] as? [String: Any])
+            if target == 4 {
+                legal["swap"] = [4]
+                game["legal"] = legal
+                response["game"] = game
+            }
+            let revealed = try decodeFixture(response, as: RoomSnapshot.self)
+            XCTAssertEqual(revealed.viewer, 1)
+            let options = TurnOptions(room: revealed)
+            XCTAssertEqual((0..<6).filter { options.move(for: .swap($0)) != nil }, [target])
+            XCTAssertEqual(options.move(for: .draw), .draw(version: 9))
+
+            // Synthetic server response to the draw.
+            game["phase"] = "drawn_revealed"
+            game["held"] = ["rank": 1, "label": "A", "suit": "C", "points": 1]
+            legal["draw"] = false
+            legal["end_turn"] = false
+            legal["discard"] = true
+            legal["swap"] = [target]
+            game["legal"] = legal
+            response["game"] = game
+            response["version"] = 10
+            assertNarrowedDecision(try decodeFixture(response, as: RoomSnapshot.self), target: target)
+        }
     }
 
     // MARK: - Exact request bodies
@@ -143,6 +174,20 @@ final class TurnOptionsTests: XCTestCase {
     }
 
     // MARK: - Unsupported rooms produce no moves
+
+    func testMissingViewerBlocksPracticeOpening() throws {
+        let room = try mutatedFixture("practice") { $0["viewer"] = nil }
+        XCTAssertNil(TurnOptions(room: room).move(for: .flip(0)))
+    }
+
+    func testExtraEnabledRuleBlocksPracticeOpening() throws {
+        let room = try mutatedFixture("practice") { object in
+            var rules = try XCTUnwrap(object["rules"] as? [String: Any])
+            rules["future_rule"] = true
+            object["rules"] = rules
+        }
+        XCTAssertNil(TurnOptions(room: room).move(for: .flip(0)))
+    }
 
     func testUnsupportedRuleSetProducesNoMoves() throws {
         let options = TurnOptions(room: try mutatedFixture("narrow") { object in
@@ -161,15 +206,21 @@ final class TurnOptionsTests: XCTestCase {
     }
 
     func testUnknownMandatoryDecisionProducesNoMoves() throws {
-        let options = TurnOptions(room: try mutatedFixture("narrow") { object in
-            var game = object["game"] as! [String: Any]
-            var legal = game["legal"] as! [String: Any]
-            legal["pick"] = [["forced": true]]
-            game["legal"] = legal
-            object["game"] = game
-        })
-        XCTAssertNil(options.move(for: .discard))
-        XCTAssertNil(options.move(for: .swap(4)))
+        for decision in ["pick", "arrange", "trade"] {
+            for key in ["practice", "narrow"] {
+                let room = try mutatedFixture(key) { object in
+                    var game = try XCTUnwrap(object["game"] as? [String: Any])
+                    var legal = try XCTUnwrap(game["legal"] as? [String: Any])
+                    legal[decision] = decision == "trade" ? [[], [1]] : [["forced": true]]
+                    game["legal"] = legal
+                    object["game"] = game
+                }
+                let options = TurnOptions(room: room)
+                XCTAssertNil(options.move(for: .flip(0)), decision)
+                XCTAssertNil(options.move(for: .discard), decision)
+                XCTAssertNil(options.move(for: .swap(4)), decision)
+            }
+        }
     }
 
     func testUnsupportedDecisionFlagsProduceNoMoves() throws {
@@ -211,9 +262,19 @@ final class TurnOptionsTests: XCTestCase {
 
     // MARK: - Helpers
 
-    private func mutatedFixture(_ name: String, _ mutate: (inout [String: Any]) -> Void) throws -> RoomSnapshot {
+    private func assertNarrowedDecision(_ room: RoomSnapshot, target: Int) {
+        let options = TurnOptions(room: room)
+        XCTAssertEqual((0..<6).filter { options.move(for: .swap($0)) != nil }, [target])
+        XCTAssertEqual(options.move(for: .swap(target)), .swap(index: target, version: room.version))
+        XCTAssertEqual(options.move(for: .discard), .discard(version: room.version))
+        XCTAssertNil(options.move(for: .draw))
+        XCTAssertNil(options.move(for: .endTurn))
+        XCTAssertTrue((0..<6).allSatisfy { options.move(for: .flip($0)) == nil })
+    }
+
+    private func mutatedFixture(_ name: String, _ mutate: (inout [String: Any]) throws -> Void) throws -> RoomSnapshot {
         var object = try fixtureObject(name)
-        mutate(&object)
+        try mutate(&object)
         return try decodeFixture(object, as: RoomSnapshot.self)
     }
 

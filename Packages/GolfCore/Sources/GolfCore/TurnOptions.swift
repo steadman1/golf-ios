@@ -57,7 +57,7 @@ public struct TurnOptions: Equatable, Sendable {
         guard room.status == "playing" else { return nil }
         guard room.houseVersion == Self.supportedHouseVersion else { return nil }
         guard Self.supportedRules == Self.enabledRules(in: room.rules) else { return nil }
-        guard !hasUnknownMandatoryDecision(game.legal) else { return nil }
+        guard !hasUnknownMandatoryDecision(game.legal, phase: game.phase) else { return nil }
 
         let version = room.version
 
@@ -99,9 +99,10 @@ public struct TurnOptions: Equatable, Sendable {
     /// True when the server is asking for a decision this build does not
     /// understand. Unknown mandatory choices and unsupported decision flags stop
     /// play instead of guessing; the mapper only produces flip, draw, swap,
-    /// discard and end-turn.
-    private func hasUnknownMandatoryDecision(_ legal: LegalMoves) -> Bool {
+    /// discard and end-turn. During setup, Practice offers optional rule
+    /// changes alongside opening flips.
+    private func hasUnknownMandatoryDecision(_ legal: LegalMoves, phase: String) -> Bool {
         !legal.pick.isEmpty || !legal.arrange.isEmpty || legal.trade.contains { !$0.isEmpty }
-            || legal.guess || legal.bonus || legal.keepLayout || legal.setRules
+            || legal.guess || legal.bonus || legal.keepLayout || (legal.setRules && phase != "setup")
     }
 }
