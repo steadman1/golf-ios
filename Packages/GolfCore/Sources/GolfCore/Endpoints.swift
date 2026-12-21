@@ -37,15 +37,18 @@ public struct Endpoints: Sendable {
         let baseScheme = baseURL.scheme?.lowercased()
         components.scheme = (baseScheme == "http") ? "ws" : "wss"
 
+        // Build an absolute path (leading "/") so URLComponents.url can resolve
+        // it: a root deployment has an empty or "/" base path, and a path that
+        // does not begin with "/" makes URLComponents.url return nil once a host
+        // is present.
         var basePath = components.path
+        if !basePath.hasPrefix("/") {
+            basePath = "/" + basePath
+        }
         if !basePath.hasSuffix("/") {
             basePath += "/"
         }
-        if basePath == "/" {
-            components.path = "ws/" + roomID
-        } else {
-            components.path = basePath + "ws/" + roomID
-        }
+        components.path = basePath + "ws/" + roomID
 
         guard let url = components.url else {
             throw GolfAPIError.invalidEndpoint

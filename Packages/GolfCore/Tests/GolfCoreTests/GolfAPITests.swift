@@ -352,4 +352,22 @@ final class EndpointsTests: XCTestCase {
         let socket = try endpoints.socket(roomID: "solo-demo_1")
         XCTAssertEqual(socket.path, "/golf/ws/solo-demo_1")
     }
+
+    // Regression: a root deployment (no path prefix) must still resolve, because
+    // URLComponents requires a path beginning with "/" once a host is present.
+    func testSocketResolvesRootWSSURLWithoutPrefix() throws {
+        let endpoints = Endpoints(baseURL: URL(string: "https://golf.test/")!)
+        let socket = try endpoints.socket(roomID: "duel-demo")
+        XCTAssertEqual(socket, URL(string: "wss://golf.test/ws/duel-demo"))
+        XCTAssertEqual(socket.scheme, "wss")
+        XCTAssertEqual(socket.host, "golf.test")
+        XCTAssertEqual(socket.path, "/ws/duel-demo")
+    }
+
+    func testSocketResolvesRootURLWithoutTrailingSlash() throws {
+        let endpoints = Endpoints(baseURL: URL(string: "https://golf.test")!)
+        let socket = try endpoints.socket(roomID: "duel-demo")
+        XCTAssertEqual(socket, URL(string: "wss://golf.test/ws/duel-demo"))
+        XCTAssertEqual(socket.path, "/ws/duel-demo")
+    }
 }
