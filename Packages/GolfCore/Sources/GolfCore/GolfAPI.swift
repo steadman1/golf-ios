@@ -10,10 +10,13 @@ import FoundationNetworking
 /// observed at. Encoding emits exactly the fields for the action, so a move can
 /// never smuggle extra fields into the request.
 ///
-/// Later plans extend the cases: B1 adds `draw`, `swap(index:version:)` and
-/// `discard`; B4 adds `nextRound` and table-reference swaps.
+/// B1 added `draw`, `swap(index:version:)` and `discard`; B4 will add
+/// `nextRound` and table-reference swaps.
 public enum Move: Equatable, Sendable {
     case flip(index: Int, version: Int)
+    case draw(version: Int)
+    case swap(index: Int, version: Int)
+    case discard(version: Int)
     case endTurn(version: Int)
 }
 
@@ -28,6 +31,16 @@ extension Move: Encodable {
         case .flip(let index, let version):
             try container.encode("flip", forKey: .action)
             try container.encode(index, forKey: .index)
+            try container.encode(version, forKey: .version)
+        case .draw(let version):
+            try container.encode("draw", forKey: .action)
+            try container.encode(version, forKey: .version)
+        case .swap(let index, let version):
+            try container.encode("swap", forKey: .action)
+            try container.encode(version, forKey: .version)
+            try container.encode(index, forKey: .index)
+        case .discard(let version):
+            try container.encode("discard", forKey: .action)
             try container.encode(version, forKey: .version)
         case .endTurn(let version):
             try container.encode("end_turn", forKey: .action)

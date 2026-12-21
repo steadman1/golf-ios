@@ -147,9 +147,16 @@ public struct RoomSnapshot: Decodable, Equatable, Sendable {
     public let players: Int?
     public let capacity: Int?
     public let game: Game?
+    /// The house rules version this room runs. This build supports House 14.
+    public let houseVersion: Int?
+    /// The room's rule flags. ``TurnOptions`` checks the nine keys this build
+    /// enables before it offers any move.
+    public let rules: [String: Bool]?
 
     enum CodingKeys: String, CodingKey {
         case id, version, name, status, viewer, players, capacity, game
+        case houseVersion = "house_version"
+        case rules
     }
 
     public init(from decoder: Decoder) throws {
@@ -171,6 +178,23 @@ public struct RoomSnapshot: Decodable, Equatable, Sendable {
         self.players = try container.decodeIfPresent(Int.self, forKey: .players)
         self.capacity = try container.decodeIfPresent(Int.self, forKey: .capacity)
         self.game = try container.decodeIfPresent(Game.self, forKey: .game)
+        self.houseVersion = Self.decodeHouseVersion(container)
+        self.rules = try container.decodeIfPresent([String: Bool].self, forKey: .rules)
+    }
+
+    /// `house_version` arrives as the string "14" in the captured rooms; a live
+    /// payload may use a number. Normalize both to an `Int` so the version check
+    /// is a single comparison. Anything else decodes to `nil` (unsupported).
+    private static func decodeHouseVersion(
+        _ container: KeyedDecodingContainer<CodingKeys>
+    ) -> Int? {
+        if let value = try? container.decode(Int.self, forKey: .houseVersion) {
+            return value
+        }
+        if let text = try? container.decode(String.self, forKey: .houseVersion), let value = Int(text) {
+            return value
+        }
+        return nil
     }
 
     public init(
@@ -181,7 +205,9 @@ public struct RoomSnapshot: Decodable, Equatable, Sendable {
         viewer: Int? = nil,
         players: Int? = nil,
         capacity: Int? = nil,
-        game: Game? = nil
+        game: Game? = nil,
+        houseVersion: Int? = nil,
+        rules: [String: Bool]? = nil
     ) {
         self.id = id
         self.version = version
@@ -191,6 +217,8 @@ public struct RoomSnapshot: Decodable, Equatable, Sendable {
         self.players = players
         self.capacity = capacity
         self.game = game
+        self.houseVersion = houseVersion
+        self.rules = rules
     }
 }
 
