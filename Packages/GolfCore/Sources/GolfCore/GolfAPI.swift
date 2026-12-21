@@ -69,8 +69,11 @@ public enum GolfAPIError: Error, Equatable, Sendable {
 // MARK: - Transport
 
 /// The minimal HTTP surface ``GolfAPI`` needs. Injected so unit tests can record
-/// requests and replay scripted responses without a live server.
-public protocol HTTPTransport {
+/// requests and replay scripted responses without a live server. Concretely,
+/// implementations are thread-safe (a lock-guarded recorder or a shared
+/// ``URLSession``), so the protocol is `Sendable` and can cross concurrency
+/// domains into the ``RoomConnection`` actor.
+public protocol HTTPTransport: Sendable {
     func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse)
 }
 
@@ -107,19 +110,21 @@ public final class URLSessionTransport: HTTPTransport, @unchecked Sendable {
 /// The GolfBot HTTP client. Room operations run through one shared session; a
 /// 401 refreshes the session exactly once and retries the request once.
 /// Ambiguous failures (timeouts, malformed bodies) are surfaced, never replayed.
-public struct GolfAPI {
+public struct GolfAPI: Sendable {
     private let endpoints: Endpoints
     private let transport: HTTPTransport
-    private let encoder: JSONEncoder
-    private let decoder: JSONDecoder
+
+    // JSONEncoder/JSONDecoder are not Sendable. Constructing them per use keeps
+    // GolfAPI value-semantic and safe to hand across concurrency domains
+    // (RoomConnection is an actor and forwards calls to these methods).
+    private var encoder: JSONEncoder { JSONEncoder() }
+    private var decoder: JSONDecoder { JSONDecoder() }
 
     /// Creates a client over an injected transport. Used by tests and by the
     /// app to share one session across HTTP and live views.
     public init(baseURL: URL, transport: HTTPTransport) {
         self.endpoints = Endpoints(baseURL: baseURL)
         self.transport = transport
-        self.encoder = JSONEncoder()
-        self.decoder = JSONDecoder()
     }
 
     /// Creates a client over a caller-supplied shared ``URLSession``.
