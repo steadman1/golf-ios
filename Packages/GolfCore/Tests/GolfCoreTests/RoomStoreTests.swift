@@ -152,6 +152,16 @@ final class RoomStoreTests: XCTestCase {
         XCTAssertEqual(store.current.version, 14)
     }
 
+    func testStaleMoveVersionIsRejected() {
+        var store = RoomStore(initial: snapshot(12), generation: 1)
+        XCTAssertTrue(store.accept(snapshot(14), from: .socket, generation: 1))
+        // A move observed at version 12 is stale once version 14 is accepted.
+        XCTAssertNil(store.begin(.flip(index: 4, version: 12)))
+        XCTAssertNil(store.pendingRequest)
+        // The move must carry the version the viewer is currently acting on.
+        XCTAssertNotNil(store.begin(.flip(index: 4, version: 14)))
+    }
+
     func testReplacingRoomResetsStoreAndGeneration() {
         // A new room gets a brand-new store; the old store refuses the new room.
         var old = RoomStore(initial: snapshot(12), generation: 1)

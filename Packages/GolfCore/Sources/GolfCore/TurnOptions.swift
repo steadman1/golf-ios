@@ -51,6 +51,9 @@ public struct TurnOptions: Equatable, Sendable {
     /// marked that action legal for the viewer in a supported room.
     public func move(for intent: TurnIntent) -> Move? {
         guard let game = room.game else { return nil }
+        // A malformed snapshot (unknown phase, wrong seat count or invalid
+        // viewer) must never offer a move; the board requires a refresh instead.
+        guard room.isStateSafe else { return nil }
         guard room.status == "playing" else { return nil }
         guard room.houseVersion == Self.supportedHouseVersion else { return nil }
         guard Self.supportedRules == Self.enabledRules(in: room.rules) else { return nil }
@@ -93,9 +96,12 @@ public struct TurnOptions: Equatable, Sendable {
         Set((rules ?? [:]).compactMap { $0.value ? $0.key : nil })
     }
 
-    /// True when the server is asking for a trade, pick or arrangement this
-    /// build does not understand. Unknown mandatory choices stop play.
+    /// True when the server is asking for a decision this build does not
+    /// understand. Unknown mandatory choices and unsupported decision flags stop
+    /// play instead of guessing; the mapper only produces flip, draw, swap,
+    /// discard and end-turn.
     private func hasUnknownMandatoryDecision(_ legal: LegalMoves) -> Bool {
         !legal.pick.isEmpty || !legal.arrange.isEmpty || legal.trade.contains { !$0.isEmpty }
+            || legal.guess || legal.bonus || legal.keepLayout || legal.setRules
     }
 }

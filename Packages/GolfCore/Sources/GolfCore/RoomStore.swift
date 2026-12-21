@@ -79,9 +79,13 @@ public struct RoomStore {
     }
 
     /// Begins a move submission and returns its identity, or `nil` when a request
-    /// is already pending (one submission at a time).
+    /// is already pending (one submission at a time) or the move was observed at
+    /// a stale version.
     public mutating func begin(_ move: Move) -> UUID? {
         guard pendingRequest == nil else { return nil }
+        // A move prepared against an older version must be re-observed, never
+        // replayed against the current board.
+        guard move.version == current.version else { return nil }
         let id = UUID()
         pendingRequest = id
         return id

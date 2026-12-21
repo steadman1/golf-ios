@@ -20,6 +20,20 @@ public enum Move: Equatable, Sendable {
     case endTurn(version: Int)
 }
 
+public extension Move {
+    /// The room version this move was observed at. ``RoomStore`` uses it to
+    /// reject a submission prepared against a stale snapshot.
+    var version: Int {
+        switch self {
+        case .flip(_, let version): return version
+        case .draw(let version): return version
+        case .swap(_, let version): return version
+        case .discard(let version): return version
+        case .endTurn(let version): return version
+        }
+    }
+}
+
 extension Move: Encodable {
     private enum CodingKeys: String, CodingKey {
         case action, index, version

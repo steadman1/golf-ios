@@ -172,6 +172,43 @@ final class TurnOptionsTests: XCTestCase {
         XCTAssertNil(options.move(for: .swap(4)))
     }
 
+    func testUnsupportedDecisionFlagsProduceNoMoves() throws {
+        // The mapper only supports flip, draw, swap, discard and end-turn. Any
+        // other decision flag the server sets is an unsupported mechanic and
+        // must stop play instead of guessing.
+        for flag in ["guess", "bonus", "keep_layout", "set_rules"] {
+            let options = TurnOptions(room: try mutatedFixture("narrow") { object in
+                var game = object["game"] as! [String: Any]
+                var legal = game["legal"] as! [String: Any]
+                legal[flag] = true
+                game["legal"] = legal
+                object["game"] = game
+            })
+            XCTAssertNil(options.move(for: .discard), "legal.\(flag) must stop play")
+            XCTAssertNil(options.move(for: .swap(4)), "legal.\(flag) must stop play")
+        }
+    }
+
+    func testSetupFlipWithInvalidViewerProducesNoMoves() throws {
+        // A snapshot whose viewer is not a seat cannot be acted on, even while
+        // the opening flips are still listed.
+        let options = TurnOptions(room: try mutatedFixture("seatOne") { $0["viewer"] = 5 })
+        XCTAssertNil(options.move(for: .flip(0)))
+        XCTAssertNil(options.move(for: .flip(5)))
+    }
+
+    func testUnknownPhaseProducesNoMoves() throws {
+        // An unknown phase must not offer moves just because legal flags remain
+        // populated; the board requires a refresh instead.
+        let options = TurnOptions(room: try mutatedFixture("choose") { object in
+            var game = object["game"] as! [String: Any]
+            game["phase"] = "quantum"
+            object["game"] = game
+        })
+        XCTAssertNil(options.move(for: .draw))
+        XCTAssertNil(options.move(for: .flip(2)))
+    }
+
     // MARK: - Helpers
 
     private func mutatedFixture(_ name: String, _ mutate: (inout [String: Any]) -> Void) throws -> RoomSnapshot {
