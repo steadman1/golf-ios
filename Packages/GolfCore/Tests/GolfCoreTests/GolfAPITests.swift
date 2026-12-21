@@ -313,6 +313,35 @@ final class GolfAPITests: XCTestCase {
         XCTAssertEqual(transport.requests.count, 4)
         XCTAssertTrue(transport.requests.allSatisfy { $0.url?.host == "golf.test" })
     }
+
+    // MARK: Room-ID validation on HTTP routes
+
+    /// Major 5: the HTTP lobby routes must apply the same strict room-ID
+    /// validation as the socket route. An identifier carrying a slash or a dot
+    /// segment must be rejected before any URL is built, so it can never
+    /// traverse the path. A valid response is scripted so that, absent the
+    /// guard, these calls would succeed and the assertions fail on the missing
+    /// validation rather than on a transport error.
+    func testHTTPRoutesRejectInvalidRoomIDs() async throws {
+        let (api, transport) = makeAPI()
+        transport.script([
+            .response(status: 200, body: roomJSON, headers: [:]),
+            .response(status: 200, body: roomJSON, headers: [:]),
+        ])
+        do {
+            _ = try await api.state(roomID: "a/b")
+            XCTFail("state must reject a room ID containing a slash")
+        } catch let error as GolfAPIError {
+            XCTAssertEqual(error, .invalidRoomID("a/b"))
+        }
+        do {
+            _ = try await api.send(.flip(index: 4, version: 12), roomID: "..")
+            XCTFail("send must reject a room ID containing dot segments")
+        } catch let error as GolfAPIError {
+            XCTAssertEqual(error, .invalidRoomID(".."))
+        }
+        XCTAssertEqual(transport.requests.count, 0, "invalid room IDs must not reach the transport")
+    }
 }
 
 // MARK: - Endpoints

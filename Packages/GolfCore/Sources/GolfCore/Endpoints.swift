@@ -30,7 +30,7 @@ public struct Endpoints: Sendable {
     /// slashes, dot segments or percent escapes, and ``GolfAPIError/invalidEndpoint``
     /// when the resolved target does not match the base host and port.
     public func socket(roomID: String) throws -> URL {
-        try validate(roomID: roomID)
+        try validateRoomID(roomID)
         guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
             throw GolfAPIError.invalidEndpoint
         }
@@ -61,7 +61,10 @@ public struct Endpoints: Sendable {
     }
 
     /// Rejects room identifiers that could inject path segments or escapes.
-    private func validate(roomID: String) throws {
+    ///
+    /// Shared by the WebSocket route and the HTTP lobby routes so a room
+    /// identifier can never traverse the path on either transport.
+    func validateRoomID(_ roomID: String) throws {
         guard !roomID.isEmpty else {
             throw GolfAPIError.invalidRoomID(roomID)
         }

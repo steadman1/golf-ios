@@ -193,13 +193,15 @@ public struct GolfAPI: Sendable {
 
     /// Fetches the current room snapshot (GET api/lobbies/{id}/state).
     public func state(roomID: String) async throws -> RoomSnapshot {
-        try await performRequest(
+        try endpoints.validateRoomID(roomID)
+        return try await performRequest(
             route: "api/lobbies/\(roomID)/state", method: "GET", as: RoomSnapshot.self
         )
     }
 
     /// Submits an intentional move (POST api/lobbies/{id}/action).
     public func send(_ move: Move, roomID: String) async throws -> RoomSnapshot {
+        try endpoints.validateRoomID(roomID)
         let body = try encoder.encode(move)
         return try await performRequest(
             route: "api/lobbies/\(roomID)/action", method: "POST", body: body, as: RoomSnapshot.self
