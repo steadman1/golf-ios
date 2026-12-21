@@ -207,6 +207,40 @@ private func actionRequestCount(_ transport: RecordingTransport) -> Int {
     transport.requests.filter { $0.url?.path.hasSuffix("/action") == true }.count
 }
 
+/// Hold a state response until the test has observed the intervening live frame.
+private actor PausedState: HTTPTransport {
+    private var pending: CheckedContinuation<Data, Error>?
+    var waiting: Bool { pending != nil }
+
+    func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        guard let url = request.url, url.path.hasSuffix("/state"), pending == nil,
+              let response = HTTPURLResponse(url: url, statusCode: 200,
+                                             httpVersion: nil, headerFields: nil)
+        else { throw URLError(.badURL) }
+        let body = try await withCheckedThrowingContinuation { pending = $0 }
+        return (body, response)
+    }
+
+    func resume(_ result: Result<Data, Error>) {
+        let saved = pending
+        pending = nil
+        saved?.resume(with: result)
+    }
+}
+
+/// Record synchronously so the test can consume snapshots in delivery order.
+private final class SnapshotRecorder: @unchecked Sendable {
+    typealias Event = (room: RoomSnapshot, source: SnapshotSource, generation: Int)
+    private let lock = NSLock()
+    private var events: [Event] = []
+
+    var snapshots: [Event] { lock.withLock { events } }
+
+    func record(_ room: RoomSnapshot, _ source: SnapshotSource, _ generation: Int) {
+        lock.withLock { events.append((room, source, generation)) }
+    }
+}
+
 // MARK: - Tests
 
 final class RoomConnectionTests: XCTestCase {
@@ -364,6 +398,56 @@ final class RoomConnectionTests: XCTestCase {
     }
 
     // MARK: Frames stream and generation binding
+
+    func testLivePresenceSurvivesDelayedForegroundAndDecodeRecovery() async throws {
+        let base = try fixture("practice", as: RoomSnapshot.self)
+        let body = try stateData(version: base.version)
+        var object = try fixtureObject("practiceFlip")
+        object["version"] = base.version
+        let live = try JSONSerialization.data(withJSONObject: object)
+        let url = try XCTUnwrap(URL(string: "https://golf.test/golf/"))
+        let transport = PausedState()
+        let socket = FakeRoomSocket()
+        let factory = FakeSocketFactory()
+        factory.enqueue(socket)
+        let received = SnapshotRecorder()
+        let connection = RoomConnection(
+            api: GolfAPI(baseURL: url, transport: transport), endpoints: Endpoints(baseURL: url),
+            socketFactory: factory, clock: FakeClock(), onSnapshot: received.record
+        )
+
+        try await connection.connect(roomID: base.id)
+        let token = await connection.generation
+        let activation = Task { await connection.setActive(true) }
+        guard await waitUntil({ await transport.waiting }) else {
+            await connection.disconnect()
+            return XCTFail("Expected a foreground state request")
+        }
+        socket.deliver(.binary(live))
+        let delivered = await waitUntil { received.snapshots.count == 1 }
+        XCTAssertTrue(delivered)
+        await transport.resume(.success(body))
+        await activation.value
+        XCTAssertEqual(received.snapshots.map(\.source), [.socket, .http])
+
+        socket.deliver(.text("{not json"))
+        let recoveryStarted = await waitUntil { await transport.waiting }
+        XCTAssertTrue(recoveryStarted)
+        await transport.resume(.success(body))
+        let recovered = await waitUntil { received.snapshots.count == 3 }
+        XCTAssertTrue(recovered)
+        await connection.disconnect()
+
+        let events = received.snapshots
+        XCTAssertEqual(events.map(\.source), [.socket, .http, .http])
+        XCTAssertEqual(events.map(\.generation), [token, token, token])
+        var store = RoomStore(initial: base, generation: token)
+        for event in events {
+            XCTAssertFalse(store.accept(event.room, from: event.source, generation: event.generation))
+            XCTAssertEqual(store.current.connected, [true, true])
+            XCTAssertEqual(store.current.game, base.game)
+        }
+    }
 
     func testFramesStreamDeliversWithCapturedGeneration() async throws {
         let (api, _) = makeAPIWithSession(roomID: "solo-demo")

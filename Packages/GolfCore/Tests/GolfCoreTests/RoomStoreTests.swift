@@ -12,15 +12,6 @@ private func snapshot(_ version: Int) -> RoomSnapshot {
     return try! decodeFixture(object, as: RoomSnapshot.self)
 }
 
-/// A setup-fixture copy whose `name` (a presence-only field) distinguishes
-/// live metadata from a late or rival HTTP payload.
-private func presenceSnapshot(_ version: Int, name: String) -> RoomSnapshot {
-    var object = try! fixtureObject("practice")
-    object["version"] = version
-    object["name"] = name
-    return try! decodeFixture(object, as: RoomSnapshot.self)
-}
-
 /// A setup-fixture copy seen from a different viewer seat.
 private func viewerSnapshot(_ version: Int, viewer: Int) -> RoomSnapshot {
     var object = try! fixtureObject("practice")
@@ -68,22 +59,53 @@ final class RoomStoreTests: XCTestCase {
         XCTAssertEqual(store.current.version, 12)
     }
 
-    func testEqualVersionLivePresenceWinsOverLateHTTP() {
-        var store = RoomStore(initial: snapshot(12), generation: 1)
-        let live = presenceSnapshot(14, name: "live-table")
-        XCTAssertTrue(store.accept(live, from: .socket, generation: 1))
-        XCTAssertEqual(store.current.name, "live-table")
+    func testEqualLiveFrameOnlyChangesPresence() throws {
+        let base = try fixture("practice", as: RoomSnapshot.self)
+        var object = try fixtureObject("practiceFlip")
+        object["version"] = base.version
+        let live = try decodeFixture(object, as: RoomSnapshot.self)
+        XCTAssertNotEqual(live.game, base.game)
+        XCTAssertEqual(base.connected, [false, true])
 
-        // A late HTTP payload at the same version must not overwrite live metadata.
-        let stale = presenceSnapshot(14, name: "stale-http")
-        XCTAssertFalse(store.accept(stale, from: .http, generation: 1))
-        XCTAssertEqual(store.current.name, "live-table")
+        var store = RoomStore(initial: base, generation: 1)
+        let id = try XCTUnwrap(store.begin(.flip(index: 4, version: base.version)))
+        XCTAssertFalse(store.accept(live, from: .socket, generation: 1))
+        XCTAssertEqual(store.current.game, base.game)
+        XCTAssertEqual(store.current.connected, [true, true])
+        XCTAssertEqual(store.pendingRequest, id)
+        XCTAssertFalse(store.accept(base, from: .http, generation: 1))
+        XCTAssertEqual(store.current.connected, [true, true])
+        XCTAssertEqual(store.pendingRequest, id)
 
-        // A live frame at the same version merges presence without emitting a
-        // gameplay transition (returns false), but the metadata is updated.
-        let updated = presenceSnapshot(14, name: "updated-presence")
-        XCTAssertFalse(store.accept(updated, from: .socket, generation: 1))
-        XCTAssertEqual(store.current.name, "updated-presence")
+        let newer = try fixture("practiceFlip", as: RoomSnapshot.self)
+        XCTAssertTrue(store.accept(newer, from: .http, generation: 1))
+        XCTAssertEqual(store.current, newer)
+        XCTAssertNil(store.pendingRequest)
+    }
+
+    func testMissingOrMalformedLivePresenceDoesNotEraseKnownSeats() throws {
+        let base = try fixture("practice", as: RoomSnapshot.self)
+        var store = RoomStore(initial: base, generation: 1)
+        var object = try fixtureObject("practice")
+        for seats: Any? in [nil, NSNull(), [true], [true, true, true], ["yes", "no"]] {
+            object["connected"] = seats
+            let live = try decodeFixture(object, as: RoomSnapshot.self)
+            XCTAssertFalse(store.accept(live, from: .socket, generation: 1))
+            XCTAssertEqual(store.current.connected, [false, true])
+        }
+    }
+
+    func testPresenceRequiresMatchingRoomViewerGenerationAndVersion() {
+        let base = snapshot(12)
+        var store = RoomStore(initial: base, generation: 1)
+        for (room, viewer, version, generation) in [
+            ("another-room", 0, 12, 1), (base.id, 1, 12, 1),
+            (base.id, 0, 12, 0), (base.id, 0, 11, 1),
+        ] {
+            let live = RoomSnapshot(id: room, version: version, viewer: viewer, connected: [true, true])
+            XCTAssertFalse(store.accept(live, from: .socket, generation: generation))
+            XCTAssertEqual(store.current, base)
+        }
     }
 
     func testAnotherViewerCannotUpdateStore() {

@@ -78,9 +78,10 @@ public enum RoomRecoveryState: Sendable, Equatable {
 /// actor; every callback is bound to the generation captured when its socket
 /// was opened, so a stale socket can never mutate a newer connection.
 public actor RoomConnection {
-    /// Delivered to the active store for every accepted frame, tagged with the
-    /// generation of the stream that produced it.
+    /// Observer callback for clients that do not distinguish live and HTTP data.
     public typealias FrameSink = @Sendable (RoomSnapshot, Int) -> Void
+    /// Synchronous delivery to the store with the original source and generation.
+    public typealias SnapshotSink = @Sendable (RoomSnapshot, SnapshotSource, Int) -> Void
 
     /// Heartbeat cadence while connected (seconds).
     public static let heartbeatInterval: TimeInterval = 20
@@ -91,7 +92,7 @@ public actor RoomConnection {
     private let endpoints: Endpoints
     private let socketFactory: any RoomSocketFactory
     private let clock: any ConnectionClock
-    private let onFrame: FrameSink
+    private let onSnapshot: SnapshotSink
 
     private var currentRoomID: String?
     private var currentSocket: (any RoomSocket)?
@@ -116,11 +117,24 @@ public actor RoomConnection {
         clock: any ConnectionClock,
         onFrame: @escaping FrameSink
     ) {
+        self.init(
+            api: api, endpoints: endpoints, socketFactory: socketFactory, clock: clock,
+            onSnapshot: { room, _, token in onFrame(room, token) }
+        )
+    }
+
+    public init(
+        api: GolfAPI,
+        endpoints: Endpoints,
+        socketFactory: any RoomSocketFactory,
+        clock: any ConnectionClock,
+        onSnapshot: @escaping SnapshotSink
+    ) {
         self.api = api
         self.endpoints = endpoints
         self.socketFactory = socketFactory
         self.clock = clock
-        self.onFrame = onFrame
+        self.onSnapshot = onSnapshot
     }
 
     /// The frames stream for the current connection. Recreated on every new
@@ -213,12 +227,17 @@ public actor RoomConnection {
 
             if let snapshot = Self.decodeFrame(frame, roomID: roomID) {
                 retryCount = 0
-                onFrame(snapshot, generation)
-                framesContinuation?.yield(snapshot)
+                publish(snapshot, from: .socket, generation: generation)
             } else {
                 await handleDecodeFailure(roomID: roomID, generation: generation)
             }
         }
+    }
+
+    private func publish(_ room: RoomSnapshot, from source: SnapshotSource, generation token: Int) {
+        guard token == generation, !isDisconnected, room.id == currentRoomID else { return }
+        onSnapshot(room, source, token)
+        framesContinuation?.yield(room)
     }
 
     /// Decode and validate one frame. Returns nil for malformed JSON, an
@@ -269,13 +288,13 @@ public actor RoomConnection {
     /// resync does not drop the connection.
     private func resyncForeground() async {
         guard let roomID = currentRoomID, !isDisconnected else { return }
+        let token = generation
         do {
             let snapshot = try await api.state(roomID: roomID)
-            guard !isDisconnected, generation == self.generation else { return }
+            guard !isDisconnected, token == generation else { return }
             if snapshot.isStateSafe {
                 retryCount = 0
-                onFrame(snapshot, generation)
-                framesContinuation?.yield(snapshot)
+                publish(snapshot, from: .http, generation: token)
             } else {
                 recoveryState = .updateRequired
             }
@@ -305,8 +324,7 @@ public actor RoomConnection {
             guard generation == self.generation, !isDisconnected else { return }
             if snapshot.isStateSafe {
                 retryCount = 0
-                onFrame(snapshot, generation)
-                framesContinuation?.yield(snapshot)
+                publish(snapshot, from: .http, generation: generation)
                 recoveryState = .connected
             } else {
                 recoveryState = .updateRequired

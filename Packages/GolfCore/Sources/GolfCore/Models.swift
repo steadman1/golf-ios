@@ -152,11 +152,13 @@ public struct RoomSnapshot: Decodable, Equatable, Sendable {
     /// The room's rule flags. ``TurnOptions`` checks the nine keys this build
     /// enables before it offers any move.
     public let rules: [String: Bool]?
+    /// Live connection status by seat, when supplied by the server.
+    public private(set) var connected: [Bool]?
 
     enum CodingKeys: String, CodingKey {
         case id, version, name, status, viewer, players, capacity, game
         case houseVersion = "house_version"
-        case rules
+        case rules, connected
     }
 
     public init(from decoder: Decoder) throws {
@@ -180,6 +182,8 @@ public struct RoomSnapshot: Decodable, Equatable, Sendable {
         self.game = try container.decodeIfPresent(Game.self, forKey: .game)
         self.houseVersion = Self.decodeHouseVersion(container)
         self.rules = try container.decodeIfPresent([String: Bool].self, forKey: .rules)
+        // Malformed presence does not invalidate an otherwise usable board.
+        self.connected = try? container.decodeIfPresent([Bool].self, forKey: .connected)
     }
 
     /// `house_version` arrives as the string "14" in the captured rooms; a live
@@ -207,7 +211,8 @@ public struct RoomSnapshot: Decodable, Equatable, Sendable {
         capacity: Int? = nil,
         game: Game? = nil,
         houseVersion: Int? = nil,
-        rules: [String: Bool]? = nil
+        rules: [String: Bool]? = nil,
+        connected: [Bool]? = nil
     ) {
         self.id = id
         self.version = version
@@ -219,6 +224,12 @@ public struct RoomSnapshot: Decodable, Equatable, Sendable {
         self.game = game
         self.houseVersion = houseVersion
         self.rules = rules
+        self.connected = connected
+    }
+
+    mutating func mergePresence(from live: RoomSnapshot) {
+        guard let seats = live.connected, seats.count == Self.supportedSeatCount else { return }
+        connected = seats
     }
 }
 

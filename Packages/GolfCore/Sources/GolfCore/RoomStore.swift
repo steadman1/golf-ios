@@ -62,19 +62,9 @@ public struct RoomStore {
             return true
         }
 
-        if snapshot.version == self.current.version {
-            if source == .socket {
-                // Merge live presence at equal versions without emitting another
-                // gameplay transition. The pending request is left untouched: the
-                // gameplay version has not moved.
-                self.current = snapshot
-            }
-            // Equal versions never report a gameplay transition, and a late HTTP
-            // payload never overwrites live metadata.
-            return false
+        if snapshot.version == current.version, source == .socket {
+            current.mergePresence(from: snapshot)
         }
-
-        // An older version is stale; the store never goes backwards.
         return false
     }
 
