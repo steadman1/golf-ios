@@ -129,8 +129,11 @@ public final class URLSessionTransport: HTTPTransport {
     }
 
     /// FoundationNetworking requires a session delegate for HTTP redirects.
-    /// Pass a session from makeSession to share the exact instance there.
-    /// Otherwise reuse its configuration and cookie store in a guarded session.
+    /// Pass a session from ``makeSession(configuration:)`` to share the exact
+    /// instance. For other sessions, FoundationNetworking uses a separate
+    /// guarded session with the supplied configuration and cookie store.
+    /// The supplied session's custom delegate receives no transport callbacks,
+    /// and calling `invalidateAndCancel()` on it leaves transport requests running.
     public init(session: URLSession) {
         #if canImport(FoundationNetworking)
         ownsSession = !(session.delegate is RedirectGuard)
@@ -177,6 +180,10 @@ public struct GolfAPI: Sendable {
 
     /// Use ``URLSessionTransport/makeSession(configuration:)`` to share the
     /// exact session across all platforms, including FoundationNetworking.
+    /// On FoundationNetworking, other sessions supply the configuration and
+    /// cookie store for a separate guarded session. The supplied session's
+    /// custom delegate receives no API callbacks, and calling
+    /// `invalidateAndCancel()` on that session does not cancel API requests.
     public init(baseURL: URL, session: URLSession) {
         self.init(baseURL: baseURL, transport: URLSessionTransport(session: session))
     }
