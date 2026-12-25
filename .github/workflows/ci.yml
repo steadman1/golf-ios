@@ -169,9 +169,14 @@ jobs:
             [ "$actual" = "$expected" ] || { echo "::error::$configuration API_BASE_URL is '$actual', not '$expected'"; exit 1; }
           done
 
-      - name: Build for testing — xcodebuild build-for-testing (Golf)
-        timeout-minutes: 15
+      - name: Test — xcodebuild test (snapshot tests, iOS Simulator)
+        id: snapshots
+        timeout-minutes: 18
         if: ${{ !cancelled() }}
+        # TEST_RUNNER_SNAPSHOT_TESTING_RECORD=never: xcodebuild only forwards
+        # TEST_RUNNER_-prefixed variables to the simulator test runner.
+        env:
+          TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
         run: |
           UDID=$(xcrun simctl list devices available --json | python3 -c '
           import json, sys
@@ -184,63 +189,13 @@ jobs:
           sys.exit(1)
           ') || { echo "::error title=No simulator::no available iPhone simulator on this runner"; exit 1; }
           echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
-          echo "Building Golf for testing on simulator $UDID"
-          xcodebuild build-for-testing \
+          echo "Running snapshot tests on simulator $UDID"
+          xcodebuild test \
             -project Golf.xcodeproj \
             -scheme Golf \
             -destination "platform=iOS Simulator,id=$UDID" \
-            -derivedDataPath build-test
-
-      - name: Boot iOS Simulator
-        timeout-minutes: 10
-        if: ${{ !cancelled() }}
-        run: |
-          echo "Booting simulator $SIMULATOR_UDID"
-          xcrun simctl boot "$SIMULATOR_UDID" || true
-          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
-          echo "Simulator $SIMULATOR_UDID booted"
-
-      - name: Test — xcodebuild test-without-building (snapshot tests, iOS Simulator)
-        id: snapshots
-        timeout-minutes: 8
-        if: ${{ !cancelled() }}
-        # TEST_RUNNER_SNAPSHOT_TESTING_RECORD=never: xcodebuild only forwards
-        # TEST_RUNNER_-prefixed variables to the simulator test runner.
-        env:
-          TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
-        run: |
-          echo "Running galleryRenderIsDeterministic() on simulator $SIMULATOR_UDID"
-          python3 -c '
-          import os, signal, subprocess, sys
-          log_path = "/tmp/snapshot-test.log"
-          cmd = [
-              "xcodebuild", "test-without-building",
-              "-project", "Golf.xcodeproj",
-              "-scheme", "Golf",
-              "-destination", f"platform=iOS Simulator,id={sys.argv[1]}",
-              "-derivedDataPath", "build-test",
-              "-only-testing:GolfDesignSnapshotTests/GallerySnapshotTests/galleryRenderIsDeterministic()",
-              "-test-timeouts-enabled", "YES",
-              "-default-test-execution-time-allowance", "90",
-          ]
-          with open(log_path, "wb") as log:
-              proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-              try:
-                  rc = proc.wait(timeout=120)
-              except subprocess.TimeoutExpired:
-                  try:
-                      os.killpg(proc.pid, signal.SIGKILL)
-                  except ProcessLookupError:
-                      pass
-                  rc = 124
-                  print("::error::xcodebuild snapshot test hung past 120s", flush=True)
-          with open(log_path, "r", errors="replace") as f:
-              text = f.read()
-          print(f"--- snapshot-test.log ({len(text)} bytes, rc={rc}) ---", flush=True)
-          sys.stdout.write(text[-30000:])
-          sys.stdout.flush()
-          sys.exit(rc)
-          ' "$SIMULATOR_UDID"
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 300
 
       - name: Record changed or missing snapshots
         if: false
@@ -248,11 +203,10 @@ jobs:
         env:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
         run: |
-          xcodebuild test-without-building \
+          xcodebuild test \
             -project Golf.xcodeproj \
             -scheme Golf \
             -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
-            -derivedDataPath build-test \
             -test-timeouts-enabled YES \
             -default-test-execution-time-allowance 300 || true
 
@@ -263,10 +217,6 @@ jobs:
         with:
           name: pictures
           path: GolfKit/Tests/GolfDesignSnapshotTests/__Snapshots__
-
-      - name: Shutdown iOS Simulator
-        if: always()
-        run: xcrun simctl shutdown all || true
 
       - name: Build — Golf (iOS Simulator)
         timeout-minutes: 8
