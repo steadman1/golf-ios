@@ -109,6 +109,11 @@ let portableProducts: [Product] = [
             dependencies: ["GolfDesign"],
             swiftSettings: scaffoldSettings
         ),
+        .testTarget(
+            name: "GolfTableTests",
+            dependencies: ["GolfTable", "GolfTestSupport"],
+            swiftSettings: scaffoldSettings
+        ),
     ]
     let appleProducts: [Product] = [
         .library(name: "GolfEngine", targets: ["GolfEngine"]),

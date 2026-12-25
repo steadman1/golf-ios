@@ -1,0 +1,275 @@
+import Foundation
+import GolfAPI
+import GolfCore
+import GolfDesign
+import SwiftUI
+
+/// The live game table driven by a ``TableStore``.
+public struct TableView: View {
+    private let store: TableStore
+    private let onLeave: () -> Void
+
+    @Environment(\.sheetPresenter) private var sheetPresenter
+
+    public init(store: TableStore, onLeave: @escaping () -> Void) {
+        self.store = store
+        self.onLeave = onLeave
+    }
+
+    public var body: some View {
+        TableBoardView(
+            table: store.table,
+            selection: store.selection,
+            isSending: store.isSending,
+            requiresUpdate: store.connection == .updateRequired,
+            onTap: { spot in
+                let uptime = Duration.seconds(ProcessInfo.processInfo.systemUptime)
+                store.tap(spot, at: uptime)
+            },
+            onPress: { action in
+                store.press(action)
+            },
+            onDirectMove: { move in
+                Task { await store.send(move) }
+            },
+            onGuess: { rank, save in
+                await store.send(.guess(rank: rank, save: save))
+            },
+            onArrange: { columns in
+                Task { await store.send(.arrange(columns: columns)) }
+            },
+            onOpenMenu: openTableMenu,
+            onLeave: onLeave
+        )
+    }
+
+    private func openTableMenu() {
+        let subtitle = store.table.info.name.isEmpty ? "Solo table" : store.table.info.name
+        let presenter = sheetPresenter
+        let leave = onLeave
+        presenter?.present(
+            AnySheetRoute(id: "table-menu", title: "Table menu") {
+                TableMenuSheetContent(subtitle: subtitle) {
+                    presenter?.dismiss()
+                    leave()
+                }
+            }
+        )
+    }
+}
+
+private struct TableMenuSheetContent: View {
+    let subtitle: String
+    let onLeave: () -> Void
+
+    @Environment(\.theme) private var theme
+    @Environment(\.unit) private var unit
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Unit.rem(1.2, unit: unit)) {
+            Text(subtitle)
+                .font(Typography.seurat(size: Unit.rem(1.5, unit: unit)))
+                .foregroundStyle(theme.onBg2)
+            StickerButton(
+                btn: "Leave table",
+                systemImage: "rectangle.portrait.and.arrow.right",
+                systemImageTilt: -6,
+                action: onLeave
+            )
+            .golfPalette(.player(2, in: theme))
+            .accessibilityIdentifier("table.leave")
+        }
+    }
+}
+
+/// Pure, snapshot-driven table renderer (also exercised directly by `TableRenderTests`).
+public struct TableBoardView: View {
+    private let table: TableSnapshot
+    private let selection: [TableSpot]
+    private let isSending: Bool
+    private let requiresUpdate: Bool
+    private let onTap: (TableSpot) -> Void
+    private let onPress: (TableAction) -> Void
+    private let onDirectMove: (Move) -> Void
+    private let onGuess: (Int, Bool) async -> Bool
+    private let onArrange: ([Int]?) -> Void
+    private let onOpenMenu: () -> Void
+    private let onLeave: () -> Void
+
+    @Environment(\.theme) private var theme
+
+    public init(
+        table: TableSnapshot,
+        selection: [TableSpot] = [],
+        isSending: Bool = false,
+        requiresUpdate: Bool = false,
+        onTap: @escaping (TableSpot) -> Void = { _ in },
+        onPress: @escaping (TableAction) -> Void = { _ in },
+        onDirectMove: @escaping (Move) -> Void = { _ in },
+        onGuess: @escaping (Int, Bool) async -> Bool = { _, _ in false },
+        onArrange: @escaping ([Int]?) -> Void = { _ in },
+        onOpenMenu: @escaping () -> Void = {},
+        onLeave: @escaping () -> Void = {}
+    ) {
+        self.table = table
+        self.selection = selection
+        self.isSending = isSending
+        self.requiresUpdate = requiresUpdate
+        self.onTap = onTap
+        self.onPress = onPress
+        self.onDirectMove = onDirectMove
+        self.onGuess = onGuess
+        self.onArrange = onArrange
+        self.onOpenMenu = onOpenMenu
+        self.onLeave = onLeave
+    }
+
+    public var body: some View {
+        GeometryReader { proxy in
+            let drawCount = table.game?.drawCount ?? 0
+            let layout = TableLayout(
+                size: proxy.size,
+                insets: SafeInsets(
+                    top: Double(proxy.safeAreaInsets.top),
+                    bottom: Double(proxy.safeAreaInsets.bottom)
+                ),
+                drawCount: drawCount
+            )
+            let myPalette = Palette.seat(table.viewer % 8, in: theme)
+
+            ZStack {
+                Backdrop(theme: theme)
+                if let game = table.game {
+                    boardContent(game: game, layout: layout)
+                }
+                if requiresUpdate {
+                    updateOverlay(unit: layout.unit)
+                }
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height)
+            .golfUnit(layout.unit)
+            .golfPalette(myPalette)
+        }
+        .ignoresSafeArea()
+    }
+
+    @ViewBuilder
+    private func boardContent(game: GameState, layout: TableLayout) -> some View {
+        let opponent = opponentSeat(in: game)
+        let deriver = MoveDeriver(table: table)
+        let targets = destinationMap(deriver: deriver)
+        let mySlots = game.players.indices.contains(table.viewer) ? game.players[table.viewer] : []
+        let theirSlots = game.players.indices.contains(opponent) ? game.players[opponent] : []
+
+        ZStack {
+            TagViews(
+                table: table,
+                game: game,
+                opponent: opponent,
+                layout: layout,
+                onOpenMenu: onOpenMenu
+            )
+            HandView(
+                side: .theirs,
+                seat: opponent,
+                slots: theirSlots,
+                table: table,
+                layout: layout,
+                selection: selection,
+                targets: targets,
+                deriver: deriver,
+                onTap: onTap,
+                onDirectMove: onDirectMove
+            )
+            HandView(
+                side: .mine,
+                seat: table.viewer,
+                slots: mySlots,
+                table: table,
+                layout: layout,
+                selection: selection,
+                targets: targets,
+                deriver: deriver,
+                onTap: onTap,
+                onDirectMove: onDirectMove
+            )
+            PileViews(
+                game: game,
+                table: table,
+                layout: layout,
+                selection: selection,
+                targets: targets,
+                deriver: deriver,
+                onTap: onTap,
+                onDirectMove: onDirectMove
+            )
+            ActionButtons(
+                deriver: deriver,
+                selection: selection,
+                isSending: isSending,
+                layout: layout,
+                onPress: onPress
+            )
+            if let prompt = TablePrompt(table: table) {
+                let promptSeat = prompt.side == .mine ? table.viewer : game.decisionPlayer
+                PromptView(prompt: prompt, seat: promptSeat, layout: layout)
+            }
+            if let choice = deriver.choice {
+                ChoiceDialog(
+                    choice: choice,
+                    isBusy: isSending,
+                    onGuess: onGuess,
+                    onArrange: onArrange
+                )
+            }
+        }
+    }
+
+    private func updateOverlay(unit: Double) -> some View {
+        let panelPalette = Palette.fw(in: theme)
+        return ZStack {
+            theme.scrim
+                .ignoresSafeArea()
+            VStack(spacing: Unit.rem(1.4, unit: unit)) {
+                Text("This table needs a newer version of Golf.")
+                    .font(Typography.seurat(size: Unit.rem(1.8, unit: unit)))
+                    .foregroundStyle(panelPalette.ct)
+                    .multilineTextAlignment(.center)
+                StickerButton(btn: "Leave table", action: onLeave)
+                    .golfPalette(.player(2, in: theme))
+                    .accessibilityIdentifier("table.leave")
+            }
+            .padding(Unit.rem(2.0, unit: unit))
+            .frame(maxWidth: Unit.rem(34.0, unit: unit))
+            .background(
+                RoundedRectangle(cornerRadius: Unit.rem(2.4, unit: unit))
+                    .fill(panelPalette.c2)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: Unit.rem(2.4, unit: unit))
+                            .stroke(panelPalette.c, lineWidth: Unit.rem(0.4, unit: unit))
+                    )
+            )
+            .padding(.horizontal, Unit.rem(1.6, unit: unit))
+        }
+        .zIndex(100)
+    }
+
+    private func opponentSeat(in game: GameState) -> Int {
+        if game.current != table.viewer, game.players.indices.contains(game.current) {
+            return game.current
+        }
+        if let index = game.turnOrder.firstIndex(of: table.viewer), game.turnOrder.count > 1 {
+            return game.turnOrder[(index + 1) % game.turnOrder.count]
+        }
+        return game.players.count > 1 ? (table.viewer + 1) % game.players.count : 0
+    }
+
+    private func destinationMap(deriver: MoveDeriver) -> [TableSpot: Destination] {
+        guard selection.count == 1 else { return [:] }
+        var map: [TableSpot: Destination] = [:]
+        for dest in deriver.destinations(from: selection[0]) {
+            map[dest.spot] = dest
+        }
+        return map
+    }
+}
