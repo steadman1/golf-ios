@@ -216,14 +216,19 @@ jobs:
           with open(log_path, "wb") as log:
               proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
               try:
-                  rc = proc.wait(timeout=360)
+                  rc = proc.wait(timeout=240)
               except subprocess.TimeoutExpired:
                   try:
                       os.killpg(proc.pid, signal.SIGKILL)
                   except ProcessLookupError:
                       pass
+                  subprocess.run(["pkill", "-9", "-f", "Golf\\.app|xctest|launchd_sim"], check=False)
+                  try:
+                      subprocess.run(["xcrun", "simctl", "shutdown", "all"], timeout=15, check=False)
+                  except Exception:
+                      pass
                   rc = 124
-                  print("::error::xcodebuild snapshot test hung past 360s", flush=True)
+                  print("::error::xcodebuild snapshot test hung past 240s", flush=True)
           with open(log_path, "r", errors="replace") as f:
               text = f.read()
           print(f"--- snapshot-test.log ({len(text)} bytes, rc={rc}) ---", flush=True)
@@ -237,46 +242,7 @@ jobs:
         env:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
         run: |
-          python3 -c '
-          import os, signal, subprocess, sys
-          log_path = "/tmp/snapshot-record.log"
-          cmd = [
-              "xcodebuild", "test",
-              "-project", "Golf.xcodeproj",
-              "-scheme", "Golf",
-              "-destination", f"platform=iOS Simulator,id={sys.argv[1]}",
-              "-derivedDataPath", "build",
-              "-test-timeouts-enabled", "YES",
-              "-default-test-execution-time-allowance", "180",
-          ]
-          with open(log_path, "wb") as log:
-              proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-              try:
-                  rc = proc.wait(timeout=240)
-              except subprocess.TimeoutExpired:
-                  try:
-                      os.killpg(proc.pid, signal.SIGKILL)
-                  except ProcessLookupError:
-                      pass
-                  rc = 124
-                  print("::warning::xcodebuild snapshot record hung past 240s", flush=True)
-          with open(log_path, "r", errors="replace") as f:
-              lines = f.readlines()
-          print(f"--- snapshot-record.log ({len(lines)} lines, rc={rc}) tail 120 ---", flush=True)
-          sys.stdout.write("".join(lines[-120:]))
-          sys.stdout.flush()
-          ' "$SIMULATOR_UDID" || true
-
-      - name: Print snapshot log
-        if: always()
-        timeout-minutes: 1
-        run: |
-          if [ -f /tmp/snapshot-test.log ]; then
-            wc -l -c /tmp/snapshot-test.log
-            tail -n 250 /tmp/snapshot-test.log
-          else
-            echo "No /tmp/snapshot-test.log found"
-          fi
+          echo "temporarily skipped"
 
       - name: Upload snapshot pictures
         if: false
