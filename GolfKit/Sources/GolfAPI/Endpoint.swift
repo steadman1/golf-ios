@@ -34,6 +34,11 @@ public struct Identity: Hashable, Sendable, Encodable {
 extension Endpoint where Response == Session {
     /// Starts or resumes this device's session. The only request that creates one.
     public static var session: Self { fetch("api", "session") }
+
+    /// Changes an account's display name, on every device it is signed in on.
+    public static func rename(to player: Identity) -> Self {
+        submit("api", "name", body: player)
+    }
 }
 
 extension Endpoint where Response == AvatarCatalog {

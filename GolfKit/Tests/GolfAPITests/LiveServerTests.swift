@@ -77,7 +77,6 @@ struct LiveServerTests {
     /// Plays until the game is over. Returns every version of the table that was seen.
     private func play(_ first: TableSnapshot, on device: Device) async throws -> [TableSnapshot] {
         let store = try device.sit(at: first)
-        let following = Task { await store.follow() }
         await store.setActive(true)
         var (seen, wentLive) = ([first], false)
         while store.table.status == .playing {
@@ -93,7 +92,6 @@ struct LiveServerTests {
         }
         #expect(wentLive && store.table.game?.phase == .over)
         #expect(await store.leave() && device.session.tableID == nil)
-        await following.value
         return seen
     }
 

@@ -64,6 +64,58 @@ import Testing
         store.setActive(false)
     }
 
+    /// A tournament's next match, or a friend's answer, could come at any moment.
+    @Test(arguments: ["tournament", "challenge"])
+    func waitingOnOthersIsPressingToo(what: String) async throws {
+        let (store, _) = try await start("idle") { answer in
+            if what == "tournament" {
+                answer["tournament"] = ["id": "cup", "name": "Cup", "status": "live"]
+            } else {
+                answer["challenges"] = [
+                    "outgoing": [
+                        "id": "one", "mode": "quick", "from": "Ada", "to": "Grace",
+                        "avatar": "club", "expires_at": 1,
+                    ]
+                ]
+            }
+        }
+        store.setActive(true)
+        #expect(await eventually { store.presence != nil })
+        await pass(.milliseconds(1500))
+        #expect(await eventually { await self.count("POST api/presence") == 2 })
+        store.setActive(false)
+    }
+
+    /// The system may have put the last question to sleep along with the app.
+    @Test func comingBackAsksAtOnceWhateverWasOnItsWay() async throws {
+        let (store, _) = try await start("waiting")
+        await transport.hold("api/presence")
+        store.setActive(true)
+        #expect(await eventually { await transport.isHolding })
+        store.setActive(false)
+        try await present("idle")
+        store.setActive(true)
+        #expect(await eventually { store.presence != nil })
+        #expect(store.queue == .off(notice: nil))
+        await transport.release()
+        await store.poll()
+        #expect(store.queue == .off(notice: nil), "the old answer is not wanted any more")
+        store.setActive(false)
+    }
+
+    @Test func aStoreNobodyKeepsStopsAsking() async throws {
+        weak var forgotten: PresenceStore?
+        do {
+            let (store, _) = try await start()
+            store.setActive(true)
+            #expect(await eventually { store.presence != nil && !clock.waits.isEmpty })
+            forgotten = store
+        }
+        #expect(await eventually { forgotten == nil })
+        clock.advance(by: .milliseconds(500))
+        #expect(await eventually { clock.waits.isEmpty })
+    }
+
     @Test func nothingIsAskedInTheBackground() async throws {
         let (store, _) = try await start()
         store.setActive(true)
@@ -99,6 +151,26 @@ import Testing
                 200, try capturedAnswerData("session") { $0["account"] = ["display_name": "Ada"] }))
         try await session.open()
         await store.poll()
+        #expect(session.player.username == "Countess")
+    }
+
+    /// The update was written before the name was changed.
+    @Test func aLateUpdateDoesNotUndoANewName() async throws {
+        let (store, session) = try await start { $0["username"] = "Ada" }
+        await transport.route(
+            "api/session",
+            .status(
+                200, try capturedAnswerData("session") { $0["account"] = ["display_name": "Ada"] }))
+        try await session.open()
+        await transport.route(
+            "api/name",
+            .status(200, try capturedAnswerData("session") { $0["username"] = "Countess" }))
+        await transport.hold("api/presence")
+        let polling = Task { await store.poll() }
+        #expect(await eventually { await transport.isHolding })
+        try await session.rename("Countess")
+        await transport.release()
+        await polling.value
         #expect(session.player.username == "Countess")
     }
 
@@ -171,7 +243,63 @@ import Testing
         #expect(store.counts[.fogOfWar] == 1)
     }
 
+    @Test func anOfferThatIsGoneIsSaidAndAskedAbout() async throws {
+        let (store, _) = try await start("offered")
+        await store.poll()
+        guard case .offer(let offer) = store.queue else { throw ReferenceError.notFound("offer") }
+        let refusal = Data(#"{"detail":"That queue offer is no longer available."}"#.utf8)
+        await transport.route("api/queue/offers/\(offer.id)/respond", .status(404, refusal))
+        try await present("idle")
+        #expect(await !store.answer(accept: true))
+        #expect(store.queue == .off(notice: nil))
+        #expect(await !store.answer(accept: true))
+        #expect(
+            told == [
+                "That queue offer is no longer available.",
+                "That queue offer is no longer available.",
+            ])
+    }
+
     // MARK: - A match
+
+    /// The session names the match's table as soon as there is one, and is asked again when
+    /// the app comes back.
+    @Test func aMatchTheSessionAlreadyKnowsOfStillOpens() async throws {
+        let (store, session) = try await start("matched") {
+            $0["queue"] = ["status": "matched", "room_id": "new"]
+        }
+        await transport.route(
+            "api/session", .status(200, try capturedAnswerData("session") { $0["room_id"] = "new" })
+        )
+        try await session.open()
+        #expect(session.tableID == "new")
+        await transport.route(
+            "api/queue/enter", .status(200, try referenceData("choose") { $0["id"] = "new" }))
+        await store.poll()
+        #expect(opened.count == 1)
+    }
+
+    /// Until the server has dealt with the player leaving, it still says they are matched.
+    @Test func aMatchJustLeftIsNotOpenedAgain() async throws {
+        let (store, session) = try await start("matched") {
+            $0["queue"] = ["status": "matched", "room_id": "new"]
+        }
+        session.sit(at: "new")
+        session.stand(from: "new")
+        await store.poll()
+        #expect(opened.isEmpty && told.isEmpty && store.problem == nil)
+    }
+
+    @Test func aMatchThatCannotBeOpenedIsSaidAndTriedAgain() async throws {
+        let (store, _) = try await start("matched")
+        await transport.route("api/queue/enter", .failure(.timedOut))
+        await store.poll()
+        #expect(told == ["Can't reach Golf. Check your connection."])
+        #expect(store.problem == nil, "the update itself did come")
+        await transport.route("api/queue/enter", .status(200, try referenceData("choose")))
+        await store.poll()
+        #expect(opened.count == 1)
+    }
 
     @Test func aMatchOpensItsTableOnce() async throws {
         let (store, session) = try await start("matched") {

@@ -63,10 +63,28 @@ import Testing
         let client = LiveAPIClient(environment: try environment(), transport: transport)
         let store = SessionStore(client: client, storage: storage)
         try await store.open()
-        store.rename("Ada")
+        try await store.rename(" Ada ")
+        try await store.rename("  ")
         store.chooseAvatar("tree")
         #expect(store.player == Identity(username: "Ada", avatar: "tree"))
         #expect(storage.values == ["golf-name": "Ada", "golf-avatar": "tree"])
+    }
+
+    /// web: `saveProfile`, app.js:5500-5506
+    @Test func anAccountsNameIsChangedOnTheServer() async throws {
+        try await answer { $0["account"] = ["display_name": "Ada"] }
+        let store = try store()
+        try await store.open()
+        await transport.route("api/name", .failure(.timedOut))
+        await #expect(throws: APIError.unreachable(.timedOut)) {
+            try await store.rename("Countess")
+        }
+        #expect(store.player.username == "Ada", "it is still what others see")
+        await transport.route(
+            "api/name",
+            .status(200, try capturedAnswerData("session") { $0["username"] = "Countess" }))
+        try await store.rename("Countess")
+        #expect(store.player.username == "Countess")
     }
 
     @Test func theTableToGoBackToIsKnown() async throws {

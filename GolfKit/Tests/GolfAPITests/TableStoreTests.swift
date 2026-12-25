@@ -15,7 +15,6 @@ import Testing
         let store: TableStore
         let session: SessionStore
         let socket: FakeSocket
-        let following: Task<Void, Never>
     }
 
     /// Sits down at the reference game, version 5, unless told otherwise.
@@ -35,12 +34,10 @@ import Testing
         let store = TableStore(
             table: table, connection: connection, client: client, session: session,
             notify: { [weak self] in self?.told.append($0) })
-        let following = Task { await store.follow() }
         await store.setActive(true)
         var opened = sockets.opened.makeAsyncIterator()
         return Visit(
-            store: store, session: session, socket: try #require(await opened.next()),
-            following: following)
+            store: store, session: session, socket: try #require(await opened.next()))
     }
 
     private func path(_ visit: Visit, _ route: String) -> String {
@@ -186,6 +183,18 @@ import Testing
         await visit.store.close()
     }
 
+    /// Dropped in the background, it just reconnects on the way back.
+    @Test func aConnectionLostInTheBackgroundIsNotAnnounced() async throws {
+        let visit = try await sitDown()
+        visit.socket.deliver(try referenceData("choose") { $0["version"] = 6 })
+        #expect(await eventually { visit.store.connection == .live })
+        await visit.store.setActive(false)
+        visit.socket.close()
+        #expect(await eventually { visit.store.connection == .reconnecting })
+        #expect(told.isEmpty)
+        await visit.store.close()
+    }
+
     @Test func aConnectionThatNeverOpenedIsNotAnnounced() async throws {
         let visit = try await sitDown()
         await transport.route(path(visit, "state"), try answer("choose", version: 5))
@@ -218,7 +227,6 @@ import Testing
         await transport.route(path(visit, "leave"), .status(200))
         #expect(await visit.store.leave())
         #expect(visit.session.tableID == nil)
-        await visit.following.value
     }
 
     @Test func aFailureToLeaveSaysWhyAndStays() async throws {
@@ -230,17 +238,36 @@ import Testing
         await visit.store.close()
     }
 
-    /// The answer is for a page the player is no longer on.
-    @Test func anAnswerAfterLeavingChangesNothing() async throws {
+    /// The page went away before the server answered. The seat is given up all the same.
+    @Test func leavingIsNotForgottenWhenThePageGoesFirst() async throws {
         let visit = try await sitDown()
-        await transport.route(path(visit, "action"), .status(422, Data(#"{"detail":"No."}"#.utf8)))
+        await transport.route(path(visit, "leave"), .status(200))
+        await transport.hold(path(visit, "leave"))
+        let leaving = Task { await visit.store.leave() }
+        #expect(await eventually { await transport.isHolding })
+        await visit.store.close()
+        await transport.release()
+        #expect(await leaving.value)
+        #expect(visit.session.tableID == nil)
+    }
+
+    /// The answer is for a page the player is no longer on. A failure is still theirs to know.
+    @Test(arguments: [true, false])
+    func anAnswerAfterThePageIsGoneChangesNothing(succeeds: Bool) async throws {
+        let visit = try await sitDown()
+        await transport.route(
+            path(visit, "action"),
+            succeeds
+                ? try answer("drawn", version: 6)
+                : .status(422, Data(#"{"detail":"That card is locked."}"#.utf8)))
         await transport.hold(path(visit, "action"))
         let move = Task { await visit.store.send(.draw) }
         #expect(await eventually { await transport.isHolding })
         await visit.store.close()
         await transport.release()
-        #expect(await !move.value)
-        #expect(told.isEmpty && visit.store.table.version == 5)
+        #expect(await move.value == succeeds)
+        #expect(visit.store.table.version == 5)
+        #expect(told == (succeeds ? [] : ["That card is locked."]))
     }
 
     @Test func emotesAndVoidOffersGoOut() async throws {

@@ -93,4 +93,15 @@ extension KeyedDecodingContainer {
     func decode<T: Decodable>(_ key: Key, or fallback: T) throws -> T {
         try decodeIfPresent(T.self, forKey: key) ?? fallback
     }
+
+    /// The elements this build can read. A newer kind of one is left out, and does not
+    /// take the rest of the answer with it (DESIGN §6.1).
+    func decodeReadable<T: Decodable>(_ key: Key) throws -> [T] {
+        try decodeIfPresent([Readable<T>].self, forKey: key)?.compactMap(\.value) ?? []
+    }
+}
+
+private struct Readable<Value: Decodable>: Decodable {
+    let value: Value?
+    init(from decoder: any Decoder) throws { value = try? Value(from: decoder) }
 }

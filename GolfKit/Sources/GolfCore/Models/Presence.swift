@@ -36,8 +36,8 @@ public struct Presence: Decodable, Equatable, Sendable {
         username = try values.decodeIfPresent(String.self, forKey: .username)
         queue = try values.decode(QueueStatus.self, forKey: .queue)
         counts = try QueueCounts(from: decoder)
-        players = try values.decode(.players, or: [])
-        invitations = try values.decode(.invitations, or: [])
+        players = try values.decodeReadable(.players)
+        invitations = try values.decodeReadable(.invitations)
         invited = try values.decode(.invited, or: [])
         challenges = try values.decode(.challenges, or: Challenges())
         tournament = try values.decodeIfPresent(TournamentPresence.self, forKey: .tournament)
@@ -98,7 +98,16 @@ public struct Challenges: Decodable, Equatable, Sendable {
     /// Says, once, how a challenge ended.
     public let notice: String?
 
+    enum CodingKeys: String, CodingKey { case incoming, outgoing, notice }
+
     init() { (incoming, outgoing, notice) = ([], nil, nil) }
+
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        incoming = try values.decodeReadable(.incoming)
+        outgoing = try values.decodeIfPresent(Challenge.self, forKey: .outgoing)
+        notice = try values.decodeIfPresent(String.self, forKey: .notice)
+    }
 }
 
 public struct Challenge: Decodable, Equatable, Sendable, Identifiable {

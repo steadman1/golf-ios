@@ -3,8 +3,8 @@ import Observation
 
 /// One visit to a table: what is on it, how the connection stands, and the player's moves.
 ///
-/// Make one when the table is shown, run ``follow()`` for as long as it is, and call
-/// ``close()`` when the page goes, or ``leave()`` to give up the seat too.
+/// Make one when the table is shown, say when the app is in front with ``setActive(_:)``, and
+/// call ``close()`` when the page goes, or ``leave()`` to give up the seat too.
 @MainActor @Observable public final class TableStore {
     public var table: TableSnapshot { room.current }
     /// `.seatLost` sends the player home, and `.updateRequired` asks for a newer app.
@@ -21,6 +21,7 @@ import Observation
     private let notify: (String) -> Void
     /// A flip asked for while another move was on its way.
     private var keptFlip: Move?
+    private var following: Task<Void, Never>?
     private var isActive = false
     private var isClosed = false
 
@@ -39,21 +40,25 @@ import Observation
 
     // MARK: - The connection
 
-    /// Shows what the server sends until the visit ends.
-    public func follow() async {
-        if let notice = table.resumeNotice { notify(notice) }
-        for await event in live.events {
-            switch event {
-            case .snapshot(let table): accept(table)
-            case .state(let next): move(to: next)
-            }
-        }
-    }
-
-    /// The app came to the front, or left it.
+    /// The app came to the front, or left it. The first time it is in front, the visit starts.
     public func setActive(_ active: Bool) async {
         isActive = active
+        if active, following == nil, !isClosed {
+            // Not left to the page: a view's task ends when something covers it, and the
+            // connection's events can be read only once.
+            following = Task { [weak self, live] in
+                for await event in live.events { self?.handle(event) }
+            }
+            if let notice = table.resumeNotice { notify(notice) }
+        }
         await live.setActive(active)
+    }
+
+    private func handle(_ event: TableConnection.Event) {
+        switch event {
+        case .snapshot(let table): accept(table)
+        case .state(let next): move(to: next)
+        }
     }
 
     /// Ends the visit. The player keeps their seat.
@@ -148,6 +153,7 @@ import Observation
     public func leave() async -> Bool {
         let id = table.id
         guard await attempt({ _ = try await client.send(.leave(id)) }) else { return false }
+        // Whatever page is showing by now.
         session.stand(from: id)
         await close()
         return true
@@ -157,14 +163,14 @@ import Observation
         await attempt { accept(try await client.send(request)) }
     }
 
-    /// Runs something the player asked for. An answer that comes once the visit is over is
-    /// nothing to them.
+    /// Runs something the player asked for, and tells them when it does not work, even once
+    /// the page has gone. Returns whether the server took it.
     private func attempt(_ action: () async throws -> Void) async -> Bool {
         do {
             try await action()
-            return !isClosed
+            return true
         } catch {
-            if !isClosed, !(error is CancellationError) {
+            if !(error is CancellationError) {
                 notify((error as? APIError ?? .unreadable).message)
             }
             return false

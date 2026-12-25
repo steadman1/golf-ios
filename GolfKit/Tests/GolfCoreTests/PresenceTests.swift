@@ -60,6 +60,25 @@ import Testing
         guard case .matched = matched.queue else { throw ReferenceError.notFound("match") }
     }
 
+    /// The server ships ahead of the app (DESIGN §6.1).
+    @Test func whatThisBuildDoesNotKnowIsLeftOutAlone() throws {
+        let presence: Presence = try capturedAnswer("invited") { answer in
+            answer["queue"] = ["status": "paused"]
+            answer["players"] = [
+                ["id": "new-kind"],
+                ["id": "g", "display_name": "Grace", "avatar": "club", "solo": false],
+            ]
+        }
+        #expect(presence.queue == .unknown("paused") && !presence.queue.isActive)
+        #expect(presence.players.map(\.name) == ["Grace"])
+        #expect(presence.invitations.count == 1)
+        let catalog: AvatarCatalog = try capturedAnswer("avatars") { answer in
+            let known = answer["avatars"] as? [Any] ?? []
+            answer["avatars"] = known + [["id": "half"]]
+        }
+        #expect(!catalog.avatars.isEmpty && !catalog.avatars.contains { $0.id == "half" })
+    }
+
     /// The web asks more often for these too (app.js:5803).
     @Test(arguments: ["tournament", "challenges"])
     func aTournamentOrAChallengeIsPressing(key: String) throws {

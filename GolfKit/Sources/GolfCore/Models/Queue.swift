@@ -17,6 +17,8 @@ public enum QueueStatus: Decodable, Equatable, Sendable {
     case waiting(QueueMode, notice: String?)
     case offer(QueueOffer)
     case matched(tableID: String)
+    /// Something a newer server has. The player is shown as in no queue.
+    case unknown(String)
 
     enum CodingKeys: String, CodingKey {
         case status, notice, mode
@@ -32,9 +34,7 @@ public enum QueueStatus: Decodable, Equatable, Sendable {
             self = .waiting(try values.decode(QueueMode.self, forKey: .mode), notice: notice)
         case "offer": self = .offer(try QueueOffer(from: decoder))
         case "matched": self = .matched(tableID: try values.decode(String.self, forKey: .tableID))
-        case let status:
-            throw DecodingError.dataCorruptedError(
-                forKey: .status, in: values, debugDescription: "No such queue status: \(status)")
+        case let status: self = .unknown(status)
         }
     }
 }
@@ -43,7 +43,7 @@ extension QueueStatus {
     /// The queue the player is waiting in or has a match offered from.
     public var mode: QueueMode? {
         switch self {
-        case .off, .matched: nil
+        case .off, .matched, .unknown: nil
         case .waiting(let mode, _): mode
         case .offer(let offer): offer.mode
         }
@@ -55,7 +55,7 @@ extension QueueStatus {
     public var notice: String? {
         switch self {
         case .off(let notice), .waiting(_, let notice): notice
-        case .offer, .matched: nil
+        case .offer, .matched, .unknown: nil
         }
     }
 }

@@ -61,6 +61,12 @@ public struct AvatarCatalog: Decodable, Equatable, Sendable {
         case avatars
         case initial = "default"
     }
+
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        initial = try values.decode(String.self, forKey: .initial)
+        avatars = try values.decodeReadable(.avatars)
+    }
 }
 
 public struct Avatar: Decodable, Equatable, Sendable, Identifiable {
