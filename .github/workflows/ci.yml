@@ -189,26 +189,45 @@ jobs:
           ') || { echo "::error title=No simulator::no available iPhone simulator on this runner"; exit 1; }
           echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
           echo "Running snapshot tests on simulator $UDID"
-          xcodebuild test \
-            -project Golf.xcodeproj \
-            -scheme Golf \
-            -destination "platform=iOS Simulator,id=$UDID" \
-            -derivedDataPath build \
-            -test-timeouts-enabled YES \
-            -default-test-execution-time-allowance 240
+          python3 -c '
+          import subprocess, sys
+          cmd = [
+              "xcodebuild", "test",
+              "-project", "Golf.xcodeproj",
+              "-scheme", "Golf",
+              "-destination", f"platform=iOS Simulator,id={sys.argv[1]}",
+              "-derivedDataPath", "build",
+              "-test-timeouts-enabled", "YES",
+              "-default-test-execution-time-allowance", "240",
+          ]
+          try:
+              sys.exit(subprocess.run(cmd, timeout=900).returncode)
+          except subprocess.TimeoutExpired:
+              print("::error::xcodebuild snapshot test hung past 900s", flush=True)
+              sys.exit(124)
+          ' "$UDID"
 
       - name: Record changed or missing snapshots
         if: failure() && steps.snapshots.outcome == 'failure'
         env:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
         run: |
-          xcodebuild test \
-            -project Golf.xcodeproj \
-            -scheme Golf \
-            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
-            -derivedDataPath build \
-            -test-timeouts-enabled YES \
-            -default-test-execution-time-allowance 240 || true
+          python3 -c '
+          import subprocess, sys
+          cmd = [
+              "xcodebuild", "test",
+              "-project", "Golf.xcodeproj",
+              "-scheme", "Golf",
+              "-destination", f"platform=iOS Simulator,id={sys.argv[1]}",
+              "-derivedDataPath", "build",
+              "-test-timeouts-enabled", "YES",
+              "-default-test-execution-time-allowance", "240",
+          ]
+          try:
+              subprocess.run(cmd, timeout=480)
+          except subprocess.TimeoutExpired:
+              print("::warning::xcodebuild snapshot record hung past 480s", flush=True)
+          ' "$SIMULATOR_UDID" || true
 
       - name: Upload snapshot pictures
         if: failure() && steps.snapshots.outcome == 'failure'
