@@ -17,10 +17,9 @@ import Observation
     public private(set) var avatars: [Avatar] = []
     /// The table the player has a seat at, whether or not it is on screen.
     public private(set) var tableID: String?
-    /// The table last opened in this run of the app, and the one last left. The server may
-    /// name either as a new match for a while (see `PresenceStore`).
+    /// The table last opened in this run of the app, left or not. The server may go on
+    /// naming it as a new match for a while (see `PresenceStore`).
     private(set) var openedTableID: String?
-    private(set) var leftTableID: String?
 
     private let client: any APIClient
     private let storage: any DeviceStorage
@@ -82,7 +81,6 @@ import Observation
 
     /// The player has no seat at this table any more. They may have one at another by now.
     public func stand(from tableID: String) {
-        leftTableID = tableID
         guard self.tableID == tableID else { return }
         seatChanges += 1
         self.tableID = nil

@@ -35,9 +35,9 @@ DESIGN puts `TableStore` in `GolfTable`. It goes in `GolfAPI` here because `Golf
 
 **Interfaces:** Produces `APIError.message: String`; `RoomStore.accept(_:) -> Bool`; `TableConnection.Event.snapshot(TableSnapshot)`. Removes `SnapshotSource` and `RoomStore`'s pending request: the web is busy until the answer comes, whatever the socket says, so `TableStore` holds that.
 
-- [ ] Test `everyFailureHasWordsForThePlayer`: a refusal gives its `detail`; `.notConnectedToInternet` gives `You're offline.`; any other unreachable gives `Can't reach Golf. Check your connection.` (offline.js:36-40); the rest give `The server could not complete the request.`
-- [ ] Test `onlyAnOlderTableIsRefused`: a snapshot of the same version is taken (app.js:3578).
-- [ ] See them fail, implement, see `GolfCoreTests` and `GolfAPITests` pass, commit.
+- [x] Test `everyFailureHasWordsForThePlayer`: a refusal gives its `detail`; `.notConnectedToInternet` gives `You're offline.`; any other unreachable gives `Can't reach Golf. Check your connection.` (offline.js:36-40); the rest give `The server could not complete the request.`
+- [x] Test `onlyAnOlderTableIsRefused`: a snapshot of the same version is taken (app.js:3578).
+- [x] See them fail, implement, see `GolfCoreTests` and `GolfAPITests` pass, commit.
 
 ### Task 2: What the server says about the player and those around them
 
@@ -45,9 +45,9 @@ DESIGN puts `TableStore` in `GolfTable`. It goes in `GolfAPI` here because `Golf
 
 **Interfaces:** Produces `Account(displayName, uniqueName)`, `Session.account: Account?`, `Session.raceWindow`, `Session.draftWindow`; `Avatar(id, name, isSelectable)`; `QueueCounts`; `QueueAnswer(status, counts)`; `Presence`; endpoints `.avatars`, `.presence(as:visible:)`. The three queue endpoints answer `QueueAnswer`.
 
-- [ ] Capture a session, the avatars, and presence while idle, invited, waiting, offered and matched. Leave the tokens and nonce out.
-- [ ] Test that each decodes to the right queue status, invitation and counts, and that the scanner finds no secrets.
-- [ ] See them fail, implement, see them pass, commit.
+- [x] Capture a session, the avatars, and presence while idle, invited, waiting, offered and matched. Leave the tokens and nonce out.
+- [x] Test that each decodes to the right queue status, invitation and counts, and that the scanner finds no secrets.
+- [x] See them fail, implement, see them pass, commit.
 
 ### Task 3: `SessionStore`
 
@@ -55,10 +55,10 @@ DESIGN puts `TableStore` in `GolfTable`. It goes in `GolfAPI` here because `Golf
 
 **Interfaces:** Produces `SessionStore(client:storage:)` with `session`, `player: Identity`, `avatars`, `tableID`; `open() async throws`; `rename(_:)`; `chooseAvatar(_:)`; `sit(at:)`; `stand(from:)`; protocol `DeviceStorage`.
 
-- [ ] Test the name rule (app.js:5770-5778): the account's, else this device's (`golf-name`), else the server's.
-- [ ] Test the avatar rule: this device's (`golf-avatar`) if it is still selectable, else the server's.
-- [ ] Test the two session lines of Review Focus, and that standing up from another table changes nothing.
-- [ ] See them fail, implement, see them pass, commit.
+- [x] Test the name rule (app.js:5770-5778): the account's, else this device's (`golf-name`), else the server's.
+- [x] Test the avatar rule: this device's (`golf-avatar`) if it is still selectable, else the server's.
+- [x] Test the two session lines of Review Focus, and that standing up from another table changes nothing.
+- [x] See them fail, implement, see them pass, commit.
 
 ### Task 4: `PresenceStore`
 
@@ -66,11 +66,11 @@ DESIGN puts `TableStore` in `GolfTable`. It goes in `GolfAPI` here because `Golf
 
 **Interfaces:** Consumes `SessionStore`. Produces `PresenceStore(client:session:clock:notify:openTable:)` with `presence`, `queue`, `counts`, `problem: String?`; `setActive(_:)`; `poll()`; `join(_:)`, `leave()`, `answer(accept:)`, each returning whether it worked.
 
-- [ ] Test the pace (app.js:5799-5806): every 5000 ms; every 1500 ms while queued, offered, in a tournament or waiting on a challenge; nothing while inactive; at once on return.
-- [ ] Test joining, leaving (gone at once, count one fewer), and a failed leave (asks again, then says why).
-- [ ] Test the stale-answer line of Review Focus, notices, and a match opening its table once with the web's greeting (app.js:1352).
-- [ ] Test that a failed poll sets `problem` and a good one clears it.
-- [ ] See them fail, implement, see them pass, commit.
+- [x] Test the pace (app.js:5799-5806): every 5000 ms; every 1500 ms while queued, offered, in a tournament or waiting on a challenge; nothing while inactive; at once on return.
+- [x] Test joining, leaving (gone at once, count one fewer), and a failed leave (asks again, then says why).
+- [x] Test the stale-answer line of Review Focus, notices, and a match opening its table once with the web's greeting (app.js:1352).
+- [x] Test that a failed poll sets `problem` and a good one clears it.
+- [x] See them fail, implement, see them pass, commit.
 
 ### Task 5: `TableStore`
 
@@ -78,19 +78,26 @@ DESIGN puts `TableStore` in `GolfTable`. It goes in `GolfAPI` here because `Golf
 
 **Interfaces:** Consumes `SessionStore`, `TableConnection`, `MoveSender`. Produces `TableStore(table:connection:client:session:notify:)` with `table`, `connection`, `isSending`, `selection: [CardRef]`; `follow()`; `setActive(_:)`; `send(_:) -> Bool`; `emote(_:)`; `offerVoid()`; `answerVoid(accept:)`; `leave() -> Bool`; `close()`.
 
-- [ ] Test sending (app.js:3866-3903): one move at a time; failure says why and is not repeated; the selection clears, and after a flip the one card that can move is selected.
-- [ ] Test the kept flip (board.js:3879-3884, 3926-3932): only the latest waits, and it goes only if still legal.
-- [ ] Test `Reconnecting to the table…` once, only after the table was live and in front.
-- [ ] Test the after-leaving line of Review Focus, and that a failed leave says why and stays.
-- [ ] See them fail, implement, see them pass, commit.
+- [x] Test sending (app.js:3866-3903): one move at a time; failure says why and is not repeated; the selection clears, and after a flip the one card that can move is selected.
+- [x] Test the kept flip (board.js:3879-3884, 3926-3932): only the latest waits, and it goes only if still legal.
+- [x] Test `Reconnecting to the table…` once, only after the table was live and in front.
+- [x] Test the after-leaving line of Review Focus, and that a failed leave says why and stays.
+- [x] See them fail, implement, see them pass, commit.
 
 ### Task 6: Against a real server
 
 **Files:** Modify `LiveServerTests.swift`, `ROADMAP.md`, `PARITY.md`.
 
-- [ ] Play the existing live games through the three stores.
-- [ ] Run all suites and the linter, then one fresh review of the whole change. Commit.
+- [x] Play the existing live games through the three stores.
+- [x] Run all suites and the linter, then one fresh review of the whole change. Commit.
 
 ## Left for later milestones
 
-These need preferences or screens: automatic accepting of matches, "someone joined" messages, hiding an offer at a live table (M6); confirmation before leaving, the results buttons' wait, the sender's own emote showing at once (M4–M5); offline tables (M7a).
+These need preferences, screens or later features: automatic accepting of matches, "someone joined" messages, hiding an offer at a live table (M6); confirmation before leaving, the results buttons' wait, the sender's own emote showing at once (M4–M5); offline tables and following a Puzzle Rush (M7); following a tournament match (M8). After a server restart, `SessionStore` learns that its table is gone at the next refresh, where the web learns at once (M6).
+
+## Changed after review
+
+- `TableStore` reads the connection itself, from the first `setActive(true)`. There is no `follow()` for a view to cancel by accident.
+- A failure is told even after the page has gone. A late snapshot still changes nothing.
+- `SessionStore.rename(_:)` is `async throws`: an account's name is changed on the server.
+- A match opens unless its table was already opened. Having the seat is not enough, because a refreshed session names the table before the player has seen it.

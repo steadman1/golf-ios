@@ -88,7 +88,9 @@ import Testing
 
     /// The system may have put the last question to sleep along with the app.
     @Test func comingBackAsksAtOnceWhateverWasOnItsWay() async throws {
-        let (store, _) = try await start("waiting")
+        let (store, _) = try await start("waiting") {
+            $0["queue"] = ["status": "waiting", "mode": "fog", "notice": "Old news."]
+        }
         await transport.hold("api/presence")
         store.setActive(true)
         #expect(await eventually { await transport.isHolding })
@@ -99,7 +101,7 @@ import Testing
         #expect(store.queue == .off(notice: nil))
         await transport.release()
         await store.poll()
-        #expect(store.queue == .off(notice: nil), "the old answer is not wanted any more")
+        #expect(told.isEmpty, "the old answer is not wanted any more")
         store.setActive(false)
     }
 
@@ -119,10 +121,10 @@ import Testing
     @Test func nothingIsAskedInTheBackground() async throws {
         let (store, _) = try await start()
         store.setActive(true)
-        #expect(await eventually { !clock.waits.isEmpty })
+        #expect(await eventually { store.presence != nil && !clock.waits.isEmpty })
         store.setActive(false)
         #expect(await eventually { clock.waits.isEmpty })
-        #expect(await eventually { store.presence != nil })
+        #expect(await count("POST api/presence") == 1)
         store.setActive(true)
         #expect(await eventually { await self.count("POST api/presence") == 2 })
         store.setActive(false)

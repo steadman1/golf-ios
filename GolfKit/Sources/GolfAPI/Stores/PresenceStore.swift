@@ -115,10 +115,10 @@ import Observation
             guard round == self.round else { return }
             problem = nil
             presence = next
-            // An account's name may have been changed on another device. This is not news of
-            // it if the name was changed here meanwhile.
-            if session.session?.account != nil, session.player == player,
-                let name = next.username, name != player.username
+            // An account's name may have been changed on another device. Compared with the
+            // name this was asked under: one changed here since is newer than the answer.
+            if session.session?.account != nil, let name = next.username,
+                name != player.username
             {
                 session.take(name: name)
             }
@@ -201,7 +201,7 @@ import Observation
     /// back names the new table before the player has seen it.
     private func enterMatch() async throws {
         guard case .matched(let tableID) = queue, !isEntering,
-            tableID != session.openedTableID, tableID != session.leftTableID
+            tableID != session.openedTableID
         else { return }
         isEntering = true
         defer { isEntering = false }
