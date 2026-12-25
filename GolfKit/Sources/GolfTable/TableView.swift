@@ -191,40 +191,38 @@ public struct TableBoardView: View {
     }
 
     public var body: some View {
-        GeometryReader { proxy in
-            let topInset = Double(proxy.safeAreaInsets.top)
-            let bottomInset = Double(proxy.safeAreaInsets.bottom)
-            let fullSize = CGSize(
-                width: proxy.size.width,
-                height: proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom
-            )
-            let drawCount = table.game?.drawCount ?? 0
-            let layout = TableLayout(
-                size: fullSize,
-                insets: SafeInsets(top: topInset, bottom: bottomInset),
-                drawCount: drawCount
-            )
-            let myPalette = Palette.seat(table.viewer % 8, in: theme)
+        GeometryReader { safeProxy in
+            GeometryReader { fullProxy in
+                let topInset = Double(safeProxy.safeAreaInsets.top)
+                let bottomInset = Double(safeProxy.safeAreaInsets.bottom)
+                let drawCount = table.game?.drawCount ?? 0
+                let layout = TableLayout(
+                    size: fullProxy.size,
+                    insets: SafeInsets(top: topInset, bottom: bottomInset),
+                    drawCount: drawCount
+                )
+                let myPalette = Palette.seat(table.viewer % 8, in: theme)
 
-            ZStack {
-                Backdrop(theme: theme)
-                if let game = table.game {
-                    boardContent(
-                        game: game,
-                        layout: layout,
-                        topInset: proxy.safeAreaInsets.top
-                    )
-                } else {
-                    waitingView(unit: layout.unit)
+                ZStack {
+                    Backdrop(theme: theme)
+                    if let game = table.game {
+                        boardContent(
+                            game: game,
+                            layout: layout,
+                            topInset: safeProxy.safeAreaInsets.top
+                        )
+                    } else {
+                        waitingView(unit: layout.unit)
+                    }
+                    if requiresUpdate {
+                        updateOverlay(unit: layout.unit)
+                    }
                 }
-                if requiresUpdate {
-                    updateOverlay(unit: layout.unit)
-                }
+                .frame(width: fullProxy.size.width, height: fullProxy.size.height)
+                .golfUnit(layout.unit)
+                .golfPalette(myPalette)
             }
-            .frame(width: fullSize.width, height: fullSize.height)
-            .offset(y: -proxy.safeAreaInsets.top)
-            .golfUnit(layout.unit)
-            .golfPalette(myPalette)
+            .ignoresSafeArea()
         }
     }
 

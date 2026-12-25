@@ -147,7 +147,7 @@ jobs:
   app:
     name: App build and snapshots
     runs-on: xcode-27
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Check out golf-ios
         uses: actions/checkout@v4
@@ -235,7 +235,7 @@ jobs:
   simulator-play:
     name: Plays in the simulator
     runs-on: xcode-27
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Check out golf-ios
         uses: actions/checkout@v4

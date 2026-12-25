@@ -21,10 +21,10 @@ struct GolfApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-gallery") }) {
+            if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-gallery") })
+                || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+            {
                 GalleryRootView()
-            } else if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
-                Color.clear
             } else {
                 LiveAppRootView()
             }
