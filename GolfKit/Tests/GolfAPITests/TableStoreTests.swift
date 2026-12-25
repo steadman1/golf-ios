@@ -66,7 +66,7 @@ import Testing
     @Test func aMovePlaysAndItsAnswerIsShown() async throws {
         let visit = try await sitDown()
         await transport.route(path(visit, "action"), try answer("drawn", version: 6))
-        visit.store.selection = [.draw]
+        visit.store.selection = [.card(.draw)]
         #expect(await visit.store.send(.draw))
         #expect(visit.store.table.version == 6 && visit.store.selection.isEmpty)
         #expect(!visit.store.isSending && told.isEmpty)
@@ -81,7 +81,7 @@ import Testing
             path(visit, "action"),
             try answer("revealed", version: 6) { $0["viewer"] = 0 })
         #expect(await visit.store.send(.flip(index: 2)))
-        #expect(visit.store.selection == [.hand(player: visit.store.table.viewer, index: 2)])
+        #expect(visit.store.selection == [.card(.hand(player: visit.store.table.viewer, index: 2))])
         await visit.store.close()
     }
 
@@ -163,10 +163,10 @@ import Testing
 
     @Test func aNewPhaseClearsTheSelection() async throws {
         let visit = try await sitDown()
-        visit.store.selection = [.discard]
+        visit.store.selection = [.card(.discard)]
         visit.socket.deliver(try referenceData("choose") { $0["version"] = 6 })
         #expect(await eventually { visit.store.table.version == 6 })
-        #expect(visit.store.selection == [.discard], "the choice is still the same one")
+        #expect(visit.store.selection == [.card(.discard)], "the choice is still the same one")
         visit.socket.deliver(try referenceData("drawn") { $0["version"] = 7 })
         #expect(await eventually { visit.store.table.version == 7 })
         #expect(visit.store.selection.isEmpty)
@@ -280,6 +280,73 @@ import Testing
         #expect(visit.store.table.version == 6)
         #expect(await !visit.store.answerVoid(accept: false))
         #expect(told == ["Can't reach Golf. Check your connection."])
+        await visit.store.close()
+    }
+
+    // MARK: - Taps and action buttons
+
+    @Test func aTapThatPlaysSendsOneRequestAndEmptiesSelection() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "action"), try answer("choose", version: 6))
+
+        let first = visit.store.tap(.card(.discard), at: .milliseconds(100))
+        #expect(first == nil)
+        #expect(visit.store.selection == [.card(.discard)])
+
+        let second = try #require(
+            visit.store.tap(.card(.hand(player: 0, index: 3)), at: .milliseconds(600))
+        )
+        #expect(await second.value)
+        #expect(visit.store.selection.isEmpty)
+        let bodies = try await transport.bodies.map { try jsonObject($0) }
+        #expect(bodies.count == 1)
+        #expect(bodies[0]["action"] as? String == "swap")
+        #expect(bodies[0]["index"] as? Int == 3)
+        await visit.store.close()
+    }
+
+    @Test func aDoubleTapFlipsAndSelectsTheRevealedCard() async throws {
+        let visit = try await sitDown()
+        await transport.route(
+            path(visit, "action"),
+            try answer("revealed", version: 6) { $0["viewer"] = 0 }
+        )
+
+        let spot = TableSpot.card(.hand(player: 0, index: 2))
+        #expect(visit.store.tap(spot, at: .milliseconds(100)) == nil)
+        let flipTask = try #require(visit.store.tap(spot, at: .milliseconds(300)))
+        #expect(await flipTask.value)
+        #expect(visit.store.selection == [.card(.hand(player: 0, index: 2))])
+        await visit.store.close()
+    }
+
+    @Test func aFlipTappedDuringAnotherMoveIsKeptViaTap() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "action"), try answer("choose", version: 6))
+        await transport.hold(path(visit, "action"))
+
+        let first = Task { await visit.store.send(.flip(index: 2)) }
+        #expect(await eventually { await transport.isHolding })
+
+        let drawSpot = TableSpot.card(.draw)
+        #expect(visit.store.tap(drawSpot, at: .milliseconds(100)) == nil)
+        let queued = try #require(visit.store.tap(drawSpot, at: .milliseconds(250)))
+        #expect(await !queued.value)
+
+        await transport.release()
+        #expect(await first.value)
+        #expect(await eventually { (try? await self.moves) == ["flip", "draw"] })
+        await visit.store.close()
+    }
+
+    @Test func pressActionSendsOrReturnsNil() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "action"), try answer("drawn", version: 6))
+
+        #expect(visit.store.press(.swap) == nil)
+        let drawTask = try #require(visit.store.press(.draw))
+        #expect(await drawTask.value)
+        #expect(try await moves == ["draw"])
         await visit.store.close()
     }
 }

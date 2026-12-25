@@ -12,13 +12,16 @@ import Observation
     /// Whether a move is on its way. The table takes no other until its answer comes.
     public private(set) var isSending = false
     /// The cards picked out, in order.
-    public var selection: [CardRef] = []
+    public var selection: [TableSpot] = []
+    /// The card that was nudged on a refused tap.
+    public private(set) var nudged: TableSpot?
 
     private var room: RoomStore
     private let live: TableConnection
     private let client: any APIClient
     private let session: SessionStore
     private let notify: (String) -> Void
+    private var tapMemory = TapMemory()
     /// A flip asked for while another move was on its way.
     private var keptFlip: Move?
     private var following: Task<Void, Never>?
@@ -116,12 +119,61 @@ import Observation
             selection = []
             // After a flip the only card that can move is the one just turned over.
             if isNews, case .flip = move, let game = answer.game, game.legal.swap.count == 1 {
-                selection = game.legal.swap.map { .hand(player: answer.viewer, index: $0) }
+                selection = game.legal.swap.map {
+                    .card(.hand(player: answer.viewer, index: $0))
+                }
             }
         }
         isSending = false
         sendKeptFlip()
         return wasPlayed
+    }
+
+    /// `nil` when nothing was sent.
+    @discardableResult
+    public func tap(_ spot: TableSpot, at time: Duration) -> Task<Bool, Never>? {
+        let isSecond = tapMemory.isSecond(spot, at: time)
+        let outcome = TapRules(table: table).tap(
+            spot,
+            selection: selection,
+            isSecond: isSecond,
+            isBusy: isSending
+        )
+        switch outcome {
+        case .nothing:
+            return nil
+        case .nudge:
+            nudged = spot
+            return nil
+        case .select(let next):
+            nudged = nil
+            selection = next
+            return nil
+        case .play(let move), .flip(let move), .pick(let move):
+            nudged = nil
+            tapMemory.forget()
+            let previousSelection = selection
+            let wasBusy = isSending
+            selection = []
+            return Task {
+                let played = await send(move)
+                if !played, !wasBusy, selection.isEmpty {
+                    selection = previousSelection
+                }
+                return played
+            }
+        }
+    }
+
+    /// `nil` when nothing was sent.
+    @discardableResult
+    public func press(_ action: TableAction) -> Task<Bool, Never>? {
+        guard !isSending,
+            let move = MoveDeriver(table: table).move(for: action, selection: selection)
+        else { return nil }
+        nudged = nil
+        tapMemory.forget()
+        return Task { await send(move) }
     }
 
     private func sendKeptFlip() {
