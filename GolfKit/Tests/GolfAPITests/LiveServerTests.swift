@@ -171,4 +171,77 @@ struct LiveServerTests {
             try await device.client.send(.action(late, at: table.id))
         }
     }
+
+    @Test func appModelPlaysSoloToResultsPlaysAgainAndLeaves() async throws {
+        let env = try GolfAPITests.environment(liveServer ?? "")
+        let transport = URLSessionTransport(configuration: .ephemeral)
+        let client = LiveAPIClient(environment: env, transport: transport)
+        var told: [String] = []
+        let model = AppModel(
+            environment: env,
+            client: client,
+            sockets: transport,
+            storage: FakeStorage(["golf-name": "SoloTester"]),
+            notify: { told.append($0) }
+        )
+
+        await model.start()
+        #expect(model.launch == .ready)
+
+        await model.playSolo()
+        #expect(model.router.route == .table)
+        let store = try #require(model.table)
+
+        while store.table.status == .playing {
+            let deriver = MoveDeriver(table: store.table)
+            if let move = firstReachableMove(deriver: deriver, table: store.table) {
+                let played = await store.send(move)
+                #expect(played, "Move \(move) refused: \(told)")
+                guard played else { break }
+            } else {
+                try await Task.sleep(for: .milliseconds(10))
+            }
+        }
+
+        let results = try #require(ResultWords(table: store.table))
+        guard case .play(_, _, let nextMove) = results.main else {
+            Issue.record("Expected playable main button on results, got \(results.main)")
+            return
+        }
+        #expect(await store.send(nextMove))
+        #expect(store.table.status == .playing)
+        #expect(store.table.round == 2)
+
+        await model.leaveTable()
+        #expect(model.router.route == .home)
+        #expect(model.table == nil)
+        #expect(model.session.tableID == nil)
+    }
+
+    private func firstReachableMove(deriver: MoveDeriver, table: TableSnapshot) -> Move? {
+        guard table.acceptsMoves, let game = table.game else { return nil }
+        if let choice = deriver.choice {
+            switch choice {
+            case .guess: return .guess(rank: 7, save: false)
+            case .arrange: return .arrange(columns: nil)
+            }
+        }
+        if let pick = game.legal.pick.first {
+            return .pick(pick)
+        }
+        var spots: [TableSpot] = [.held, .card(.draw), .card(.discard)]
+        for seat in game.players.indices {
+            for idx in 0..<game.players[seat].count {
+                spots.append(.card(.hand(player: seat, index: idx)))
+            }
+        }
+        for spot in spots {
+            if let flip = deriver.flip(at: spot) { return flip }
+            if let dest = deriver.destinations(from: spot).first { return dest.move }
+        }
+        for action in TableAction.allCases {
+            if let move = deriver.move(for: action, selection: []) { return move }
+        }
+        return nil
+    }
 }

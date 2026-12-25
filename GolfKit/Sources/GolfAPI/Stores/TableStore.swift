@@ -21,6 +21,7 @@ import Observation
     private let client: any APIClient
     private let session: SessionStore
     private let notify: (String) -> Void
+    private let onSeatLost: (() -> Void)?
     private var tapMemory = TapMemory()
     /// A flip asked for while another move was on its way.
     private var keptFlip: Move?
@@ -31,13 +32,15 @@ import Observation
     /// - Parameter notify: shows the player a message.
     public init(
         table: TableSnapshot, connection: TableConnection, client: any APIClient,
-        session: SessionStore, notify: @escaping (String) -> Void
+        session: SessionStore, notify: @escaping (String) -> Void,
+        onSeatLost: (() -> Void)? = nil
     ) {
         room = RoomStore(initial: table)
         live = connection
         self.client = client
         self.session = session
         self.notify = notify
+        self.onSeatLost = onSeatLost
         if !table.spectator { session.sit(at: table.id) }
     }
 
@@ -76,7 +79,10 @@ import Observation
         if connection == .live, next == .reconnecting, isActive {
             notify("Reconnecting to the table…")
         }
-        if next == .seatLost { session.stand(from: table.id) }
+        if next == .seatLost {
+            session.stand(from: table.id)
+            onSeatLost?()
+        }
         connection = next
     }
 
