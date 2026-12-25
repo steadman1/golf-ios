@@ -32,7 +32,7 @@ import UIKit
 // the iOS side against regression — a changed pixel is a finding, and the
 // side-by-side sheets (tools/ios/reference_shots.mjs --compare) judge it.
 
-@Suite("Gallery snapshots")
+@Suite("Gallery snapshots", .serialized)
 struct GallerySnapshotTests {
     /// Every theme × size matches its committed baseline. The tolerance is
     /// per-pixel perceptual 0.95: two settled renders of one gallery differ
@@ -51,13 +51,8 @@ struct GallerySnapshotTests {
     @MainActor
     func galleryMatchesBaseline() {
         for galleryCase in GalleryCase.all {
-            let start = Date()
-            FileHandle.standardError.write(Data("SNAPSHOT_TRACE start \(galleryCase.stem)\n".utf8))
             let image = renderGallery(
                 theme: Theme.resolve(galleryCase.theme), size: galleryCase.size)
-            let renderSecs = String(format: "%.2f", Date().timeIntervalSince(start))
-            FileHandle.standardError.write(
-                Data("SNAPSHOT_TRACE rendered \(galleryCase.stem) in \(renderSecs)s\n".utf8))
             assertSnapshot(
                 of: image,
                 as: .image(
@@ -67,9 +62,6 @@ struct GallerySnapshotTests {
                 ),
                 named: galleryCase.stem
             )
-            let totalSecs = String(format: "%.2f", Date().timeIntervalSince(start))
-            FileHandle.standardError.write(
-                Data("SNAPSHOT_TRACE asserted \(galleryCase.stem) in \(totalSecs)s\n".utf8))
         }
     }
 
