@@ -190,12 +190,33 @@ jobs:
           ') || { echo "::error title=No simulator::no available iPhone simulator on this runner"; exit 1; }
           echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
           echo "Running snapshot tests on simulator $UDID"
-          xcodebuild test \
-            -project Golf.xcodeproj \
-            -scheme Golf \
-            -destination "platform=iOS Simulator,id=$UDID" \
-            -test-timeouts-enabled YES \
-            -default-test-execution-time-allowance 300
+          python3 -c '
+          import os, signal, subprocess, sys
+          log_path = "/tmp/snapshot-test.log"
+          cmd = [
+              "xcodebuild", "test",
+              "-project", "Golf.xcodeproj",
+              "-scheme", "Golf",
+              "-destination", f"platform=iOS Simulator,id={sys.argv[1]}",
+          ]
+          with open(log_path, "wb") as log:
+              proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+              try:
+                  rc = proc.wait(timeout=780)
+              except subprocess.TimeoutExpired:
+                  try:
+                      os.killpg(proc.pid, signal.SIGKILL)
+                  except ProcessLookupError:
+                      pass
+                  rc = 124
+                  print("::error::xcodebuild snapshot test hung past 780s", flush=True)
+          with open(log_path, "r", errors="replace") as f:
+              text = f.read()
+          print(f"--- snapshot-test.log ({len(text)} bytes, rc={rc}) ---", flush=True)
+          sys.stdout.write(text[-30000:])
+          sys.stdout.flush()
+          sys.exit(rc)
+          ' "$UDID"
 
       - name: Record changed or missing snapshots
         if: false

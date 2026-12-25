@@ -24,7 +24,6 @@ struct GolfApp: App {
             if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-gallery") })
                 || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
                 || ProcessInfo.processInfo.environment["SNAPSHOT_TESTING_RECORD"] != nil
-                || NSClassFromString("XCTestCase") != nil
             {
                 GalleryRootView()
             } else {

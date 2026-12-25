@@ -51,8 +51,13 @@ struct GallerySnapshotTests {
     @MainActor
     func galleryMatchesBaseline() {
         for galleryCase in GalleryCase.all {
+            let start = Date()
+            FileHandle.standardError.write(Data("SNAPSHOT_TRACE start \(galleryCase.stem)\n".utf8))
             let image = renderGallery(
                 theme: Theme.resolve(galleryCase.theme), size: galleryCase.size)
+            let renderSecs = String(format: "%.2f", Date().timeIntervalSince(start))
+            FileHandle.standardError.write(
+                Data("SNAPSHOT_TRACE rendered \(galleryCase.stem) in \(renderSecs)s\n".utf8))
             assertSnapshot(
                 of: image,
                 as: .image(
@@ -62,6 +67,9 @@ struct GallerySnapshotTests {
                 ),
                 named: galleryCase.stem
             )
+            let totalSecs = String(format: "%.2f", Date().timeIntervalSince(start))
+            FileHandle.standardError.write(
+                Data("SNAPSHOT_TRACE asserted \(galleryCase.stem) in \(totalSecs)s\n".utf8))
         }
     }
 
