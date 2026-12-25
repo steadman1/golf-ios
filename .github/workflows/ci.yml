@@ -189,7 +189,7 @@ jobs:
             -project Golf.xcodeproj \
             -scheme Golf \
             -destination "platform=iOS Simulator,id=$UDID" \
-            -derivedDataPath build
+            -derivedDataPath build-test
 
       - name: Boot iOS Simulator
         timeout-minutes: 10
@@ -202,22 +202,21 @@ jobs:
 
       - name: Test — xcodebuild test-without-building (snapshot tests, iOS Simulator)
         id: snapshots
-        timeout-minutes: 5
+        timeout-minutes: 12
         if: ${{ !cancelled() }}
         # TEST_RUNNER_SNAPSHOT_TESTING_RECORD=never: xcodebuild only forwards
         # TEST_RUNNER_-prefixed variables to the simulator test runner.
         env:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
         run: |
-          echo "Running single determinism snapshot test on simulator $SIMULATOR_UDID"
+          echo "Running snapshot tests on simulator $SIMULATOR_UDID"
           xcodebuild test-without-building \
             -project Golf.xcodeproj \
             -scheme Golf \
             -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
-            -derivedDataPath build \
-            -only-testing:GolfDesignSnapshotTests/GallerySnapshotTests/galleryRenderIsDeterministic \
+            -derivedDataPath build-test \
             -test-timeouts-enabled YES \
-            -default-test-execution-time-allowance 90
+            -default-test-execution-time-allowance 600
 
       - name: Record changed or missing snapshots
         if: false
