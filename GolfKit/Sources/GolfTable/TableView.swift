@@ -9,7 +9,11 @@ public struct TableView: View {
     private let store: TableStore
     private let onLeave: () -> Void
 
+    @State private var sawPlay = false
+    @State private var showResults = false
+    @State private var resultsHidden = false
     @Environment(\.sheetPresenter) private var sheetPresenter
+    @Environment(\.theme) private var theme
 
     public init(store: TableStore, onLeave: @escaping () -> Void) {
         self.store = store
@@ -17,30 +21,92 @@ public struct TableView: View {
     }
 
     public var body: some View {
-        TableBoardView(
-            table: store.table,
-            selection: store.selection,
-            isSending: store.isSending,
-            requiresUpdate: store.connection == .updateRequired,
-            onTap: { spot in
-                let uptime = Duration.seconds(ProcessInfo.processInfo.systemUptime)
-                store.tap(spot, at: uptime)
-            },
-            onPress: { action in
-                store.press(action)
-            },
-            onDirectMove: { move in
-                Task { await store.send(move) }
-            },
-            onGuess: { rank, save in
-                await store.send(.guess(rank: rank, save: save))
-            },
-            onArrange: { columns in
-                Task { await store.send(.arrange(columns: columns)) }
-            },
-            onOpenMenu: openTableMenu,
-            onLeave: onLeave
-        )
+        ZStack {
+            TableBoardView(
+                table: store.table,
+                selection: store.selection,
+                isSending: store.isSending,
+                requiresUpdate: store.connection == .updateRequired,
+                onTap: { spot in
+                    let uptime = Duration.seconds(ProcessInfo.processInfo.systemUptime)
+                    store.tap(spot, at: uptime)
+                },
+                onPress: { action in
+                    store.press(action)
+                },
+                onDirectMove: { move in
+                    Task { await store.send(move) }
+                },
+                onGuess: { rank, save in
+                    await store.send(.guess(rank: rank, save: save))
+                },
+                onArrange: { columns in
+                    Task { await store.send(.arrange(columns: columns)) }
+                },
+                onOpenMenu: openTableMenu,
+                onLeave: onLeave
+            )
+
+            resultsOverlay
+        }
+        .onAppear {
+            if store.table.status == .playing {
+                sawPlay = true
+            } else if ResultWords(table: store.table) != nil {
+                showResults = true
+            }
+        }
+        .task(id: store.table.status) {
+            if store.table.status == .playing {
+                sawPlay = true
+                showResults = false
+                resultsHidden = false
+            } else if ResultWords(table: store.table) != nil {
+                if sawPlay, store.table.status != .closed {
+                    try? await Task.sleep(for: .milliseconds(750))
+                    guard !Task.isCancelled, store.table.status != .playing else { return }
+                }
+                showResults = true
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var resultsOverlay: some View {
+        if showResults, let words = ResultWords(table: store.table) {
+            let myPalette = Palette.seat(store.table.viewer % 8, in: theme)
+            if resultsHidden {
+                VStack {
+                    Spacer()
+                    StickerButton(
+                        btn: "Results",
+                        systemImage: "chevron.up",
+                        systemImageSize: 16
+                    ) {
+                        resultsHidden = false
+                    }
+                    .golfPalette(myPalette)
+                    .accessibilityIdentifier("results.show")
+                    Spacer()
+                }
+                .zIndex(86)
+            } else {
+                ResultsView(
+                    words: words,
+                    isBusy: store.isSending,
+                    onMain: {
+                        if case .play(_, _, let move) = words.main {
+                            Task { await store.send(move) }
+                        }
+                    },
+                    onQuit: onLeave,
+                    onView: {
+                        resultsHidden = true
+                    }
+                )
+                .golfPalette(myPalette)
+            }
+        }
     }
 
     private func openTableMenu() {

@@ -1,5 +1,7 @@
+import GolfAPI
 import GolfCore
 import GolfDesign
+import GolfFeatures
 import SwiftUI
 
 /// The Golf app entry point (DESIGN §6.6): a thin shell over the GolfKit
@@ -19,7 +21,70 @@ struct GolfApp: App {
 
     var body: some Scene {
         WindowGroup {
-            GalleryRootView()
+            if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-gallery") }) {
+                GalleryRootView()
+            } else {
+                LiveAppRootView()
+            }
+        }
+    }
+}
+
+@MainActor
+private struct LiveAppRootView: View {
+    @State private var sheetPresenter = SheetPresenter()
+    @State private var toastCenter: ToastCenter
+    @State private var model: AppModel?
+    private let configError: String?
+    private let reduceMotion: Bool
+
+    init() {
+        let arguments = ProcessInfo.processInfo.arguments
+        reduceMotion = arguments.contains("-reduce-motion")
+        let toast = ToastCenter()
+        _toastCenter = State(initialValue: toast)
+        do {
+            let config = try AppConfiguration(
+                info: Bundle.main.infoDictionary ?? [:],
+                arguments: arguments
+            )
+            let transport = URLSessionTransport(configuration: .default)
+            let client = LiveAPIClient(environment: config.environment, transport: transport)
+            let appModel = AppModel(
+                environment: config.environment,
+                client: client,
+                sockets: transport,
+                storage: DefaultsStorage(),
+                notify: { message in
+                    toast.show(message)
+                }
+            )
+            _model = State(initialValue: appModel)
+            configError = nil
+        } catch {
+            _model = State(initialValue: nil)
+            configError = (error as? APIError ?? .invalidAddress).message
+        }
+    }
+
+    var body: some View {
+        Group {
+            if let model {
+                RootView(model: model)
+                    .golfTheme(.golf)
+                    .golfSheetPresenter(sheetPresenter)
+                    .golfToastCenter(toastCenter)
+                    .modifier(ForceReduceMotion(active: reduceMotion))
+            } else {
+                ZStack {
+                    Backdrop(theme: .golf)
+                    Text(configError ?? APIError.invalidAddress.message)
+                        .font(Typography.seurat(size: Unit.rem(1.8)))
+                        .foregroundStyle(Theme.golf.onBg)
+                        .multilineTextAlignment(.center)
+                }
+                .golfTheme(.golf)
+            }
         }
     }
 }
