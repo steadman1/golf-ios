@@ -37,8 +37,8 @@ The field totals grew because the new captures cover more kinds of table. The `p
 
 | Milestone (DESIGN §17) | State | Where | What is left |
 |---|---|---|---|
-| M0 Foundations | Built; exit not met | `alex-qwen`, `agents/ios-port-zero` | CI has never passed; CPython spike not run on a physical device; 20 of the 24 shared-component sections in B §5 not built or tracked |
-| M1 Models and networking | Done on Windows | `alex-qwen` | A run on Apple platforms. Other routes come with the milestones that use them |
+| M0 Foundations | Built; exit not met | `alex-qwen`, `agents/ios-port-zero` | CPython spike not run on a physical device; 20 of the 24 shared-component sections in B §5 not built or tracked |
+| M1 Models and networking | Done | `alex-qwen` | The live-server tests on a Mac, and a session on a real iPhone. Other routes come with the milestones that use them |
 | M2 The table, drawn | Not started | – | All |
 | M3 The table, played | Move logic done, no UI | `alex-qwen` | Everything else |
 | M4 Home and solo play | Not started | – | All |
@@ -65,7 +65,7 @@ The field totals grew because the new captures cover more kinds of table. The `p
 
 ## 3. Fix these first
 
-1. **Nothing here has run on a Mac since the merge.** The combined package needs one build and test run on Apple platforms, plus SwiftLint, before it goes to `main`. CI would do it, but is blocked by item 2.
+1. **The merged package had not run on a Mac.** CI now builds it with Xcode 27.3 on every push to the pull request. The Swift tests, the ten gallery pictures and the Python engine's Solo game all pass there (§8). Still open: a real iPhone.
 
 2. **The pinned game version was not on GitHub, so CI could not start.** Fixed: `WEB_COMMIT` is now `4dd1b2b`. The bundled engine came from the old pin (`4b87c8f`), which is `4dd1b2b` plus the puzzle change later pushed as `4f8af7c`.
 
@@ -163,9 +163,9 @@ One package, one app, one trunk (`main`), short-lived branches, a pull request f
 | 3 | Make the core build and test on Windows | Alex | **Done.** The SwiftUI modules and `CGPath` code are left out there |
 | 4 | Retire old branches and worktrees | Alex | **Done** |
 | 5 | Push `tools/ios/` (the generators) to GolfBot | Spencer | Open. Until then nobody else can regenerate the assets |
-| 6 | Point `WEB_COMMIT` at a commit that exists, then fix whatever CI shows next | Spencer | Open. Later CI steps have never run on GitHub, so expect more failures |
-| 7 | Build and test the combined package on a Mac | Spencer | Open |
-| 8 | Merge `alex-qwen` into `main` by pull request | Both | After 6 and 7 |
+| 6 | Point `WEB_COMMIT` at a commit that exists, then fix whatever CI shows next | Alex | **Done.** The `macos-15` runner's Xcode was also too old; CI now uses `xcode-27` |
+| 7 | Build and test the combined package on a Mac | Alex | **Done** in CI. Nobody has run it on a device |
+| 8 | Merge `alex-qwen` into `main` by pull request | Both | Open: draft pull request #1 |
 | 9 | Move the pin to current GolfBot; bring DESIGN and the appendices up to date | Spencer | After 5 |
 
 ---
@@ -193,7 +193,7 @@ DESIGN's milestones stand, with four changes: a device checkpoint before the ful
 | 5 | `SessionStore`, `PresenceStore`, `TableStore` ([plan](../superpowers/plans/2026-12-24-session-presence-table-stores.md)) | **Done** |
 | 6 | Remaining routes, added with the milestone that uses them | Open |
 
-**Exit:** Swift plays a full Practice game against a real server over HTTP and WebSocket. Met on Windows; repeat on a Mac.
+**Exit:** Swift plays a full Practice game against a real server over HTTP and WebSocket. Met on Windows. The unit tests also pass on a Mac; the live game has not been repeated there.
 **Settled on Windows:** the socket is accepted with the session cookie, which the app writes itself (A §14.2). Apple's networking code is different, so confirm it at the checkpoint.
 
 ### Checkpoint: first real move on an iPhone
@@ -251,7 +251,7 @@ The other open questions are O1–O17 in DESIGN §3.2. None blocks M1.
 
 ## 8. What was checked
 
-All on Windows, Swift 6.4.4.
+On Windows, Swift 6.4.4:
 
 | Check | Result |
 |---|---|
@@ -263,4 +263,15 @@ All on Windows, Swift 6.4.4.
 
 The live tests found one fault: outside Apple's platforms, Foundation ignores GolfBot's lower-case `set-cookie` header and loses the session. The client now works around it there.
 
-**Not checked:** anything that needs a Mac. That includes building the merged package and app for iOS, SwiftLint, the `CGPath` tests and Spencer's UI, snapshot, simulator and spike results, which are taken from `PARITY.md`. The appendices were sampled, not re-read line by line.
+On GitHub's Mac, Xcode 27.3 ([run 51716211424](https://github.com/steadman1/golf-ios/actions/runs/51716211424)):
+
+| Check | Result |
+|---|---|
+| `swift-format` and SwiftLint, whole project | Clean |
+| All `GolfKit` tests, including the `CGPath` ones | Pass; the 5 live-server tests are skipped, as CI has no server |
+| Component gallery against its saved pictures, five themes at two sizes | Match |
+| App build for the iOS Simulator | Succeeds |
+| Bundled Python engine plays a Solo game on the simulator | Passes |
+| Both server addresses reach the build settings whole | Yes. Before the fix, `//` started a comment and cut them short |
+
+**Not checked:** anything on a real iPhone or iPad, the live-server tests on Apple's networking code, and whether the committed assets still match the web (the generators are missing, §3 item 3). The appendices were sampled, not re-read line by line.
