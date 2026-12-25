@@ -65,9 +65,9 @@ struct TagViews: View {
                 .padding(side == .theirs ? .bottom : .top, framePad)
             }
             .frame(width: place.size.width, height: place.size.height)
-            .position(place.center)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Rules, \(count)")
+            .position(place.center)
         }
     }
 
@@ -144,9 +144,9 @@ struct TagViews: View {
                 }
             }
             .frame(width: place.size.width, height: place.size.height)
-            .position(place.center)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("\(name), \(scoreText) points")
+            .position(place.center)
         }
     }
 
@@ -164,8 +164,8 @@ struct TagViews: View {
             let centerY = colTop + offset
 
             StickerButton(iconBtn: "gear", label: "Table menu", iconSize: 44, action: onOpenMenu)
-                .position(x: sideCol.center.x, y: centerY)
                 .accessibilityIdentifier("table.menu")
+                .position(x: sideCol.center.x, y: centerY)
         }
     }
 

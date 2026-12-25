@@ -26,11 +26,11 @@ struct PromptView: View {
                         .fill(seatPalette.c)
                 )
                 .frame(maxWidth: Unit.rem(38.0, unit: unit))
+                .accessibilityIdentifier("prompt")
+                .accessibilityLabel(prompt.text)
                 .position(place.center)
                 .zIndex(place.z)
                 .allowsHitTesting(false)
-                .accessibilityIdentifier("prompt")
-                .accessibilityLabel(prompt.text)
         }
     }
 }

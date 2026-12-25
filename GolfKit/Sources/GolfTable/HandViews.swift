@@ -38,8 +38,6 @@ struct HandView: View {
                     targetLabel: destination?.label
                 )
                 .frame(width: place.size.width, height: place.size.height)
-                .rotationEffect(.degrees(place.rotation))
-                .position(place.center)
                 .contentShape(Rectangle())
                 .onTapGesture { onTap(spot) }
                 .accessibilityElement(children: .ignore)
@@ -53,6 +51,8 @@ struct HandView: View {
                         onDirectMove: onDirectMove
                     )
                 )
+                .rotationEffect(.degrees(place.rotation))
+                .position(place.center)
             }
         }
     }

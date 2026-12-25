@@ -24,8 +24,7 @@ struct Player {
         let lowerPrompt = promptText.lowercased()
 
         if lowerPrompt.contains("flip"), let card = firstFaceDownMine() {
-            card.tap()
-            card.tap()
+            card.doubleTap()
             return true
         }
 

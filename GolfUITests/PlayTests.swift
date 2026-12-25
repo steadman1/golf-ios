@@ -71,12 +71,10 @@ final class PlayTests: XCTestCase {
         let card1 = app.buttons["card.mine.1"]
         XCTAssertTrue(card0.waitForExistence(timeout: 15))
 
-        card0.tap()
-        card0.tap()
+        card0.doubleTap()
         XCTAssertTrue(waitUntilFaceUp(card0, timeout: 10))
 
-        card1.tap()
-        card1.tap()
+        card1.doubleTap()
         XCTAssertTrue(waitUntilFaceUp(card1, timeout: 10))
 
         app.terminate()

@@ -71,9 +71,6 @@ struct PileViews: View {
                 targetLabel: destination?.label
             )
             .frame(width: place.size.width, height: place.size.height)
-            .rotationEffect(.degrees(place.rotation))
-            .position(place.center)
-            .zIndex(place.z)
             .contentShape(Rectangle())
             .onTapGesture { onTap(tapSpot) }
             .accessibilityElement(children: .ignore)
@@ -87,6 +84,9 @@ struct PileViews: View {
                     onDirectMove: onDirectMove
                 )
             )
+            .rotationEffect(.degrees(place.rotation))
+            .position(place.center)
+            .zIndex(place.z)
         }
     }
 
@@ -103,9 +103,6 @@ struct PileViews: View {
                 targetLabel: destination?.label
             )
             .frame(width: place.size.width, height: place.size.height)
-            .rotationEffect(.degrees(place.rotation))
-            .position(place.center)
-            .zIndex(place.z)
             .contentShape(Rectangle())
             .onTapGesture { onTap(.held) }
             .accessibilityElement(children: .ignore)
@@ -119,6 +116,9 @@ struct PileViews: View {
                     onDirectMove: onDirectMove
                 )
             )
+            .rotationEffect(.degrees(place.rotation))
+            .position(place.center)
+            .zIndex(place.z)
         }
     }
 
@@ -149,9 +149,6 @@ struct PileViews: View {
                 }
             }
             .frame(width: place.size.width, height: place.size.height)
-            .rotationEffect(.degrees(place.rotation))
-            .position(place.center)
-            .zIndex(place.z)
             .contentShape(Rectangle())
             .onTapGesture {
                 if game.discard != nil || destination != nil {
@@ -169,6 +166,9 @@ struct PileViews: View {
                     onDirectMove: onDirectMove
                 )
             )
+            .rotationEffect(.degrees(place.rotation))
+            .position(place.center)
+            .zIndex(place.z)
         }
     }
 }

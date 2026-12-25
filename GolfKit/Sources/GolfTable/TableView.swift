@@ -207,6 +207,8 @@ public struct TableBoardView: View {
                 Backdrop(theme: theme)
                 if let game = table.game {
                     boardContent(game: game, layout: layout)
+                } else {
+                    waitingView(unit: layout.unit)
                 }
                 if requiresUpdate {
                     updateOverlay(unit: layout.unit)
@@ -289,6 +291,32 @@ public struct TableBoardView: View {
                 )
             }
         }
+    }
+
+    private func waitingView(unit: Double) -> some View {
+        let panelPalette = Palette.fw(in: theme)
+        let title = table.info.name.isEmpty ? "Golf" : table.info.name
+        let detail = table.message.isEmpty ? "Waiting for players…" : table.message
+        return VStack(spacing: Unit.rem(1.0, unit: unit)) {
+            Text(title)
+                .font(Typography.seurat(size: Unit.rem(2.2, unit: unit)))
+                .foregroundStyle(panelPalette.ct)
+            Text(detail)
+                .font(Typography.seurat(size: Unit.rem(1.5, unit: unit)))
+                .foregroundStyle(panelPalette.ct)
+                .multilineTextAlignment(.center)
+        }
+        .padding(Unit.rem(1.8, unit: unit))
+        .frame(maxWidth: Unit.rem(34.0, unit: unit))
+        .background(
+            RoundedRectangle(cornerRadius: Unit.rem(2.4, unit: unit))
+                .fill(panelPalette.c2)
+                .overlay(
+                    RoundedRectangle(cornerRadius: Unit.rem(2.4, unit: unit))
+                        .stroke(panelPalette.c, lineWidth: Unit.rem(0.4, unit: unit))
+                )
+        )
+        .padding(.horizontal, Unit.rem(1.6, unit: unit))
     }
 
     private func updateOverlay(unit: Double) -> some View {
