@@ -67,9 +67,7 @@ The field totals grew because the new captures cover more kinds of table. The `p
 
 1. **Nothing here has run on a Mac since the merge.** The combined package needs one build and test run on Apple platforms, plus SwiftLint, before it goes to `main`. CI would do it, but is blocked by item 2.
 
-2. **The pinned game version does not exist on GitHub.** `WEB_COMMIT` is `4b87c8f`, which is in no GolfBot branch. The only CI run failed at that checkout, before any test ran.
-   - It is recoverable. The bundled engine is exactly `4dd1b2b` plus the change later pushed as `4f8af7c`, line for line, so it looks like a local commit that was rebased before pushing.
-   - It also means both lines target effectively the same game version: Alex's pin is `4dd1b2b`.
+2. **The pinned game version was not on GitHub, so CI could not start.** Fixed: `WEB_COMMIT` is now `4dd1b2b`. The bundled engine came from the old pin (`4b87c8f`), which is `4dd1b2b` plus the puzzle change later pushed as `4f8af7c`.
 
 3. **The generator tools are not on GitHub.** `tools/ios/` (icons, assets, fixtures, engine bundle) is in no GolfBot branch. Until Spencer pushes it, nobody else can regenerate or move the pin, and CI skips the parity check with only a notice.
 

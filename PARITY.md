@@ -4,8 +4,10 @@ The parity ledger for the iOS port (DESIGN §2.3; owner decisions D16/O16 —
 it lives at the root of the app's repository and is kept current: every
 milestone ends on an updated `PARITY.md`, §14.19). Fixtures, reference shots
 and the engine bundle are generated from GolfBot at the commit pinned in
-`WEB_COMMIT` (currently `4b87c8f3a74876b534863e534a609a321012e80f`, patch
-1.7.0). A feature is not done until its checklist rows are `verified`.
+`WEB_COMMIT` (currently `4dd1b2b15bb8ab00a4258a640cb234998fb423c0`, patch
+1.7.0). Until 24 December 2026 it was `4b87c8f`, a local commit that never
+reached GitHub; the outputs below were made from that one. It is `4dd1b2b` plus
+the puzzle change later pushed as `4f8af7c`. A feature is not done until its checklist rows are `verified`.
 
 ## Engine bundle pin (M0 CPython spike)
 
