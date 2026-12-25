@@ -21,7 +21,11 @@ concurrency:
 jobs:
   build:
     name: Lint, test, build
-    runs-on: macos-15
+    # The project is built with Xcode 27.3 (PARITY.md). The macos-15 image
+    # defaults to 16.4, whose swift-format cannot read .swift-format.
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - name: Check out golf-ios
         uses: actions/checkout@v4
@@ -93,7 +97,10 @@ jobs:
       - name: Lint — swift-format
         run: xcrun swift-format lint --configuration .swift-format -r Golf GolfKit
 
+      # From here on each check runs even if an earlier one failed, so one run
+      # reports every problem. The job still fails if any of them does.
       - name: Lint — SwiftLint
+        if: ${{ !cancelled() }}
         run: |
           if ! command -v swiftlint >/dev/null 2>&1; then
             brew install swiftlint
@@ -101,9 +108,11 @@ jobs:
           swiftlint --config .swiftlint.yml
 
       - name: Test — swift test (GolfKit)
+        if: ${{ !cancelled() }}
         run: swift test --package-path GolfKit
 
       - name: Test — xcodebuild test (snapshot tests, iOS Simulator)
+        if: ${{ !cancelled() }}
         # DESIGN §16.2 step 4, M0 scope: the snapshot tests run on an iPhone
         # simulator (the full step — iPhone AND iPad, store/engine/UI smoke —
         # comes with M1's contract tests). The device is whichever iPhone the
@@ -131,6 +140,7 @@ jobs:
             -destination "platform=iOS Simulator,id=$UDID"
 
       - name: Build — Golf (iOS Simulator)
+        if: ${{ !cancelled() }}
         run: |
           xcodebuild build \
             -project Golf.xcodeproj \
@@ -146,9 +156,11 @@ jobs:
       # scheme is untouched — the spike gates nothing in the app, but it must
       # keep running: the embedded interpreter is the risk D13 rests on.
       - name: Fetch the Python XCFramework (M0 CPython spike)
+        if: ${{ !cancelled() }}
         run: bash tools/ios/fetch_python.sh
 
       - name: Test — PythonSpike (iOS Simulator)
+        if: ${{ !cancelled() }}
         # The spike's smoke tests and the offline-table transcript
         # (PythonSpikeTests/) run hosted by PythonSpike.app on the simulator —
         # the plan's Task 3 witness that the bundle imports and a real Solo game
