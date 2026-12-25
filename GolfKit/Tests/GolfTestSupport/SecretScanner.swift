@@ -1,12 +1,13 @@
 import Foundation
 
-/// Scans raw fixture JSON for credentials, private identifiers and hidden-card
-/// leaks. Used by ModelsTests to guard the reference file: the fixture must
-/// never carry secrets, and a hidden slot must never expose a card identity.
-enum SecretScanner {
-    struct Findings: Equatable {
-        var secretKeyPaths: [String] = []
-        var hiddenCardLeaks: [String] = []
+/// Looks through captured JSON for anything that must never be committed: credentials,
+/// private identifiers, and the face of a card the viewer could not see.
+public enum SecretScanner {
+    public struct Findings: Equatable {
+        public var secretKeyPaths: [String] = []
+        public var hiddenCardLeaks: [String] = []
+
+        public init() {}
     }
 
     /// Key fragments that mark a credential or private identifier. Matched
@@ -17,7 +18,7 @@ enum SecretScanner {
         "session_id", "sessionid", "csrf", "account_id", "accountid",
     ]
 
-    static func scan(_ root: Any) -> Findings {
+    public static func scan(_ root: Any) -> Findings {
         var findings = Findings()
         walk(root, path: "$", into: &findings)
         findings.secretKeyPaths.sort()
@@ -34,7 +35,8 @@ enum SecretScanner {
                     findings.secretKeyPaths.append(childPath)
                 }
                 if key == "visible", (child as? Bool) == false,
-                   let card = dict["card"], !(card is NSNull) {
+                    let card = dict["card"], !(card is NSNull)
+                {
                     findings.hiddenCardLeaks.append("\(path).card")
                 }
                 walk(child, path: childPath, into: &findings)

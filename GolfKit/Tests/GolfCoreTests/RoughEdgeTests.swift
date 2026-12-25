@@ -1,7 +1,10 @@
-import CoreGraphics
 import Foundation
 import GolfCore
 import Testing
+
+#if canImport(CoreGraphics)
+    import CoreGraphics
+#endif
 
 /// M0 Task 5: `RoughEdge` — the stickers' rough paper edge (B §4.4), an exact
 /// port of the web's `roughPath` (ui.js:97-181), its noise (ui.js:76-95) and
@@ -78,60 +81,62 @@ import Testing
 
 // MARK: - roughContours: the same numbers, rendering-ready
 
-/// `roughContours` is `roughPath` without the string round-trip: its bounding
-/// box matches the min/max extent of the points parsed from the roughPath
-/// string within 0.05 — the string's own rounding to 0.1 (ui.js:149, 172-174) is
-/// the only difference between the two.
-@Test func testRoughContoursAgreeWithRoughPath() throws {
-    let icons = try loadIconsJSON()
-    // A representative spread: single- and multi-layer icons, small and large
-    // sizes, circles and glyphs (the plan's Task 5 list).
-    let cases: [(name: String, size: Int)] = [
-        ("gear", 44),
-        ("xmark.circle.fill", 44),
-        ("play.fill", 30),
-        ("chevron.right", 20),
-        ("4.circle.fill", 12),
-        ("flag.2.crossed.fill", 64),
-    ]
+#if canImport(CoreGraphics)
+    /// `roughContours` is `roughPath` without the string round-trip: its bounding
+    /// box matches the min/max extent of the points parsed from the roughPath
+    /// string within 0.05 — the string's own rounding to 0.1 (ui.js:149, 172-174) is
+    /// the only difference between the two.
+    @Test func testRoughContoursAgreeWithRoughPath() throws {
+        let icons = try loadIconsJSON()
+        // A representative spread: single- and multi-layer icons, small and large
+        // sizes, circles and glyphs (the plan's Task 5 list).
+        let cases: [(name: String, size: Int)] = [
+            ("gear", 44),
+            ("xmark.circle.fill", 44),
+            ("play.fill", 30),
+            ("chevron.right", 20),
+            ("4.circle.fill", 12),
+            ("flag.2.crossed.fill", 64),
+        ]
 
-    for testCase in cases {
-        guard let icon = icons[testCase.name] else {
-            Issue.record("icons.json is missing \(testCase.name)")
-            continue
-        }
-        let perPx = roughPerPixel(for: testCase.size)
-        for (index, rawLayer) in icon.layers.enumerated() {
-            let pathString = RoughEdge.roughPath(rawLayer.path, perPx: perPx)
-            let contours = RoughEdge.roughContours(rawLayer.path, perPx: perPx)
-            #expect(
-                !contours.isEmpty,
-                "\(testCase.name)@\(testCase.size) layer \(index): roughContours is empty"
-            )
-            guard let extents = pointExtents(of: pathString) else {
-                Issue.record("\(testCase.name)@\(testCase.size): roughPath did not parse")
+        for testCase in cases {
+            guard let icon = icons[testCase.name] else {
+                Issue.record("icons.json is missing \(testCase.name)")
                 continue
             }
-            let box = contours.boundingBoxOfPath
-            #expect(
-                abs(box.minX - extents.minimum.x) <= 0.05,
-                "\(testCase.name)@\(testCase.size) layer \(index): minX"
-            )
-            #expect(
-                abs(box.maxX - extents.maximum.x) <= 0.05,
-                "\(testCase.name)@\(testCase.size) layer \(index): maxX"
-            )
-            #expect(
-                abs(box.minY - extents.minimum.y) <= 0.05,
-                "\(testCase.name)@\(testCase.size) layer \(index): minY"
-            )
-            #expect(
-                abs(box.maxY - extents.maximum.y) <= 0.05,
-                "\(testCase.name)@\(testCase.size) layer \(index): maxY"
-            )
+            let perPx = roughPerPixel(for: testCase.size)
+            for (index, rawLayer) in icon.layers.enumerated() {
+                let pathString = RoughEdge.roughPath(rawLayer.path, perPx: perPx)
+                let contours = RoughEdge.roughContours(rawLayer.path, perPx: perPx)
+                #expect(
+                    !contours.isEmpty,
+                    "\(testCase.name)@\(testCase.size) layer \(index): roughContours is empty"
+                )
+                guard let extents = pointExtents(of: pathString) else {
+                    Issue.record("\(testCase.name)@\(testCase.size): roughPath did not parse")
+                    continue
+                }
+                let box = contours.boundingBoxOfPath
+                #expect(
+                    abs(box.minX - extents.minimum.x) <= 0.05,
+                    "\(testCase.name)@\(testCase.size) layer \(index): minX"
+                )
+                #expect(
+                    abs(box.maxX - extents.maximum.x) <= 0.05,
+                    "\(testCase.name)@\(testCase.size) layer \(index): maxX"
+                )
+                #expect(
+                    abs(box.minY - extents.minimum.y) <= 0.05,
+                    "\(testCase.name)@\(testCase.size) layer \(index): minY"
+                )
+                #expect(
+                    abs(box.maxY - extents.maximum.y) <= 0.05,
+                    "\(testCase.name)@\(testCase.size) layer \(index): maxY"
+                )
+            }
         }
     }
-}
+#endif
 
 // MARK: - Unknown commands
 

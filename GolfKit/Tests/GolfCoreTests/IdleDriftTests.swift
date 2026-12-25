@@ -1,7 +1,10 @@
-import CoreGraphics
 import Foundation
 import GolfCore
 import Testing
+
+#if canImport(CoreGraphics)
+    import CoreGraphics
+#endif
 
 /// M0 Task 6: `IdleDrift` — the per-sticker idle drift (B §4.7), an exact
 /// port of the web's `idleStyle` generator (ui.js:33-51): FNV-1a over

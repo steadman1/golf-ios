@@ -1,4 +1,8 @@
-import CoreGraphics
+import Foundation
+
+#if canImport(CoreGraphics)
+    import CoreGraphics
+#endif
 
 /// The web's press rule, ported once (DESIGN §8.6; ui.js:497-555; E §4.2):
 /// a control activates only when the press began and ended on it and

@@ -1,5 +1,8 @@
-import CoreGraphics
 import Foundation
+
+#if canImport(CoreGraphics)
+    import CoreGraphics
+#endif
 
 /// The stickers' rough paper edge (B §4.4): every sticker's outline wanders a
 /// little, like torn paper, by the same amount on screen whatever its size.
@@ -83,36 +86,38 @@ public enum RoughEdge: Sendable {
         return contours.map(formatContour).joined()
     }
 
-    /// The same roughening as `roughPath`, rendering-ready: identical
-    /// contours as a `CGPath`, with no string round-trip. Contours that walk
-    /// to fewer than three points are dropped, exactly as `roughPath` drops
-    /// them (ui.js:165); a path with an unknown command has no rough contours
-    /// and yields an empty path (`roughPath` returns its input unchanged —
-    /// callers drawing such a path smooth parse it with `IconPath` instead,
-    /// M0 Task 9).
-    ///
-    /// - Parameters:
-    ///   - pathData: the smooth path data.
-    ///   - perPx: path units in one screen pixel.
-    /// - Returns: the roughened contours, one closed subpath per contour.
-    public static func roughContours(_ pathData: String, perPx: Double) -> CGPath {
-        let contourPath = CGMutablePath()
-        guard let contours = roughenedContours(pathData, perPx: perPx) else {
+    #if canImport(CoreGraphics)
+        /// The same roughening as `roughPath`, rendering-ready: identical
+        /// contours as a `CGPath`, with no string round-trip. Contours that walk
+        /// to fewer than three points are dropped, exactly as `roughPath` drops
+        /// them (ui.js:165); a path with an unknown command has no rough contours
+        /// and yields an empty path (`roughPath` returns its input unchanged —
+        /// callers drawing such a path smooth parse it with `IconPath` instead,
+        /// M0 Task 9).
+        ///
+        /// - Parameters:
+        ///   - pathData: the smooth path data.
+        ///   - perPx: path units in one screen pixel.
+        /// - Returns: the roughened contours, one closed subpath per contour.
+        public static func roughContours(_ pathData: String, perPx: Double) -> CGPath {
+            let contourPath = CGMutablePath()
+            guard let contours = roughenedContours(pathData, perPx: perPx) else {
+                return contourPath
+            }
+            for contour in contours {
+                contourPath.move(to: contour[0])
+                for point in contour.dropFirst() {
+                    contourPath.addLine(to: point)
+                }
+                contourPath.closeSubpath()
+            }
+            // CGMutablePath is a CGPath (upcast); the object is built here and
+            // never mutated afterwards, and the contract type is the immutable
+            // CGPath. copy() would need an optional unwrap for an allocation
+            // failure that cannot happen on a path this small (§14.2 bans them).
             return contourPath
         }
-        for contour in contours {
-            contourPath.move(to: contour[0])
-            for point in contour.dropFirst() {
-                contourPath.addLine(to: point)
-            }
-            contourPath.closeSubpath()
-        }
-        // CGMutablePath is a CGPath (upcast); the object is built here and
-        // never mutated afterwards, and the contract type is the immutable
-        // CGPath. copy() would need an optional unwrap for an allocation
-        // failure that cannot happen on a path this small (§14.2 bans them).
-        return contourPath
-    }
+    #endif
 
     /// The rough-cut ladder for sticker text (ui.js:187-198): the cut made
     /// for the size nearest this one on screen, **by ratio** — a 34 px title

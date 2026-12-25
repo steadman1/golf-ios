@@ -7,7 +7,9 @@ import PackageDescription
 //   GolfFeatures → GolfTable → GolfDesign → GolfAPI → GolfCore
 //   GolfEngine → GolfAPI
 //
-// GolfCore and GolfAPI compile for macOS so `swift test` runs anywhere;
+// GolfCore and GolfAPI need no Apple framework, so they also build and test on
+// Windows and Linux. The other targets are left out there.
+//
 // GolfEngine is the iOS/simulator-only exception once the CPython shim
 // lands (M0 spike; GolfEngine proper is M7).
 let scaffoldSettings: [SwiftSetting] = [
@@ -16,24 +18,51 @@ let scaffoldSettings: [SwiftSetting] = [
     .enableUpcomingFeature("StrictConcurrency"),
 ]
 
-let package = Package(
-    name: "GolfKit",
-    platforms: [.iOS(.v18), .macOS(.v15)],
-    products: [
-        .library(name: "GolfCore", targets: ["GolfCore"]),
-        .library(name: "GolfAPI", targets: ["GolfAPI"]),
-        .library(name: "GolfEngine", targets: ["GolfEngine"]),
-        .library(name: "GolfDesign", targets: ["GolfDesign"]),
-        .library(name: "GolfTable", targets: ["GolfTable"]),
-        .library(name: "GolfFeatures", targets: ["GolfFeatures"]),
-    ],
-    targets: [
-        .target(name: "GolfCore", swiftSettings: scaffoldSettings),
-        .target(
-            name: "GolfAPI",
-            dependencies: ["GolfCore"],
-            swiftSettings: scaffoldSettings
-        ),
+#if os(Windows) || os(Linux)
+    // These draw with CGPath, which only Apple platforms have.
+    let applePaths = ["Logic/IconPath.swift", "Logic/RoughEdgeGlyph.swift"]
+    let applePathTests = ["IconPathTests.swift", "RoughGlyphTests.swift"]
+#else
+    let applePaths: [String] = []
+    let applePathTests: [String] = []
+#endif
+
+let portableTargets: [Target] = [
+    .target(name: "GolfCore", exclude: applePaths, swiftSettings: scaffoldSettings),
+    .target(
+        name: "GolfAPI",
+        dependencies: ["GolfCore"],
+        swiftSettings: scaffoldSettings
+    ),
+    // Captured server answers, and the fakes both test targets share.
+    .target(
+        name: "GolfTestSupport",
+        path: "Tests/GolfTestSupport",
+        swiftSettings: scaffoldSettings
+    ),
+    .testTarget(
+        name: "GolfCoreTests",
+        dependencies: ["GolfCore", "GolfTestSupport"],
+        exclude: applePathTests,
+        swiftSettings: scaffoldSettings
+    ),
+    .testTarget(
+        name: "GolfAPITests",
+        dependencies: ["GolfAPI", "GolfTestSupport"],
+        swiftSettings: scaffoldSettings
+    ),
+]
+
+let portableProducts: [Product] = [
+    .library(name: "GolfCore", targets: ["GolfCore"]),
+    .library(name: "GolfAPI", targets: ["GolfAPI"]),
+]
+
+#if os(Windows) || os(Linux)
+    let appleTargets: [Target] = []
+    let appleProducts: [Product] = []
+#else
+    let appleTargets: [Target] = [
         .target(
             name: "GolfEngine",
             dependencies: ["GolfAPI"],
@@ -71,11 +100,6 @@ let package = Package(
             swiftSettings: scaffoldSettings
         ),
         .testTarget(
-            name: "GolfCoreTests",
-            dependencies: ["GolfCore"],
-            swiftSettings: scaffoldSettings
-        ),
-        .testTarget(
             name: "GolfEngineTests",
             dependencies: ["GolfEngine"],
             swiftSettings: scaffoldSettings
@@ -86,4 +110,17 @@ let package = Package(
             swiftSettings: scaffoldSettings
         ),
     ]
+    let appleProducts: [Product] = [
+        .library(name: "GolfEngine", targets: ["GolfEngine"]),
+        .library(name: "GolfDesign", targets: ["GolfDesign"]),
+        .library(name: "GolfTable", targets: ["GolfTable"]),
+        .library(name: "GolfFeatures", targets: ["GolfFeatures"]),
+    ]
+#endif
+
+let package = Package(
+    name: "GolfKit",
+    platforms: [.iOS(.v18), .macOS(.v15)],
+    products: portableProducts + appleProducts,
+    targets: portableTargets + appleTargets
 )

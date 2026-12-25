@@ -1,4 +1,8 @@
-import CoreGraphics
+import Foundation
+
+#if canImport(CoreGraphics)
+    import CoreGraphics
+#endif
 
 /// The scaling unit `--u`, ported from the web's three CSS definitions
 /// (B §1.1, DESIGN §8.1): "CSS px per Figma px". One rem is ten units

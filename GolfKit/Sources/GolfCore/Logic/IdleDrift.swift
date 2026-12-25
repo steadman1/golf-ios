@@ -1,5 +1,8 @@
-import CoreGraphics
 import Foundation
+
+#if canImport(CoreGraphics)
+    import CoreGraphics
+#endif
 
 /// A sticker's idle drift (B §4.7): the per-sticker sway that keeps every
 /// sticker moving on its own slightly different loop, so nothing moves in

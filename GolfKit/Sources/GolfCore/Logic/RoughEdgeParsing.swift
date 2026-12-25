@@ -1,4 +1,8 @@
-import CoreGraphics
+import Foundation
+
+#if canImport(CoreGraphics)
+    import CoreGraphics
+#endif
 
 /// `roughPath`'s parse half (ui.js:103-147): the token stream into dense
 /// contours — cubics flattened at 24 pieces, contours kept at more than one

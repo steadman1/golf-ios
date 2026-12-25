@@ -1,6 +1,10 @@
-import CoreGraphics
+import Foundation
 import GolfCore
 import Testing
+
+#if canImport(CoreGraphics)
+    import CoreGraphics
+#endif
 
 // M0 Task 13 contract: `PressRule` — the web's press rule, ported once
 // (DESIGN §8.6; ui.js:497-555; E §4.2): a control activates only when the
