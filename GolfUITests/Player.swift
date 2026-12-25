@@ -29,10 +29,16 @@ struct Player {
         }
 
         if app.buttons["held"].exists {
+            if lowerPrompt.contains("flipped"), app.buttons["action.discard"].exists {
+                app.buttons["action.discard"].tap()
+                return true
+            }
             if let card = firstFaceDownMine() {
                 app.buttons["held"].tap()
                 card.tap()
-                return true
+                if !app.buttons["held"].exists {
+                    return true
+                }
             }
             if app.buttons["action.discard"].exists {
                 app.buttons["action.discard"].tap()
@@ -53,11 +59,14 @@ struct Player {
             return true
         }
 
-        if isAbilityOrTradePrompt(lowerPrompt) {
-            return playSpecialPrompt(startingPrompt: promptText)
+        if isSinglePickPrompt(lowerPrompt) {
+            return playSinglePick(startingPrompt: promptText, faceDownOnly: lowerPrompt.contains("peek"))
+        }
+        if isPairPrompt(lowerPrompt) {
+            return playPairSwap(startingPrompt: promptText)
         }
 
-        waitForChange(from: promptText, timeout: 20)
+        waitForChange(from: promptText, timeout: 15)
         return true
     }
 
@@ -76,24 +85,42 @@ struct Player {
         return nil
     }
 
-    private func isAbilityOrTradePrompt(_ lower: String) -> Bool {
-        lower.contains("bonus") || lower.contains("trade") || lower.contains("socialism")
-            || lower.contains("peek") || lower.contains("lock") || lower.contains("burn")
+    private func isSinglePickPrompt(_ lower: String) -> Bool {
+        lower.contains("peek") || lower.contains("lock") || lower.contains("burn")
     }
 
-    private func playSpecialPrompt(startingPrompt: String) -> Bool {
+    private func isPairPrompt(_ lower: String) -> Bool {
+        lower.contains("bonus") || lower.contains("trade") || lower.contains("socialism")
+    }
+
+    private func playSinglePick(startingPrompt: String, faceDownOnly: Bool) -> Bool {
+        let prefixes = ["card.mine.", "card.theirs."]
+        for prefix in prefixes {
+            for index in 0..<6 {
+                let card = app.buttons["\(prefix)\(index)"]
+                guard card.exists else { continue }
+                if faceDownOnly, !card.label.contains("face-down") { continue }
+                card.tap()
+                if promptChangedOrFinished(from: startingPrompt) {
+                    return true
+                }
+            }
+        }
+        return true
+    }
+
+    private func playPairSwap(startingPrompt: String) -> Bool {
+        var attempts = 0
         for index in 0..<6 {
             let mine = app.buttons["card.mine.\(index)"]
             guard mine.exists else { continue }
-            mine.tap()
-            if promptChangedOrFinished(from: startingPrompt) {
-                return true
-            }
             for oppIndex in 0..<6 {
                 let theirs = app.buttons["card.theirs.\(oppIndex)"]
                 guard theirs.exists else { continue }
+                mine.tap()
                 theirs.tap()
-                if promptChangedOrFinished(from: startingPrompt) {
+                attempts += 1
+                if promptChangedOrFinished(from: startingPrompt) || attempts >= 12 {
                     return true
                 }
             }

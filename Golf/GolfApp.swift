@@ -23,6 +23,8 @@ struct GolfApp: App {
         WindowGroup {
             if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-gallery") }) {
                 GalleryRootView()
+            } else if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
+                Color.clear
             } else {
                 LiveAppRootView()
             }

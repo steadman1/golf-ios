@@ -147,6 +147,7 @@ jobs:
   app:
     name: App build and snapshots
     runs-on: xcode-27
+    timeout-minutes: 25
     steps:
       - name: Check out golf-ios
         uses: actions/checkout@v4
@@ -230,6 +231,7 @@ jobs:
   simulator-play:
     name: Plays in the simulator
     runs-on: xcode-27
+    timeout-minutes: 25
     steps:
       - name: Check out golf-ios
         uses: actions/checkout@v4
@@ -258,6 +260,8 @@ jobs:
             -project Golf.xcodeproj \
             -scheme GolfUITests \
             -destination "platform=iOS Simulator,id=$UDID" \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 180 \
             -resultBundlePath /tmp/PlayTests.xcresult
 
       - name: Collect screenshots and server log
