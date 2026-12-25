@@ -16,4 +16,15 @@ public enum APIError: Error, Equatable, Sendable {
     public var isConflict: Bool {
         if case .http(status: 409, _) = self { true } else { false }
     }
+
+    /// What to tell the player. Every failure has something. web: offline.js:36-40
+    public var message: String {
+        switch self {
+        case .http(_, let detail): detail
+        case .unreachable(.notConnectedToInternet): "You're offline."
+        case .unreachable: "Can't reach Golf. Check your connection."
+        case .unreadable, .redirected, .invalidAddress:
+            "The server could not complete the request."
+        }
+    }
 }

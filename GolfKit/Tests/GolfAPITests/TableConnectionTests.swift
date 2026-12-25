@@ -31,11 +31,11 @@ import Testing
 
         mutating func socket() async throws -> FakeSocket { try #require(await sockets.next()) }
         mutating func event() async -> TableConnection.Event? { await events.next() }
-        mutating func snapshot() async throws -> (version: Int, source: SnapshotSource) {
-            guard case .snapshot(let table, let source) = await events.next() else {
+        mutating func snapshot() async throws -> TableSnapshot {
+            guard case .snapshot(let table) = await events.next() else {
                 throw ReferenceError.notFound("a snapshot")
             }
-            return (table.version, source)
+            return table
         }
 
         /// A first frame, which is what makes a connection live.
@@ -65,7 +65,7 @@ import Testing
         for version in 2...50 { socket.deliver(try Self.frame(version: version)) }
         for version in 2...50 {
             let next = try await visit.snapshot()
-            #expect(next.version == version && next.source == .socket)
+            #expect(next.version == version)
         }
         await visit.connection.close()
     }
@@ -107,7 +107,7 @@ import Testing
         await transport.script(.status(200, try Self.frame(version: 7)))
         socket.deliver(Data(frame.utf8))
         let next = try await visit.snapshot()
-        #expect(next.version == 7 && next.source == .http)
+        #expect(next.version == 7)
         #expect(await transport.log == ["GET api/lobbies/solo-demo/state"])
         await visit.connection.close()
     }

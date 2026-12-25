@@ -150,6 +150,19 @@ private let ada = Identity(username: "Ada", avatar: "cat")
         ) { try await client.send(.state("t1")) }
     }
 
+    /// Nothing the player asked for may fail without a word. web: offline.js:36-40
+    @Test(arguments: [
+        (APIError.http(status: 409, detail: "This table is full."), "This table is full."),
+        (.unreachable(.notConnectedToInternet), "You're offline."),
+        (.unreachable(.timedOut), "Can't reach Golf. Check your connection."),
+        (.unreadable, "The server could not complete the request."),
+        (.redirected, "The server could not complete the request."),
+        (.invalidAddress, "The server could not complete the request."),
+    ])
+    func everyFailureHasWordsForThePlayer(error: APIError, words: String) {
+        #expect(error.message == words)
+    }
+
     @Test func aRedirectIsNotFollowed() async throws {
         await transport.script(.status(302))
         let client = try client()

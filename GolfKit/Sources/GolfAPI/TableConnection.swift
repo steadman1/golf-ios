@@ -36,7 +36,7 @@ public enum ConnectionState: Hashable, Sendable {
 public actor TableConnection {
     public enum Event: Equatable, Sendable {
         case state(ConnectionState)
-        case snapshot(TableSnapshot, SnapshotSource)
+        case snapshot(TableSnapshot)
     }
 
     /// web: app.js:3548
@@ -144,7 +144,7 @@ public actor TableConnection {
             if let table = read(frame) {
                 hasReceived = true
                 move(to: .live)
-                output.yield(.snapshot(table, .socket))
+                output.yield(.snapshot(table))
                 if isForgotten(table) { break }
             } else {
                 await readAgain(token: token)
@@ -167,7 +167,7 @@ public actor TableConnection {
         do {
             let table = try await client.send(.state(tableID))
             guard isCurrent(token) else { return }
-            output.yield(.snapshot(table, .http))
+            output.yield(.snapshot(table))
         } catch APIError.unreadable {
             guard isCurrent(token) else { return }
             move(to: .updateRequired)

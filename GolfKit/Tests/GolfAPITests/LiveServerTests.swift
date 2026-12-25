@@ -62,17 +62,17 @@ struct LiveServerTests {
         let sender = MoveSender(client: device.client)
         var (store, seen, wentLive) = (RoomStore(initial: first), [first], false)
         for await event in connection.events {
-            guard case .snapshot(let table, let source) = event else {
+            guard case .snapshot(let table) = event else {
                 if event == .state(.live) { wentLive = true }
                 continue
             }
-            guard store.accept(table, from: source) else { continue }
+            guard store.accept(table) else { continue }
             seen.append(store.current)
             if store.current.status != .playing { break }
             // One answer can leave this player to move again, with no frame to say so.
             while let move = anyMove(at: store.current) {
                 let answer = try await sender.send(move, at: store.current) { _ in }
-                store.accept(answer, from: .http)
+                store.accept(answer)
                 seen.append(store.current)
             }
             if store.current.status != .playing { break }
@@ -122,7 +122,7 @@ struct LiveServerTests {
         let joined = try await guest.open(opened.id)
         var dealt: TableSnapshot?
         for await event in hosting.events {
-            guard case .snapshot(let table, _) = event, table.connected == [true, true] else {
+            guard case .snapshot(let table) = event, table.connected == [true, true] else {
                 continue
             }
             dealt = table
