@@ -267,16 +267,19 @@ jobs:
           sys.stdout.flush()
           ' "$SIMULATOR_UDID" || true
 
-      - name: Upload snapshot logs
+      - name: Print snapshot log
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: snapshot-logs
-          path: /tmp/snapshot-*.log
-          if-no-files-found: ignore
+        timeout-minutes: 1
+        run: |
+          if [ -f /tmp/snapshot-test.log ]; then
+            wc -l -c /tmp/snapshot-test.log
+            tail -n 250 /tmp/snapshot-test.log
+          else
+            echo "No /tmp/snapshot-test.log found"
+          fi
 
       - name: Upload snapshot pictures
-        if: failure() && steps.snapshots.outcome == 'failure'
+        if: false
         timeout-minutes: 3
         uses: actions/upload-artifact@v4
         with:
