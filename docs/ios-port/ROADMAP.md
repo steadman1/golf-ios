@@ -180,7 +180,7 @@ Consolidate ─▶ M1 ─▶ M2 ─▶ M3 ─▶ M4 ─▶ M5 ─▶ M6 ─▶ M
                  GolfBot server work ──────────┴──────┘
 ```
 
-**Everything left now has a written plan.** Start at the [master plan](../superpowers/plans/2026-12-24-p0-remaining-features.md): it lists what can be built today, what is blocked and by whom, and links eight plans in order. The first, [P1](../superpowers/plans/2026-12-24-p1-first-playable.md), ends with a whole solo game played in the iOS simulator. The plans follow the milestones below and add no scope.
+**Everything left now has a written plan.** Implementing it? Start with the [handoff](HANDOFF.md). The plans start at the [master plan](../superpowers/plans/2026-12-24-p0-remaining-features.md): it lists what can be built today, what is blocked and by whom, and links eight plans in order. The first, [P1](../superpowers/plans/2026-12-24-p1-first-playable.md), ends with a whole solo game played in the iOS simulator. The plans follow the milestones below and add no scope.
 
 DESIGN's milestones stand, with four changes: a device checkpoint before the full table is polished, missing components given an owner, server work started early, and M7 split so offline does not wait for puzzles.
 
