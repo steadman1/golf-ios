@@ -14,6 +14,8 @@ import Observation
     public private(set) var table: TableStore?
     /// A table is being opened. Home's buttons wait.
     public private(set) var isOpening = false
+    /// A leave request is in flight.
+    public private(set) var isLeaving = false
     public let router = Router()
     public let session: SessionStore
 
@@ -60,8 +62,13 @@ import Observation
     /// The app came to the front, or left it.
     public func setActive(_ active: Bool) async {
         isActive = active
-        if active, case .failed = launch {
-            await start()
+        if active, !isStarting {
+            switch launch {
+            case .failed, .connecting:
+                await start()
+            case .ready:
+                break
+            }
         }
         await table?.setActive(active)
     }
@@ -98,10 +105,13 @@ import Observation
 
     /// Gives up the seat and goes home. Stays when the server cannot be told.
     public func leaveTable() async {
+        guard !isLeaving else { return }
         guard let current = table else {
             router.show(.home)
             return
         }
+        isLeaving = true
+        defer { isLeaving = false }
         if await current.leave() {
             if table === current {
                 table = nil

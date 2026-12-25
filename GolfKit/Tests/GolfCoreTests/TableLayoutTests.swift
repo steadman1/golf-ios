@@ -129,12 +129,19 @@ import Testing
         let myHandRect = bounds(of: try #require(layout.placement(of: .hand(.mine))))
         let drawRect = bounds(of: try #require(layout.placement(of: .draw)))
         let discardRect = bounds(of: try #require(layout.placement(of: .discard)))
+        let theirPromptRect = bounds(of: try #require(layout.placement(of: .prompt(.theirs))))
+        let myPromptRect = bounds(of: try #require(layout.placement(of: .prompt(.mine))))
 
         #expect(!theirHandRect.intersects(drawRect))
         #expect(!theirHandRect.intersects(discardRect))
         #expect(!myHandRect.intersects(drawRect))
         #expect(!myHandRect.intersects(discardRect))
         #expect(!theirHandRect.intersects(myHandRect))
+        #expect(theirPromptRect.minX >= screen.minX - 0.5)
+        #expect(theirPromptRect.maxX <= screen.maxX + 0.5)
+        #expect(!theirPromptRect.intersects(theirHandRect))
+        #expect(myPromptRect.minX >= screen.minX - 0.5)
+        #expect(myPromptRect.maxX <= screen.maxX + 0.5)
     }
 
     @Test func aPointFindsTheTopmostCard() throws {

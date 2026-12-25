@@ -349,4 +349,27 @@ import Testing
         #expect(try await moves == ["draw"])
         await visit.store.close()
     }
+
+    @Test func leavingATableThatIsAlreadyGoneGivesUpTheSeat() async throws {
+        let visit = try await sitDown()
+        await transport.route(
+            path(visit, "leave"),
+            .status(404, Data(#"{"detail":"Table not found."}"#.utf8))
+        )
+        #expect(await visit.store.leave())
+        #expect(visit.session.tableID == nil)
+        #expect(told == ["Table not found."])
+    }
+
+    @Test func twoSynchronousPressesSendOneMove() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "action"), try answer("drawn", version: 6))
+
+        let first = try #require(visit.store.press(.draw))
+        let second = visit.store.press(.draw)
+        #expect(second == nil)
+        #expect(await first.value)
+        #expect(try await moves == ["draw"])
+        await visit.store.close()
+    }
 }

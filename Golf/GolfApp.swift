@@ -50,7 +50,10 @@ private struct LiveAppRootView: View {
                 info: Bundle.main.infoDictionary ?? [:],
                 arguments: arguments
             )
-            let transport = URLSessionTransport(configuration: .default)
+            let sessionConfig = URLSessionConfiguration.default
+            sessionConfig.timeoutIntervalForRequest = 15
+            sessionConfig.timeoutIntervalForResource = 30
+            let transport = URLSessionTransport(configuration: sessionConfig)
             let client = LiveAPIClient(environment: config.environment, transport: transport)
             let appModel = AppModel(
                 environment: config.environment,

@@ -51,6 +51,7 @@ struct ChoiceDialog: View {
             .golfPalette(modalPalette)
         }
         .zIndex(100)
+        .accessibilityAddTraits(.isModal)
     }
 
     @ViewBuilder

@@ -431,14 +431,13 @@ extension TableLayout {
                 z: 10
             )
         case .theirs:
-            let theirScoreBottom = rem(Self.scoreHeightRem) + insets.top
-            let centerY = theirScoreBottom + rem(Self.gapRem) + rem(Self.promptHeightRem) / 2
+            let centerY = (topBlockHeight + pilesTop) / 2
             return Placement(
                 center: CGPoint(
-                    x: boardLeft + rem(29.666 + Self.sideWidthRem / 2),
+                    x: boardLeft + rem(Self.boardWidthRem) / 2,
                     y: centerY
                 ),
-                size: CGSize(width: rem(Self.sideWidthRem), height: rem(Self.promptHeightRem)),
+                size: CGSize(width: rem(38.6), height: rem(Self.promptHeightRem)),
                 rotation: 0,
                 z: 10
             )

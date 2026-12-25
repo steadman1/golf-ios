@@ -240,4 +240,48 @@ import Testing
         await model.leaveTable()
         #expect(model.router.route == .home)
     }
+
+    @Test func leavingATableThatIsAlreadyGoneGoesHome() async throws {
+        try await routeSession()
+        let table: TableSnapshot = try reference("practice")
+        await transport.route("api/solo", .status(200, try referenceData("practice")))
+        await transport.route(
+            "api/lobbies/\(table.id)/leave",
+            .status(404, Data(#"{"detail":"Table not found."}"#.utf8))
+        )
+
+        let model = try makeModel()
+        await model.start()
+        await model.playSolo()
+        await model.leaveTable()
+
+        #expect(model.router.route == .home)
+        #expect(model.table == nil)
+        #expect(model.session.tableID == nil)
+        #expect(told == ["Table not found."])
+    }
+
+    @Test func twoLeaveTapsSendOneRequest() async throws {
+        try await routeSession()
+        let table: TableSnapshot = try reference("practice")
+        await transport.route("api/solo", .status(200, try referenceData("practice")))
+        await transport.route("api/lobbies/\(table.id)/leave", .status(200))
+        await transport.hold("api/lobbies/\(table.id)/leave")
+
+        let model = try makeModel()
+        await model.start()
+        await model.playSolo()
+
+        let first = Task { await model.leaveTable() }
+        #expect(await eventually { await transport.isHolding })
+        let second = Task { await model.leaveTable() }
+        await transport.release()
+        await first.value
+        await second.value
+
+        let leaveRequests = await transport.requests.filter {
+            $0.url?.path.hasSuffix("/leave") == true
+        }
+        #expect(leaveRequests.count == 1)
+    }
 }

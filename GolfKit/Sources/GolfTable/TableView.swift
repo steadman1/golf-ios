@@ -21,34 +21,42 @@ public struct TableView: View {
     }
 
     public var body: some View {
-        ZStack {
-            TableBoardView(
-                table: store.table,
-                selection: store.selection,
-                isSending: store.isSending,
-                requiresUpdate: store.connection == .updateRequired,
-                onTap: { spot in
-                    let uptime = Duration.seconds(ProcessInfo.processInfo.systemUptime)
-                    store.tap(spot, at: uptime)
-                },
-                onPress: { action in
-                    store.press(action)
-                },
-                onDirectMove: { move in
-                    Task { await store.send(move) }
-                },
-                onGuess: { rank, save in
-                    await store.send(.guess(rank: rank, save: save))
-                },
-                onArrange: { columns in
-                    Task { await store.send(.arrange(columns: columns)) }
-                },
-                onOpenMenu: openTableMenu,
-                onLeave: onLeave
-            )
+        GeometryReader { fullProxy in
+            let tableUnit = Unit.table(width: fullProxy.size.width, height: fullProxy.size.height)
+            let showingResultsModal =
+                showResults && !resultsHidden && ResultWords(table: store.table) != nil
+            ZStack {
+                TableBoardView(
+                    table: store.table,
+                    selection: store.selection,
+                    isSending: store.isSending,
+                    requiresUpdate: store.connection == .updateRequired,
+                    onTap: { spot in
+                        let uptime = Duration.seconds(ProcessInfo.processInfo.systemUptime)
+                        store.tap(spot, at: uptime)
+                    },
+                    onPress: { action in
+                        store.press(action)
+                    },
+                    onDirectMove: { move in
+                        Task { await store.send(move) }
+                    },
+                    onGuess: { rank, save in
+                        await store.send(.guess(rank: rank, save: save))
+                    },
+                    onArrange: { columns in
+                        Task { await store.send(.arrange(columns: columns)) }
+                    },
+                    onOpenMenu: openTableMenu,
+                    onLeave: onLeave
+                )
+                .accessibilityHidden(showingResultsModal)
 
-            resultsOverlay
+                resultsOverlay
+            }
+            .golfUnit(tableUnit)
         }
+        .ignoresSafeArea()
         .onAppear {
             if store.table.status == .playing {
                 sawPlay = true
@@ -205,11 +213,16 @@ public struct TableBoardView: View {
 
                 ZStack {
                     Backdrop(theme: theme)
+                    let homeBar = max(
+                        0,
+                        safeProxy.safeAreaInsets.bottom - Unit.rem(2, unit: layout.unit)
+                    )
                     if let game = table.game {
                         boardContent(
                             game: game,
                             layout: layout,
-                            topInset: safeProxy.safeAreaInsets.top
+                            topInset: safeProxy.safeAreaInsets.top,
+                            homeBar: homeBar
                         )
                     } else {
                         waitingView(unit: layout.unit)
@@ -230,69 +243,77 @@ public struct TableBoardView: View {
     private func boardContent(
         game: GameState,
         layout: TableLayout,
-        topInset: CGFloat
+        topInset: CGFloat,
+        homeBar: CGFloat
     ) -> some View {
         let opponent = opponentSeat(in: game)
         let deriver = MoveDeriver(table: table)
         let targets = destinationMap(deriver: deriver)
         let mySlots = game.players.indices.contains(table.viewer) ? game.players[table.viewer] : []
         let theirSlots = game.players.indices.contains(opponent) ? game.players[opponent] : []
+        let activeChoice = deriver.choice
+        let hasBlockingModal = activeChoice != nil || requiresUpdate
 
         ZStack {
-            TagViews(
-                table: table,
-                game: game,
-                opponent: opponent,
-                layout: layout,
-                topInset: topInset,
-                onOpenMenu: onOpenMenu
-            )
-            HandView(
-                side: .theirs,
-                seat: opponent,
-                slots: theirSlots,
-                table: table,
-                layout: layout,
-                selection: selection,
-                targets: targets,
-                deriver: deriver,
-                onTap: onTap,
-                onDirectMove: onDirectMove
-            )
-            HandView(
-                side: .mine,
-                seat: table.viewer,
-                slots: mySlots,
-                table: table,
-                layout: layout,
-                selection: selection,
-                targets: targets,
-                deriver: deriver,
-                onTap: onTap,
-                onDirectMove: onDirectMove
-            )
-            PileViews(
-                game: game,
-                table: table,
-                layout: layout,
-                selection: selection,
-                targets: targets,
-                deriver: deriver,
-                onTap: onTap,
-                onDirectMove: onDirectMove
-            )
-            ActionButtons(
-                deriver: deriver,
-                selection: selection,
-                isSending: isSending,
-                layout: layout,
-                onPress: onPress
-            )
-            if let prompt = TablePrompt(table: table) {
-                let promptSeat = prompt.side == .mine ? table.viewer : game.decisionPlayer
-                PromptView(prompt: prompt, seat: promptSeat, layout: layout)
+            Group {
+                TagViews(
+                    table: table,
+                    game: game,
+                    opponent: opponent,
+                    layout: layout,
+                    topInset: topInset,
+                    homeBar: homeBar,
+                    onOpenMenu: onOpenMenu
+                )
+                HandView(
+                    side: .theirs,
+                    seat: opponent,
+                    slots: theirSlots,
+                    table: table,
+                    layout: layout,
+                    selection: selection,
+                    targets: targets,
+                    deriver: deriver,
+                    onTap: onTap,
+                    onDirectMove: onDirectMove
+                )
+                HandView(
+                    side: .mine,
+                    seat: table.viewer,
+                    slots: mySlots,
+                    table: table,
+                    layout: layout,
+                    selection: selection,
+                    targets: targets,
+                    deriver: deriver,
+                    onTap: onTap,
+                    onDirectMove: onDirectMove
+                )
+                PileViews(
+                    game: game,
+                    table: table,
+                    layout: layout,
+                    selection: selection,
+                    targets: targets,
+                    deriver: deriver,
+                    onTap: onTap,
+                    onDirectMove: onDirectMove
+                )
+                ActionButtons(
+                    deriver: deriver,
+                    selection: selection,
+                    isSending: isSending,
+                    layout: layout,
+                    onPress: onPress
+                )
+                if let prompt = TablePrompt(table: table) {
+                    let promptSeat = prompt.side == .mine ? table.viewer : game.decisionPlayer
+                    PromptView(prompt: prompt, seat: promptSeat, layout: layout)
+                }
             }
-            if let choice = deriver.choice {
+            .accessibilityHidden(hasBlockingModal)
+
+            if let choice = activeChoice {
                 ChoiceDialog(
                     choice: choice,
                     isBusy: isSending,
@@ -356,6 +377,7 @@ public struct TableBoardView: View {
             .padding(.horizontal, Unit.rem(1.6, unit: unit))
         }
         .zIndex(100)
+        .accessibilityAddTraits(.isModal)
     }
 
     private func opponentSeat(in game: GameState) -> Int {

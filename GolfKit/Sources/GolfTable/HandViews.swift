@@ -47,6 +47,7 @@ struct HandView: View {
                 .modifier(
                     CardAccessibilityActions(
                         spot: spot,
+                        table: table,
                         deriver: deriver,
                         onDirectMove: onDirectMove
                     )
@@ -70,22 +71,25 @@ struct HandView: View {
 
 struct CardAccessibilityActions: ViewModifier {
     let spot: TableSpot
+    let table: TableSnapshot
     let deriver: MoveDeriver
     let onDirectMove: (Move) -> Void
 
     func body(content: Content) -> some View {
         let flipMove = deriver.flip(at: spot)
         let destinations = deriver.destinations(from: spot)
-        content
-            .accessibilityAction(named: Text("Flip")) {
-                if let flipMove {
+        content.accessibilityActions {
+            if let flipMove {
+                Button("Flip") {
                     onDirectMove(flipMove)
                 }
             }
-            .accessibilityAction(named: Text(destinations.first?.label ?? "")) {
-                if let first = destinations.first {
-                    onDirectMove(first.move)
+            ForEach(Array(destinations.enumerated()), id: \.offset) { _, dest in
+                let targetName = CardNames.label(for: dest.spot, in: table)
+                Button("\(dest.label), \(targetName)") {
+                    onDirectMove(dest.move)
                 }
             }
+        }
     }
 }

@@ -45,6 +45,7 @@ public struct ResultsView: View {
             }
         }
         .zIndex(86)
+        .accessibilityAddTraits(.isModal)
     }
 
     private func closedCard(message: String) -> some View {

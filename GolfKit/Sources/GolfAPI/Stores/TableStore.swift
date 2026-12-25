@@ -116,6 +116,10 @@ import Observation
             return false
         }
         isSending = true
+        return await performSend(move)
+    }
+
+    private func performSend(_ move: Move) async -> Bool {
         let wasPlayed = await attempt {
             // Not checked against `legal` first: the server knows why a move cannot be made.
             let answer = try await MoveSender(client: client).send(
@@ -161,9 +165,18 @@ import Observation
             let previousSelection = selection
             let wasBusy = isSending
             selection = []
+            if wasBusy {
+                if move.survivesTableChange { keptFlip = move }
+                return Task { false }
+            }
+            guard !isClosed, table.voidOffer == nil else {
+                selection = previousSelection
+                return nil
+            }
+            isSending = true
             return Task {
-                let played = await send(move)
-                if !played, !wasBusy, selection.isEmpty {
+                let played = await performSend(move)
+                if !played, selection.isEmpty {
                     selection = previousSelection
                 }
                 return played
@@ -174,12 +187,13 @@ import Observation
     /// `nil` when nothing was sent.
     @discardableResult
     public func press(_ action: TableAction) -> Task<Bool, Never>? {
-        guard !isSending,
+        guard !isSending, !isClosed, table.voidOffer == nil,
             let move = MoveDeriver(table: table).move(for: action, selection: selection)
         else { return nil }
         nudged = nil
         tapMemory.forget()
-        return Task { await send(move) }
+        isSending = true
+        return Task { await performSend(move) }
     }
 
     private func sendKeptFlip() {
@@ -207,10 +221,20 @@ import Observation
         await show(.answerVoid(accept: accept, at: table.id))
     }
 
-    /// Gives up the seat and ends the visit. When that fails the player is still here.
+    /// Gives up the seat and ends the visit. When that fails the player is still here,
+    /// unless the server already closed the table (403/404).
     public func leave() async -> Bool {
         let id = table.id
-        guard await attempt({ _ = try await client.send(.leave(id)) }) else { return false }
+        do {
+            _ = try await client.send(.leave(id))
+        } catch APIError.http(let status, let detail) where status == 403 || status == 404 {
+            notify(detail)
+        } catch {
+            if !(error is CancellationError) {
+                notify((error as? APIError ?? .unreadable).message)
+            }
+            return false
+        }
         // Whatever page is showing by now.
         session.stand(from: id)
         await close()

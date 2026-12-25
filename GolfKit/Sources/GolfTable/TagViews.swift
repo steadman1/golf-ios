@@ -9,6 +9,7 @@ struct TagViews: View {
     let opponent: Int
     let layout: TableLayout
     let topInset: CGFloat
+    let homeBar: CGFloat
     let onOpenMenu: () -> Void
 
     @Environment(\.theme) private var theme
@@ -61,6 +62,7 @@ struct TagViews: View {
                             .foregroundStyle(seatPalette.ct)
                     }
                     .padding(.horizontal, Unit.rem(1.2, unit: unit))
+                    .padding(.bottom, side == .mine ? homeBar : 0)
                 }
                 .padding(.horizontal, framePad)
                 .padding(.top, side == .theirs ? topInset : framePad)
@@ -133,6 +135,7 @@ struct TagViews: View {
                             .foregroundStyle(seatPalette.c)
                     }
                     .padding(.horizontal, Unit.rem(0.5, unit: unit))
+                    .padding(.bottom, side == .mine ? homeBar : 0)
                 }
                 .padding(.horizontal, framePad)
                 .padding(.top, side == .theirs ? topInset : bandHeight)

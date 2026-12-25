@@ -80,6 +80,7 @@ struct PileViews: View {
             .modifier(
                 CardAccessibilityActions(
                     spot: spot,
+                    table: table,
                     deriver: deriver,
                     onDirectMove: onDirectMove
                 )
@@ -112,6 +113,7 @@ struct PileViews: View {
             .modifier(
                 CardAccessibilityActions(
                     spot: .held,
+                    table: table,
                     deriver: deriver,
                     onDirectMove: onDirectMove
                 )
@@ -162,6 +164,7 @@ struct PileViews: View {
             .modifier(
                 CardAccessibilityActions(
                     spot: spot,
+                    table: table,
                     deriver: deriver,
                     onDirectMove: onDirectMove
                 )
