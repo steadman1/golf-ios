@@ -54,7 +54,8 @@ actor FakeTransport: HTTPTransport {
             heldPath = nil
             await withCheckedContinuation { held = $0 }
         }
-        switch routed ?? (answers.isEmpty ? .failure(.networkConnectionLost) : answers.removeFirst())
+        switch routed
+            ?? (answers.isEmpty ? .failure(.networkConnectionLost) : answers.removeFirst())
         {
         case .failure(let code):
             throw URLError(code)

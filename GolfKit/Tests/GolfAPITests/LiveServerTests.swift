@@ -13,21 +13,24 @@ private let liveServer = ProcessInfo.processInfo.environment["GOLFBOT_URL"]
 ///
 ///     GOLFBOT_DEBUG=1 GOLFBOT_HISTORY_DB=/tmp/golf.sqlite3 python -m uvicorn server:app --port 8765
 ///     GOLFBOT_URL=http://127.0.0.1:8765/ swift test --filter LiveServerTests
-@Suite(.enabled(if: liveServer != nil), .timeLimit(.minutes(2)))
+@MainActor @Suite(.enabled(if: liveServer != nil), .timeLimit(.minutes(2)))
 struct LiveServerTests {
     /// One player's device: a cookie store of its own, and everything built on it.
-    private struct Device {
+    @MainActor private final class Device {
         let environment: APIEnvironment
         let transport: URLSessionTransport
         let client: LiveAPIClient
-        let player: Identity
+        let session: SessionStore
+        var player: Identity { session.player }
+        private(set) var told: [String] = []
+        private(set) var opened: TableSnapshot?
 
         init(name: String) async throws {
             environment = try GolfAPITests.environment(liveServer ?? "")
             transport = URLSessionTransport(configuration: .ephemeral)
             client = LiveAPIClient(environment: environment, transport: transport)
-            player = Identity(username: name, avatar: "club")
-            _ = try await client.send(Endpoint<Session>.session)
+            session = SessionStore(client: client, storage: FakeStorage(["golf-name": name]))
+            try await session.open()
         }
 
         func open(_ id: String) async throws -> TableConnection {
@@ -36,10 +39,25 @@ struct LiveServerTests {
             await connection.setActive(true)
             return connection
         }
+
+        func sit(at table: TableSnapshot) throws -> TableStore {
+            TableStore(
+                table: table,
+                connection: try TableConnection(
+                    tableID: table.id, environment: environment, client: client,
+                    sockets: transport),
+                client: client, session: session, notify: { [weak self] in self?.told.append($0) })
+        }
+
+        func presence() -> PresenceStore {
+            PresenceStore(
+                client: client, session: session, notify: { [weak self] in self?.told.append($0) },
+                openTable: { [weak self] in self?.opened = $0 })
+        }
     }
 
     /// Any one move the server would take, or `nil` when it is not this player's to make.
-    private func anyMove(at table: TableSnapshot) -> VersionedMove? {
+    private func anyMove(at table: TableSnapshot) -> Move? {
         guard let game = table.game else { return nil }
         let (legal, deriver) = (game.legal, MoveDeriver(table: table))
         var moves: [Move] =
@@ -53,33 +71,29 @@ struct LiveServerTests {
         for (one, other) in zip(game.tableRefs, game.tableRefs.dropFirst()) {
             moves.append(.exchange(one, other))
         }
-        return moves.compactMap(deriver.versioned).randomElement()
+        return moves.filter(deriver.allows).randomElement()
     }
 
-    /// Plays from the socket's snapshots until the game is over. Returns every table seen.
+    /// Plays until the game is over. Returns every version of the table that was seen.
     private func play(_ first: TableSnapshot, on device: Device) async throws -> [TableSnapshot] {
-        let connection = try await device.open(first.id)
-        let sender = MoveSender(client: device.client)
-        var (store, seen, wentLive) = (RoomStore(initial: first), [first], false)
-        for await event in connection.events {
-            guard case .snapshot(let table) = event else {
-                if event == .state(.live) { wentLive = true }
-                continue
+        let store = try device.sit(at: first)
+        let following = Task { await store.follow() }
+        await store.setActive(true)
+        var (seen, wentLive) = ([first], false)
+        while store.table.status == .playing {
+            if let move = anyMove(at: store.table) {
+                let wasPlayed = await store.send(move)
+                #expect(wasPlayed, "\(move) was refused: \(device.told)")
+                guard wasPlayed else { break }
+            } else {
+                try await Task.sleep(for: .milliseconds(5))
             }
-            guard store.accept(table) else { continue }
-            seen.append(store.current)
-            if store.current.status != .playing { break }
-            // One answer can leave this player to move again, with no frame to say so.
-            while let move = anyMove(at: store.current) {
-                let answer = try await sender.send(move, at: store.current) { _ in }
-                store.accept(answer)
-                seen.append(store.current)
-            }
-            if store.current.status != .playing { break }
+            wentLive = wentLive || store.connection == .live
+            if store.table.version != seen.last?.version { seen.append(store.table) }
         }
-        await connection.close()
-        #expect(wentLive)
-        #expect(store.current.game?.phase == .over)
+        #expect(wentLive && store.table.game?.phase == .over)
+        #expect(await store.leave() && device.session.tableID == nil)
+        await following.value
         return seen
     }
 
@@ -96,14 +110,15 @@ struct LiveServerTests {
     @Test(arguments: [(QueueMode.fogOfWar, LimitedMode.fogOfWar), (.ruleBonanza, .ruleBonanza)])
     func aLimitedTimeModeIsPlayedToTheEnd(queue: QueueMode, mode: LimitedMode) async throws {
         let device = try await Device(name: "Grace")
-        let session = try await device.client.send(Endpoint<Session>.session)
-        #expect(session.limitedModes[mode.wireName]?.open == true)
-        let status = try await device.client.send(.joinQueue(queue, as: device.player)).status
-        guard case .matched = status else {
-            Issue.record("a debug server seats a lone player at once, and answered \(status)")
-            return
-        }
-        let seen = try await play(try await device.client.send(.enterMatch), on: device)
+        #expect(device.session.session?.limitedModes[mode.wireName]?.open == true)
+        let presence = device.presence()
+        await presence.poll()
+        #expect(presence.problem == nil && presence.queue == .off(notice: nil))
+        // A debug server seats a lone player at once.
+        #expect(await presence.join(queue))
+        let table = try #require(device.opened)
+        #expect(device.told == [table.info.matchGreeting])
+        let seen = try await play(table, on: device)
         #expect(seen.allSatisfy { $0.info.limitedMode == mode && $0.isPlayable })
         // The fog lifts once, at the scoring reveal, which can come before the game is over.
         let fogged = seen.map { $0.game?.fog == true }

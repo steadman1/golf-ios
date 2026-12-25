@@ -95,7 +95,8 @@ import Testing
         #expect(session.player.username == "Player", "a guest's name is this device's to say")
         await transport.route(
             "api/session",
-            .status(200, try capturedAnswerData("session") { $0["account"] = ["display_name": "Ada"] }))
+            .status(
+                200, try capturedAnswerData("session") { $0["account"] = ["display_name": "Ada"] }))
         try await session.open()
         await store.poll()
         #expect(session.player.username == "Countess")
@@ -178,7 +179,9 @@ import Testing
         }
         await transport.route(
             "api/queue/enter",
-            .status(200, try referenceData("choose") {
+            .status(
+                200,
+                try referenceData("choose") {
                     ($0["id"], $0["ltm"], $0["quick"]) = ("new", "fog", true)
                 }))
         await store.poll()
@@ -201,13 +204,19 @@ import Testing
         #expect(store.queue == .off(notice: nil))
     }
 
-    @Test(arguments: [
-        (["ltm": "bonanza", "quick": true], "Rule Bonanza · every rule is in play."),
-        (["rule_draft": true, "quick": true], "Rule Draft · draft your rules before each game."),
-        (["quick": true],
-            "Quick Play · casual games, one after another. Leave whenever you like."),
-        (["rated": true], "Classic match · 5 games, lowest total score."),
-    ] as [([String: any Sendable], String)])
+    @Test(
+        arguments: [
+            (["ltm": "bonanza", "quick": true], "Rule Bonanza · every rule is in play."),
+            (
+                ["rule_draft": true, "quick": true],
+                "Rule Draft · draft your rules before each game."
+            ),
+            (
+                ["quick": true],
+                "Quick Play · casual games, one after another. Leave whenever you like."
+            ),
+            (["rated": true], "Classic match · 5 games, lowest total score."),
+        ] as [([String: any Sendable], String)])
     func everyMatchHasItsGreeting(fields: [String: any Sendable], words: String) throws {
         let table: TableSnapshot = try reference("choose") { table in
             for (key, value) in fields { table[key] = value }

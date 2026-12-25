@@ -37,7 +37,8 @@ import Observation
     ///   - notify: shows the player a message.
     ///   - openTable: shows the table the player was matched at.
     public init(
-        client: any APIClient, session: SessionStore, clock: any Clock<Duration> = ContinuousClock(),
+        client: any APIClient, session: SessionStore,
+        clock: any Clock<Duration> = ContinuousClock(),
         notify: @escaping (String) -> Void, openTable: @escaping (TableSnapshot) -> Void
     ) {
         self.client = client

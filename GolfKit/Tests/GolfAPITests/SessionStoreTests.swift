@@ -23,7 +23,8 @@ import Testing
     }
 
     private func answer(_ change: (inout [String: Any]) -> Void = { _ in }) async throws {
-        await transport.route("api/session", .status(200, try capturedAnswerData("session", changing: change)))
+        await transport.route(
+            "api/session", .status(200, try capturedAnswerData("session", changing: change)))
         await transport.route("api/avatars", .status(200, try capturedAnswerData("avatars")))
     }
 
