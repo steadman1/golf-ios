@@ -18,23 +18,19 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+
+# Separate jobs, so they run side by side and one failure hides no other.
 jobs:
-  build:
-    name: Lint, test, build
+  lint:
+    name: Lint and regeneration
     # The project is built with Xcode 27.3 (PARITY.md). The macos-15 image
     # defaults to 16.4, whose swift-format cannot read .swift-format.
     runs-on: xcode-27
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - name: Check out golf-ios
         uses: actions/checkout@v4
-
-      - name: Create Secrets.xcconfig placeholder
-        # Config/Debug.xcconfig and Config/Release.xcconfig include
-        # Secrets.xcconfig (never committed; see Secrets.example.xcconfig).
-        # Simulator builds need no secrets — the example is all comments.
-        run: cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
 
       - name: Read WEB_COMMIT
         id: web-commit
@@ -95,10 +91,9 @@ jobs:
           xcrun swift-format --version
 
       - name: Lint — swift-format
+        if: ${{ !cancelled() }}
         run: xcrun swift-format lint --configuration .swift-format -r Golf GolfKit
 
-      # From here on each check runs even if an earlier one failed, so one run
-      # reports every problem. The job still fails if any of them does.
       - name: Lint — SwiftLint
         if: ${{ !cancelled() }}
         run: |
@@ -107,9 +102,39 @@ jobs:
           fi
           swiftlint --config .swiftlint.yml
 
+  unit:
+    name: Swift tests
+    runs-on: xcode-27
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
       - name: Test — swift test (GolfKit)
-        if: ${{ !cancelled() }}
         run: swift test --package-path GolfKit
+
+  app:
+    name: App build and snapshots
+    runs-on: xcode-27
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Create Secrets.xcconfig placeholder
+        # Config/Debug.xcconfig and Config/Release.xcconfig include
+        # Secrets.xcconfig (never committed; see Secrets.example.xcconfig).
+        # Simulator builds need no secrets — the example is all comments.
+        run: cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
+
+      - name: Check the server addresses survive the xcconfig
+        # `//` starts a comment in an xcconfig, which would leave "https:".
+        run: |
+          for pair in "Debug http://localhost:8000/golf/" "Release https://sleptsov.dev/golf/"; do
+            read -r configuration expected <<< "$pair"
+            actual="$(xcodebuild -showBuildSettings -project Golf.xcodeproj -scheme Golf \
+              -configuration "$configuration" | sed -n 's/^ *API_BASE_URL = //p' | head -1)"
+            echo "$configuration: $actual"
+            [ "$actual" = "$expected" ] || { echo "::error::$configuration API_BASE_URL is '$actual', not '$expected'"; exit 1; }
+          done
 
       - name: Test — xcodebuild test (snapshot tests, iOS Simulator)
         if: ${{ !cancelled() }}
@@ -148,6 +173,19 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -configuration Debug
 
+  spike:
+    name: Python spike
+    runs-on: xcode-27
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Create Secrets.xcconfig placeholder
+        # Config/Debug.xcconfig and Config/Release.xcconfig include
+        # Secrets.xcconfig (never committed; see Secrets.example.xcconfig).
+        # Simulator builds need no secrets — the example is all comments.
+        run: cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
+
       # M0 CPython spike (DESIGN §6.7, §17-M0): the PEP 730 Python XCFramework
       # is fetched, never committed (Vendor/ is gitignored) — fetch_python.sh
       # verifies its sha256 and skips a verified fetch. The spike's scheme is
@@ -156,11 +194,9 @@ jobs:
       # scheme is untouched — the spike gates nothing in the app, but it must
       # keep running: the embedded interpreter is the risk D13 rests on.
       - name: Fetch the Python XCFramework (M0 CPython spike)
-        if: ${{ !cancelled() }}
         run: bash tools/ios/fetch_python.sh
 
       - name: Test — PythonSpike (iOS Simulator)
-        if: ${{ !cancelled() }}
         # The spike's smoke tests and the offline-table transcript
         # (PythonSpikeTests/) run hosted by PythonSpike.app on the simulator —
         # the plan's Task 3 witness that the bundle imports and a real Solo game

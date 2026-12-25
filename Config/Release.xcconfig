@@ -4,4 +4,5 @@
 // committed; see Secrets.example.xcconfig).
 #include "Secrets.xcconfig"
 
-API_BASE_URL = https://sleptsov.dev/golf/
+// `//` starts a comment in an xcconfig; the empty $() keeps it in the address.
+API_BASE_URL = https:/$()/sleptsov.dev/golf/
