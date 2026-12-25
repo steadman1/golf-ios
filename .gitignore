@@ -1,4 +1,20 @@
-# Xcode / SwiftPM build artifacts
-.build/
+# Xcode
+**/xcuserdata
 DerivedData/
-xcuserdata/
+
+# Secrets — never committed (see Config/Secrets.example.xcconfig)
+Config/Secrets.xcconfig
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# Vendored binaries — never committed (M0 CPython spike: the Python XCFramework
+# is fetched by tools/ios/fetch_python.sh, sha256-pinned; ~100 MB unpacked).
+Vendor/
+
+# Superpowers execution workspaces (agent scratch, not part of the repo)
+.superpowers/
+
+# macOS
+.DS_Store

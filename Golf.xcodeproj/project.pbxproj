@@ -1,0 +1,873 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A8BBEE2E3FD2A9D539A8176 /* galleryMatchesBaseline.gallery-poker-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = F63102B4A01BD065C5910F6F /* galleryMatchesBaseline.gallery-poker-ipad.png */; };
+		1C014B72BCF49EA58B16634B /* GolfApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BE579BAC7EE841489CC007 /* GolfApp.swift */; };
+		1ECF317F696D66A939C4E88C /* TranscriptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4196CA780628FE3435A48 /* TranscriptTests.swift */; };
+		29C2FDFC924437CAE037B054 /* galleryMatchesBaseline.gallery-focus-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */; };
+		335535B78ABCED336A3D99BC /* PythonSpikeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */; };
+		3E16AA1C3EAFD4916C9FE457 /* SpikeShim.c in Sources */ = {isa = PBXBuildFile; fileRef = 1233555224B05F2F42D170EA /* SpikeShim.c */; };
+		42E229E42523A0BD16E949E4 /* galleryMatchesBaseline.gallery-golf-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */; };
+		4399ABC69C185231F2E680DB /* Transcript.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C973D3351E769DE611ED69 /* Transcript.swift */; };
+		488D26ACFA852BAC4AAFB54C /* galleryMatchesBaseline.gallery-pool-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */; };
+		5B17E362E738DA81978B402A /* GallerySnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */; };
+		7699384C98D40AFFA8C6F4FD /* SpikeMeasurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A89BD365BAAF3444FF2FC0 /* SpikeMeasurement.swift */; };
+		81A698C8F3E5CD40FA2206FB /* galleryMatchesBaseline.gallery-golf-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */; };
+		892C78B56BC94CA51436D513 /* SpikeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */; };
+		8B0861B7C2B141BFFD5DDA12 /* galleryMatchesBaseline.gallery-focus-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */; };
+		A1273DC00EBDDFEC9223BEEF /* galleryMatchesBaseline.gallery-night-ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = F14004BB723BB7662B356F43 /* galleryMatchesBaseline.gallery-night-ipad.png */; };
+		A8D701076E69F8B7EF9D3C77 /* galleryMatchesBaseline.gallery-night-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 332A3273CD82D58CADBFC707 /* galleryMatchesBaseline.gallery-night-phone.png */; };
+		B71C4E10727B32445B2B6454 /* GolfDesign in Frameworks */ = {isa = PBXBuildFile; productRef = 7404B824DAB220A29D6AAF1E /* GolfDesign */; };
+		B9F18052F67B1AABB04CF297 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00062478B0B2C93354E0EC16 /* Assets.xcassets */; };
+		BC90215CE35088FC9F39973A /* Python.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B9991701E668BB31EA18AAB5 /* Python.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		BD4081C2840A371947FFD67B /* ComponentGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B84E5DF00B00C1D46AC13B /* ComponentGallery.swift */; };
+		C9C6CA3B732F6731919623C9 /* SpikeEngineSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231DCB24D241F7C61896D2D1 /* SpikeEngineSmokeTests.swift */; };
+		D6424E58C010D01501297825 /* GolfFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = D52DCE48A8B954F33E52EDD0 /* GolfFeatures */; };
+		DAD40321BE2EB3C3235B70E8 /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9991701E668BB31EA18AAB5 /* Python.xcframework */; };
+		DE40C97939BE39A377286ECF /* galleryMatchesBaseline.gallery-pool-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */; };
+		E3F555D1023A8EA45DD010E4 /* SpikeMeasureMarker.c in Sources */ = {isa = PBXBuildFile; fileRef = 13757243D0028C5A49A333EF /* SpikeMeasureMarker.c */; };
+		E9FE6EC1981DD61B15B76E7A /* GalleryRender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */; };
+		EDD4D7FFC2FA55519EF0D8D8 /* galleryMatchesBaseline.gallery-poker-phone.png in Resources */ = {isa = PBXBuildFile; fileRef = 74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */; };
+		F07833B9C20C29EBF0D6476B /* BackdropSources.json in Resources */ = {isa = PBXBuildFile; fileRef = 926376290A8AEBA15D0DFC1C /* BackdropSources.json */; };
+		F12CD9B46028210F37716A63 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 1A68F5AEE8C23C12B7CB0103 /* SnapshotTesting */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1F86E125264E6B8D731F7CAB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C69C73A075B91F0576D2B626 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CE275002A47190CF7D2471C6;
+			remoteInfo = Golf;
+		};
+		4C34B60B12118A2505E274CB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C69C73A075B91F0576D2B626 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E93195AD9C13705D59D6E75C;
+			remoteInfo = PythonSpike;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3A20DFD15098A598688E9A0F /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				BC90215CE35088FC9F39973A /* Python.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00062478B0B2C93354E0EC16 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		02638004F06CC2BD4C448180 /* PythonSpike.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PythonSpike.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0501CDEF55C6D415974EAF07 /* SpikeMeasureMarker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpikeMeasureMarker.h; sourceTree = "<group>"; };
+		1233555224B05F2F42D170EA /* SpikeShim.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpikeShim.c; sourceTree = "<group>"; };
+		13757243D0028C5A49A333EF /* SpikeMeasureMarker.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpikeMeasureMarker.c; sourceTree = "<group>"; };
+		147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-pool-phone.png"; sourceTree = "<group>"; };
+		231DCB24D241F7C61896D2D1 /* SpikeEngineSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeEngineSmokeTests.swift; sourceTree = "<group>"; };
+		2A14CB79F8F29E6F52E82D05 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-golf-ipad.png"; sourceTree = "<group>"; };
+		332A3273CD82D58CADBFC707 /* galleryMatchesBaseline.gallery-night-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-night-phone.png"; sourceTree = "<group>"; };
+		3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-pool-ipad.png"; sourceTree = "<group>"; };
+		549527D9240842480231E7CB /* PythonSpikeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PythonSpikeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		59A89BD365BAAF3444FF2FC0 /* SpikeMeasurement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeMeasurement.swift; sourceTree = "<group>"; };
+		5D0E9800A69808BF09E1ABDB /* Golf.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Golf.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryRender.swift; sourceTree = "<group>"; };
+		722334944D3730C47DAC60F6 /* PythonSpike-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "PythonSpike-Bridging-Header.h"; sourceTree = "<group>"; };
+		74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-poker-phone.png"; sourceTree = "<group>"; };
+		86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-focus-phone.png"; sourceTree = "<group>"; };
+		91E4196CA780628FE3435A48 /* TranscriptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptTests.swift; sourceTree = "<group>"; };
+		926376290A8AEBA15D0DFC1C /* BackdropSources.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BackdropSources.json; sourceTree = "<group>"; };
+		A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PythonSpikeApp.swift; sourceTree = "<group>"; };
+		A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GallerySnapshotTests.swift; sourceTree = "<group>"; };
+		AA668FAFAB453D76467A7C3D /* GolfDesignSnapshotTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GolfDesignSnapshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE69864605133E7C1FA0857E /* SpikeShim.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpikeShim.h; sourceTree = "<group>"; };
+		B0B84E5DF00B00C1D46AC13B /* ComponentGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentGallery.swift; sourceTree = "<group>"; };
+		B9991701E668BB31EA18AAB5 /* Python.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Python.xcframework; path = Vendor/Python/Python.xcframework; sourceTree = "<group>"; };
+		BC26C85E733B6DD73D7BE2EE /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeEngine.swift; sourceTree = "<group>"; };
+		D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-focus-ipad.png"; sourceTree = "<group>"; };
+		D6C973D3351E769DE611ED69 /* Transcript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transcript.swift; sourceTree = "<group>"; };
+		E02408E5073B5B69396A677A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-golf-phone.png"; sourceTree = "<group>"; };
+		F14004BB723BB7662B356F43 /* galleryMatchesBaseline.gallery-night-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-night-ipad.png"; sourceTree = "<group>"; };
+		F5BE579BAC7EE841489CC007 /* GolfApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GolfApp.swift; sourceTree = "<group>"; };
+		F63102B4A01BD065C5910F6F /* galleryMatchesBaseline.gallery-poker-ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "galleryMatchesBaseline.gallery-poker-ipad.png"; sourceTree = "<group>"; };
+		FB432DE22B8E5A2E14C39E0F /* GolfKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GolfKit; path = GolfKit; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1C5E93F45008304001A50043 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D6424E58C010D01501297825 /* GolfFeatures in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		77E429B76AD413198695A8AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DAD40321BE2EB3C3235B70E8 /* Python.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EF0F20A3F0B289D91C943B6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B71C4E10727B32445B2B6454 /* GolfDesign in Frameworks */,
+				F12CD9B46028210F37716A63 /* SnapshotTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		30B5D377C18B1037CA8D800F /* Golf */ = {
+			isa = PBXGroup;
+			children = (
+				00062478B0B2C93354E0EC16 /* Assets.xcassets */,
+				926376290A8AEBA15D0DFC1C /* BackdropSources.json */,
+				F5BE579BAC7EE841489CC007 /* GolfApp.swift */,
+				E02408E5073B5B69396A677A /* Info.plist */,
+				A477CD43F229B25EDE53098F /* Gallery */,
+			);
+			path = Golf;
+			sourceTree = "<group>";
+		};
+		31A43FFE9669FDC5F3FA300B /* __Snapshots__ */ = {
+			isa = PBXGroup;
+			children = (
+				A1D3EF38AEAAB8F65F435729 /* GallerySnapshotTests */,
+			);
+			path = __Snapshots__;
+			sourceTree = "<group>";
+		};
+		34FFD29DE7583F168E38CC97 /* include */ = {
+			isa = PBXGroup;
+			children = (
+				AE69864605133E7C1FA0857E /* SpikeShim.h */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
+		645630E2EAF73BE6102308BF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5D0E9800A69808BF09E1ABDB /* Golf.app */,
+				AA668FAFAB453D76467A7C3D /* GolfDesignSnapshotTests.xctest */,
+				02638004F06CC2BD4C448180 /* PythonSpike.app */,
+				549527D9240842480231E7CB /* PythonSpikeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6B4108B65FAB5C9999AD180E = {
+			isa = PBXGroup;
+			children = (
+				7383A9B397D5A9B76666743D /* Config */,
+				30B5D377C18B1037CA8D800F /* Golf */,
+				B0D5340CD9D6041D868ECCE6 /* GolfDesignSnapshotTests */,
+				9D56D68C22775F34B043BB2B /* Packages */,
+				8B5DA9950A6778538A1DC319 /* PythonSpike */,
+				FF6209740F0A267B141D08D3 /* PythonSpikeTests */,
+				A7D143A6B98BC5F00EFDA842 /* Frameworks */,
+				645630E2EAF73BE6102308BF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7383A9B397D5A9B76666743D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				BC26C85E733B6DD73D7BE2EE /* Debug.xcconfig */,
+				2A14CB79F8F29E6F52E82D05 /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		8B5DA9950A6778538A1DC319 /* PythonSpike */ = {
+			isa = PBXGroup;
+			children = (
+				722334944D3730C47DAC60F6 /* PythonSpike-Bridging-Header.h */,
+				A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */,
+				C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */,
+				13757243D0028C5A49A333EF /* SpikeMeasureMarker.c */,
+				0501CDEF55C6D415974EAF07 /* SpikeMeasureMarker.h */,
+				59A89BD365BAAF3444FF2FC0 /* SpikeMeasurement.swift */,
+				1233555224B05F2F42D170EA /* SpikeShim.c */,
+				D6C973D3351E769DE611ED69 /* Transcript.swift */,
+				34FFD29DE7583F168E38CC97 /* include */,
+			);
+			path = PythonSpike;
+			sourceTree = "<group>";
+		};
+		9D56D68C22775F34B043BB2B /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				FB432DE22B8E5A2E14C39E0F /* GolfKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		A1D3EF38AEAAB8F65F435729 /* GallerySnapshotTests */ = {
+			isa = PBXGroup;
+			children = (
+				D31FCBB4B17DC36F838EEE13 /* galleryMatchesBaseline.gallery-focus-ipad.png */,
+				86ADFE1CD7E175668671A3B0 /* galleryMatchesBaseline.gallery-focus-phone.png */,
+				2BDD2CC456F404320FE20B18 /* galleryMatchesBaseline.gallery-golf-ipad.png */,
+				E0F95ABAC9970D9979B92473 /* galleryMatchesBaseline.gallery-golf-phone.png */,
+				F14004BB723BB7662B356F43 /* galleryMatchesBaseline.gallery-night-ipad.png */,
+				332A3273CD82D58CADBFC707 /* galleryMatchesBaseline.gallery-night-phone.png */,
+				F63102B4A01BD065C5910F6F /* galleryMatchesBaseline.gallery-poker-ipad.png */,
+				74173FF6A698F2629D081372 /* galleryMatchesBaseline.gallery-poker-phone.png */,
+				3BF8E48F7123D76F6DA2D924 /* galleryMatchesBaseline.gallery-pool-ipad.png */,
+				147F92D40A2DE2E52F37E8C1 /* galleryMatchesBaseline.gallery-pool-phone.png */,
+			);
+			path = GallerySnapshotTests;
+			sourceTree = "<group>";
+		};
+		A477CD43F229B25EDE53098F /* Gallery */ = {
+			isa = PBXGroup;
+			children = (
+				B0B84E5DF00B00C1D46AC13B /* ComponentGallery.swift */,
+			);
+			path = Gallery;
+			sourceTree = "<group>";
+		};
+		A7D143A6B98BC5F00EFDA842 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B9991701E668BB31EA18AAB5 /* Python.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B0D5340CD9D6041D868ECCE6 /* GolfDesignSnapshotTests */ = {
+			isa = PBXGroup;
+			children = (
+				6BA5E504DCD8A7F99D714811 /* GalleryRender.swift */,
+				A74A62A20463089F86ADDF14 /* GallerySnapshotTests.swift */,
+				31A43FFE9669FDC5F3FA300B /* __Snapshots__ */,
+			);
+			name = GolfDesignSnapshotTests;
+			path = GolfKit/Tests/GolfDesignSnapshotTests;
+			sourceTree = "<group>";
+		};
+		FF6209740F0A267B141D08D3 /* PythonSpikeTests */ = {
+			isa = PBXGroup;
+			children = (
+				231DCB24D241F7C61896D2D1 /* SpikeEngineSmokeTests.swift */,
+				91E4196CA780628FE3435A48 /* TranscriptTests.swift */,
+			);
+			path = PythonSpikeTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		99B91455904CF2A6C842B2FB /* GolfDesignSnapshotTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8DF148B11AA445A11085D497 /* Build configuration list for PBXNativeTarget "GolfDesignSnapshotTests" */;
+			buildPhases = (
+				81C4FB93AEDA57A9401257DF /* Sources */,
+				CEAFD20964432C131D131046 /* Resources */,
+				9EF0F20A3F0B289D91C943B6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B958BEFD54749A7863B942AA /* PBXTargetDependency */,
+			);
+			name = GolfDesignSnapshotTests;
+			packageProductDependencies = (
+				7404B824DAB220A29D6AAF1E /* GolfDesign */,
+				1A68F5AEE8C23C12B7CB0103 /* SnapshotTesting */,
+			);
+			productName = GolfDesignSnapshotTests;
+			productReference = AA668FAFAB453D76467A7C3D /* GolfDesignSnapshotTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CD76A6AF29251FA98D46AEF6 /* PythonSpikeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AEFD5678E6099DB54644CFA6 /* Build configuration list for PBXNativeTarget "PythonSpikeTests" */;
+			buildPhases = (
+				2B3C27C591C4B6A174605ADB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BB86C44B45AED92CFCE628FA /* PBXTargetDependency */,
+			);
+			name = PythonSpikeTests;
+			packageProductDependencies = (
+			);
+			productName = PythonSpikeTests;
+			productReference = 549527D9240842480231E7CB /* PythonSpikeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CE275002A47190CF7D2471C6 /* Golf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D03E7C769EF05DB1AE0ABDAF /* Build configuration list for PBXNativeTarget "Golf" */;
+			buildPhases = (
+				B919B54CFB23F25246017036 /* Sources */,
+				0771B01FCFE6BC8664CE9215 /* Resources */,
+				1C5E93F45008304001A50043 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Golf;
+			packageProductDependencies = (
+				D52DCE48A8B954F33E52EDD0 /* GolfFeatures */,
+			);
+			productName = Golf;
+			productReference = 5D0E9800A69808BF09E1ABDB /* Golf.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E93195AD9C13705D59D6E75C /* PythonSpike */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 685E9B58C7B12B32EC78518F /* Build configuration list for PBXNativeTarget "PythonSpike" */;
+			buildPhases = (
+				BAF6F5D211328694DAB8A7E4 /* Sources */,
+				77E429B76AD413198695A8AC /* Frameworks */,
+				3A20DFD15098A598688E9A0F /* Embed Frameworks */,
+				E8E815FC49E12750079AE2FE /* BuildPythonStdlib */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PythonSpike;
+			packageProductDependencies = (
+			);
+			productName = PythonSpike;
+			productReference = 02638004F06CC2BD4C448180 /* PythonSpike.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C69C73A075B91F0576D2B626 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 1206FB7870A6FB91261FEE68 /* Build configuration list for PBXProject "Golf" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6B4108B65FAB5C9999AD180E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				729B55F2756A66DBC707BB2E /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+				D266C7E2F6ACAF16D62D82AC /* XCLocalSwiftPackageReference "GolfKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 645630E2EAF73BE6102308BF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CE275002A47190CF7D2471C6 /* Golf */,
+				99B91455904CF2A6C842B2FB /* GolfDesignSnapshotTests */,
+				E93195AD9C13705D59D6E75C /* PythonSpike */,
+				CD76A6AF29251FA98D46AEF6 /* PythonSpikeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0771B01FCFE6BC8664CE9215 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9F18052F67B1AABB04CF297 /* Assets.xcassets in Resources */,
+				F07833B9C20C29EBF0D6476B /* BackdropSources.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEAFD20964432C131D131046 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29C2FDFC924437CAE037B054 /* galleryMatchesBaseline.gallery-focus-ipad.png in Resources */,
+				8B0861B7C2B141BFFD5DDA12 /* galleryMatchesBaseline.gallery-focus-phone.png in Resources */,
+				81A698C8F3E5CD40FA2206FB /* galleryMatchesBaseline.gallery-golf-ipad.png in Resources */,
+				42E229E42523A0BD16E949E4 /* galleryMatchesBaseline.gallery-golf-phone.png in Resources */,
+				A1273DC00EBDDFEC9223BEEF /* galleryMatchesBaseline.gallery-night-ipad.png in Resources */,
+				A8D701076E69F8B7EF9D3C77 /* galleryMatchesBaseline.gallery-night-phone.png in Resources */,
+				1A8BBEE2E3FD2A9D539A8176 /* galleryMatchesBaseline.gallery-poker-ipad.png in Resources */,
+				EDD4D7FFC2FA55519EF0D8D8 /* galleryMatchesBaseline.gallery-poker-phone.png in Resources */,
+				488D26ACFA852BAC4AAFB54C /* galleryMatchesBaseline.gallery-pool-ipad.png in Resources */,
+				DE40C97939BE39A377286ECF /* galleryMatchesBaseline.gallery-pool-phone.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		E8E815FC49E12750079AE2FE /* BuildPythonStdlib */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = BuildPythonStdlib;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nsource \"$PROJECT_DIR/Vendor/Python/Python.xcframework/build/utils.sh\"\ninstall_python \"Vendor/Python/Python.xcframework\"\ncp \"$PROJECT_DIR/GolfKit/Sources/GolfEngine/Resources/engine-bundle.json\" \"$CODESIGNING_FOLDER_PATH/engine-bundle.json\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2B3C27C591C4B6A174605ADB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9C6CA3B732F6731919623C9 /* SpikeEngineSmokeTests.swift in Sources */,
+				1ECF317F696D66A939C4E88C /* TranscriptTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81C4FB93AEDA57A9401257DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E9FE6EC1981DD61B15B76E7A /* GalleryRender.swift in Sources */,
+				5B17E362E738DA81978B402A /* GallerySnapshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B919B54CFB23F25246017036 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD4081C2840A371947FFD67B /* ComponentGallery.swift in Sources */,
+				1C014B72BCF49EA58B16634B /* GolfApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BAF6F5D211328694DAB8A7E4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				335535B78ABCED336A3D99BC /* PythonSpikeApp.swift in Sources */,
+				892C78B56BC94CA51436D513 /* SpikeEngine.swift in Sources */,
+				E3F555D1023A8EA45DD010E4 /* SpikeMeasureMarker.c in Sources */,
+				7699384C98D40AFFA8C6F4FD /* SpikeMeasurement.swift in Sources */,
+				3E16AA1C3EAFD4916C9FE457 /* SpikeShim.c in Sources */,
+				4399ABC69C185231F2E680DB /* Transcript.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B958BEFD54749A7863B942AA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CE275002A47190CF7D2471C6 /* Golf */;
+			targetProxy = 1F86E125264E6B8D731F7CAB /* PBXContainerItemProxy */;
+		};
+		BB86C44B45AED92CFCE628FA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E93195AD9C13705D59D6E75C /* PythonSpike */;
+			targetProxy = 4C34B60B12118A2505E274CB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1A543A4A7D0E2337135FA3BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		23FA80BC6DBAE7CC9F9E8C13 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2A14CB79F8F29E6F52E82D05 /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Golf/Info.plist;
+				INFOPLIST_PREPROCESS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sleptsov.golf;
+				PRODUCT_NAME = Golf;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2C01B6DF3C32CBCC82FFE688 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		34FFBD7EC34FC5704A086D8F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Golf.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Golf";
+			};
+			name = Debug;
+		};
+		428AECC079BBD4F62EF069CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PythonSpike.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PythonSpike";
+			};
+			name = Debug;
+		};
+		790C0FF418F46E729E01F890 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PythonSpike.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PythonSpike";
+			};
+			name = Release;
+		};
+		8928C49593EF8EF59779419D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/Python\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sleptsov.golf.spike;
+				PRODUCT_NAME = PythonSpike;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "PythonSpike/PythonSpike-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = 1;
+				USER_SCRIPT_SANDBOXING = NO;
+			};
+			name = Release;
+		};
+		C65C839A13387B112B507252 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/Python\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sleptsov.golf.spike;
+				PRODUCT_NAME = PythonSpike;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "PythonSpike/PythonSpike-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = 1;
+				USER_SCRIPT_SANDBOXING = NO;
+			};
+			name = Debug;
+		};
+		EA0E1BA9FF6CE2729A7A6FDA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Golf.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Golf";
+			};
+			name = Release;
+		};
+		FAA3A47367F74F69D9A2CAD7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BC26C85E733B6DD73D7BE2EE /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Golf/Info.plist;
+				INFOPLIST_PREPROCESS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sleptsov.golf;
+				PRODUCT_NAME = Golf;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1206FB7870A6FB91261FEE68 /* Build configuration list for PBXProject "Golf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A543A4A7D0E2337135FA3BC /* Debug */,
+				2C01B6DF3C32CBCC82FFE688 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		685E9B58C7B12B32EC78518F /* Build configuration list for PBXNativeTarget "PythonSpike" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C65C839A13387B112B507252 /* Debug */,
+				8928C49593EF8EF59779419D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8DF148B11AA445A11085D497 /* Build configuration list for PBXNativeTarget "GolfDesignSnapshotTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34FFBD7EC34FC5704A086D8F /* Debug */,
+				EA0E1BA9FF6CE2729A7A6FDA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AEFD5678E6099DB54644CFA6 /* Build configuration list for PBXNativeTarget "PythonSpikeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				428AECC079BBD4F62EF069CE /* Debug */,
+				790C0FF418F46E729E01F890 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D03E7C769EF05DB1AE0ABDAF /* Build configuration list for PBXNativeTarget "Golf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FAA3A47367F74F69D9A2CAD7 /* Debug */,
+				23FA80BC6DBAE7CC9F9E8C13 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D266C7E2F6ACAF16D62D82AC /* XCLocalSwiftPackageReference "GolfKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = GolfKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		729B55F2756A66DBC707BB2E /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.19.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1A68F5AEE8C23C12B7CB0103 /* SnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 729B55F2756A66DBC707BB2E /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTesting;
+		};
+		7404B824DAB220A29D6AAF1E /* GolfDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GolfDesign;
+		};
+		D52DCE48A8B954F33E52EDD0 /* GolfFeatures */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GolfFeatures;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C69C73A075B91F0576D2B626 /* Project object */;
+}
