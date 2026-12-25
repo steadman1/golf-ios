@@ -17,10 +17,12 @@ This file says where the port stands and what happens next. It does not replace 
 
 ## 1. Where the port stands
 
-**There is no playable app yet**, but both halves of the foundation are now in one package, `GolfKit`, on `alex-qwen`:
+**First playable (P1) is built on `alex-qwen`.** You can open the app, tap Play Solo, play a full game against Golfbot by tapping (including House rules: bonus swaps, Socialism, Beggars guesses, Fantastic 4, lock, peek, burn), see the results, play again, resume after relaunch, or leave to Home:
 
 - **Design system, Xcode project and offline-engine proof**, from Spencer's branch.
-- **Models, moves and networking**, rebuilt from Alex's package. Swift now plays whole games of Practice, Fog of War and Rule Bonanza against a real GolfBot server, over HTTP and WebSocket. This has run on Windows only.
+- **Models, moves and networking**, rebuilt from Alex's package, plus `TableLayout`, `Destination`, `TableAction`, `TapRules`, `TablePrompt`, `ResultWords`, `CardNames`, `CardArt`, `AppConfiguration`, `Router`, and `AppModel`.
+- **First-playable screens:** `HomeView`, `RootView`, `TableView`, `CardView`, `ChoiceDialog`, and `ResultsView`, wired in `GolfApp`.
+- **How Spencer runs it on an iPhone or Simulator:** open `Golf.xcodeproj`, choose an iPhone, and either add the launch argument `-api-base-url https://sleptsov.dev/golf/` in the `Golf` scheme (Debug) or build with the `Release` configuration.
 
 | Measure | 24 Dec, morning | Now |
 |---|---|---|

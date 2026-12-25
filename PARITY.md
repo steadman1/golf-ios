@@ -57,6 +57,7 @@ Checked on Windows only, against GolfBot `5b0f48f`, which is newer than the pin 
 | `A` Table socket and session cookie | built | `TableConnectionTests.swift`; `LiveServerTests.swift` against a local debug server |
 | `D1 §5`, `E §6.4` Session, presence and queues | built | `SessionStoreTests.swift`, `PresenceStoreTests.swift`, `PresenceTests.swift` over `Fixtures/answers.json`; `LiveServerTests.swift`. No screens |
 | `D2 §4`, `C2 §5` The table's store | built | `TableStoreTests.swift`; `LiveServerTests.swift` |
+| `P1` First playable (Play Solo by tapping, table, results, Home) | built | `TableLayoutTests.swift`, `DestinationTests.swift`, `TableActionTests.swift`, `TapRulesTests.swift`, `TablePromptTests.swift`, `ResultWordsTests.swift`, `CardNamesTests.swift`, `CardArtTests.swift`, `AppConfigurationTests.swift`, `AppModelTests.swift`, `TableRenderTests.swift`, `LiveServerTests.swift`, and `GolfUITests/PlayTests.swift` in the iOS Simulator |
 | Rule Bonanza (`limited_modes.py`) | todo | Models, queue and moves built; whole games played in `LiveServerTests.swift`. No screens |
 | Fog of War (`limited_modes.py`) | todo | As Rule Bonanza |
 

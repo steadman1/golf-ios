@@ -4,8 +4,10 @@ import GolfCore
 import GolfDesign
 import GolfTable
 import GolfTestSupport
+import ImageIO
 import SwiftUI
 import Testing
+import UniformTypeIdentifiers
 
 @MainActor @Suite struct TableRenderTests {
     @Test(arguments: CapturedTable.kinds)
@@ -24,8 +26,28 @@ import Testing
                 let image = try #require(renderer.cgImage, "\(capture) at \(size) failed to render")
                 #expect(image.width > 0 && image.height > 0)
                 #expect(!isBlank(image), "\(capture) at \(size) rendered blank")
+                if size.width == 375, capture.index == 0 {
+                    writePNG(image, name: "\(kind)-375x667.png")
+                }
             }
         }
+    }
+
+    private func writePNG(_ image: CGImage, name: String) {
+        guard let dir = ProcessInfo.processInfo.environment["TABLE_RENDER_DIR"] else { return }
+        let folder = URL(fileURLWithPath: dir, isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent(name)
+        guard
+            let dest = CGImageDestinationCreateWithURL(
+                url as CFURL,
+                UTType.png.identifier as CFString,
+                1,
+                nil
+            )
+        else { return }
+        CGImageDestinationAddImage(dest, image, nil)
+        CGImageDestinationFinalize(dest)
     }
 
     private func isBlank(_ image: CGImage) -> Bool {
