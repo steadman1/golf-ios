@@ -102,6 +102,29 @@ jobs:
           fi
           swiftlint --config .swiftlint.yml
 
+  project:
+    name: Project file
+    runs-on: xcode-27
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Generate Golf.xcodeproj
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen generate
+
+      - name: Upload generated project
+        uses: actions/upload-artifact@v4
+        with:
+          name: project
+          path: Golf.xcodeproj
+
+      - name: Check Golf.xcodeproj matches project.yml
+        run: git diff --exit-code -- Golf.xcodeproj
+
   unit:
     name: Swift tests
     runs-on: xcode-27
@@ -137,16 +160,12 @@ jobs:
           done
 
       - name: Test — xcodebuild test (snapshot tests, iOS Simulator)
+        id: snapshots
         if: ${{ !cancelled() }}
-        # DESIGN §16.2 step 4, M0 scope: the snapshot tests run on an iPhone
-        # simulator (the full step — iPhone AND iPad, store/engine/UI smoke —
-        # comes with M1's contract tests). The device is whichever iPhone the
-        # runner has; the baselines are theme/size renders, not device ones.
-        # SNAPSHOT_TESTING_RECORD=never: a missing or changed baseline must
-        # fail the run, never re-record itself into a pass (the library's
-        # default records missing snapshots and would go green silently).
+        # TEST_RUNNER_SNAPSHOT_TESTING_RECORD=never: xcodebuild only forwards
+        # TEST_RUNNER_-prefixed variables to the simulator test runner.
         env:
-          SNAPSHOT_TESTING_RECORD: never
+          TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
         run: |
           UDID=$(xcrun simctl list devices available --json | python3 -c '
           import json, sys
@@ -158,11 +177,29 @@ jobs:
                       sys.exit(0)
           sys.exit(1)
           ') || { echo "::error title=No simulator::no available iPhone simulator on this runner"; exit 1; }
+          echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
           echo "Running snapshot tests on simulator $UDID"
           xcodebuild test \
             -project Golf.xcodeproj \
             -scheme Golf \
             -destination "platform=iOS Simulator,id=$UDID"
+
+      - name: Record changed or missing snapshots
+        if: failure() && steps.snapshots.outcome == 'failure'
+        env:
+          TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
+        run: |
+          xcodebuild test \
+            -project Golf.xcodeproj \
+            -scheme Golf \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" || true
+
+      - name: Upload snapshot pictures
+        if: failure() && steps.snapshots.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: GolfKit/Tests/GolfDesignSnapshotTests/__Snapshots__
 
       - name: Build — Golf (iOS Simulator)
         if: ${{ !cancelled() }}
@@ -171,7 +208,15 @@ jobs:
             -project Golf.xcodeproj \
             -scheme Golf \
             -destination 'generic/platform=iOS Simulator' \
-            -configuration Debug
+            -configuration Debug \
+            -derivedDataPath build
+
+      - name: Check GolfAPIBaseURL in built app
+        if: ${{ !cancelled() }}
+        run: |
+          actual="$(plutil -extract GolfAPIBaseURL raw build/Build/Products/Debug-iphonesimulator/Golf.app/Info.plist)"
+          echo "Built GolfAPIBaseURL: $actual"
+          [ "$actual" = "http://localhost:8000/golf/" ] || { echo "::error::GolfAPIBaseURL is '$actual', not 'http://localhost:8000/golf/'"; exit 1; }
 
   spike:
     name: Python spike

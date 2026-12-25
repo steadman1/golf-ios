@@ -78,15 +78,20 @@ targets:
     platform: iOS
     sources:
       - path: GolfKit/Tests/GolfDesignSnapshotTests
+        type: syncedFolder
         # The recorded baselines are generated artifacts, not sources —
         # without the exclusion XcodeGen bakes the PNGs in as build inputs
         # and a re-record (which rewrites them) breaks the next build.
-        exclude:
+        excludes:
           - __Snapshots__
     dependencies:
       - target: Golf
       - package: GolfKit
         product: GolfDesign
+      - package: GolfKit
+        product: GolfTable
+      - package: GolfKit
+        product: GolfFeatures
       - package: SnapshotTesting
         product: SnapshotTesting
     settings:
@@ -94,6 +99,19 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Golf.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Golf"
         BUNDLE_LOADER: "$(TEST_HOST)"
+
+  GolfUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: GolfUITests
+        type: syncedFolder
+    dependencies:
+      - target: Golf
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Golf
 
   # M0 CPython spike (DESIGN §3.1 D13–D14, §6.7, §17-M0): a bare app target
   # that embeds the official PEP 730 Python iOS XCFramework and runs
@@ -179,6 +197,7 @@ schemes:
       targets:
         Golf: all
         GolfDesignSnapshotTests: [test]
+        GolfUITests: [test]
     run:
       config: Debug
     test:
@@ -187,6 +206,15 @@ schemes:
         - GolfDesignSnapshotTests
     archive:
       config: Release
+  GolfUITests:
+    build:
+      targets:
+        Golf: all
+        GolfUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - GolfUITests
   # The spike's scheme (CI builds it for the simulator; the Golf scheme is
   # untouched — the spike gates nothing in the app, DESIGN §17-M0).
   PythonSpike:
