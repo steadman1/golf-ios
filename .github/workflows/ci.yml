@@ -190,7 +190,7 @@ jobs:
           echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
           echo "Running snapshot tests on simulator $UDID"
           python3 -c '
-          import subprocess, sys
+          import os, signal, subprocess, sys
           cmd = [
               "xcodebuild", "test",
               "-project", "Golf.xcodeproj",
@@ -200,10 +200,12 @@ jobs:
               "-test-timeouts-enabled", "YES",
               "-default-test-execution-time-allowance", "240",
           ]
+          proc = subprocess.Popen(cmd, start_new_session=True)
           try:
-              sys.exit(subprocess.run(cmd, timeout=900).returncode)
+              sys.exit(proc.wait(timeout=780))
           except subprocess.TimeoutExpired:
-              print("::error::xcodebuild snapshot test hung past 900s", flush=True)
+              os.killpg(proc.pid, signal.SIGKILL)
+              print("::error::xcodebuild snapshot test hung past 780s", flush=True)
               sys.exit(124)
           ' "$UDID"
 
@@ -213,7 +215,7 @@ jobs:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
         run: |
           python3 -c '
-          import subprocess, sys
+          import os, signal, subprocess, sys
           cmd = [
               "xcodebuild", "test",
               "-project", "Golf.xcodeproj",
@@ -223,14 +225,17 @@ jobs:
               "-test-timeouts-enabled", "YES",
               "-default-test-execution-time-allowance", "240",
           ]
+          proc = subprocess.Popen(cmd, start_new_session=True)
           try:
-              subprocess.run(cmd, timeout=480)
+              proc.wait(timeout=360)
           except subprocess.TimeoutExpired:
-              print("::warning::xcodebuild snapshot record hung past 480s", flush=True)
+              os.killpg(proc.pid, signal.SIGKILL)
+              print("::warning::xcodebuild snapshot record hung past 360s", flush=True)
           ' "$SIMULATOR_UDID" || true
 
       - name: Upload snapshot pictures
         if: failure() && steps.snapshots.outcome == 'failure'
+        timeout-minutes: 3
         uses: actions/upload-artifact@v4
         with:
           name: pictures
