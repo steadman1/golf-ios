@@ -1,0 +1,258 @@
+import Foundation
+import GolfAPI
+import GolfCore
+import GolfTestSupport
+import Testing
+
+/// The table the player is at. web: `move`, app.js:3866-3903, and board.js:3873-3932
+@MainActor @Suite(.timeLimit(.minutes(1))) final class TableStoreTests {
+    private let transport = FakeTransport()
+    private let sockets = FakeSockets()
+    private let clock = ManualClock()
+    private var told: [String] = []
+
+    private struct Visit {
+        let store: TableStore
+        let session: SessionStore
+        let socket: FakeSocket
+        let following: Task<Void, Never>
+    }
+
+    /// Sits down at the reference game, version 5, unless told otherwise.
+    private func sitDown(
+        at name: String = "choose", _ change: (inout [String: Any]) -> Void = { _ in }
+    ) async throws -> Visit {
+        let environment = try environment()
+        let client = LiveAPIClient(environment: environment, transport: transport)
+        let session = SessionStore(client: client, storage: FakeStorage())
+        let table: TableSnapshot = try reference(name) {
+            $0["version"] = 5
+            change(&$0)
+        }
+        let connection = try TableConnection(
+            tableID: table.id, environment: environment, client: client, sockets: sockets,
+            clock: clock)
+        let store = TableStore(
+            table: table, connection: connection, client: client, session: session,
+            notify: { [weak self] in self?.told.append($0) })
+        let following = Task { await store.follow() }
+        await store.setActive(true)
+        var opened = sockets.opened.makeAsyncIterator()
+        return Visit(
+            store: store, session: session, socket: try #require(await opened.next()),
+            following: following)
+    }
+
+    private func path(_ visit: Visit, _ route: String) -> String {
+        "api/lobbies/\(visit.store.table.id)/\(route)"
+    }
+
+    private func answer(
+        _ name: String, version: Int, _ change: (inout [String: Any]) -> Void = { _ in }
+    ) throws -> FakeTransport.Answer {
+        .status(
+            200,
+            try referenceData(name) {
+                $0["version"] = version
+                change(&$0)
+            })
+    }
+
+    private var moves: [String] {
+        get async throws {
+            try await transport.bodies.compactMap { try jsonObject($0)["action"] as? String }
+        }
+    }
+
+    // MARK: - Moves
+
+    @Test func aMovePlaysAndItsAnswerIsShown() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "action"), try answer("drawn", version: 6))
+        visit.store.selection = [.draw]
+        #expect(await visit.store.send(.draw))
+        #expect(visit.store.table.version == 6 && visit.store.selection.isEmpty)
+        #expect(!visit.store.isSending && told.isEmpty)
+        #expect(visit.session.tableID == visit.store.table.id)
+        await visit.store.close()
+    }
+
+    /// web: "after a flip the only card that can move is the one just revealed"
+    @Test func theCardJustTurnedOverIsSelected() async throws {
+        let visit = try await sitDown()
+        await transport.route(
+            path(visit, "action"),
+            try answer("revealed", version: 6) { $0["viewer"] = 0 })
+        #expect(await visit.store.send(.flip(index: 2)))
+        #expect(visit.store.selection == [.hand(player: visit.store.table.viewer, index: 2)])
+        await visit.store.close()
+    }
+
+    /// The table moved on while the answer was on its way.
+    @Test func anAnswerAlreadyOutOfDateSelectsNothing() async throws {
+        let visit = try await sitDown()
+        await transport.route(
+            path(visit, "action"), try answer("revealed", version: 6) { $0["viewer"] = 0 })
+        await transport.hold(path(visit, "action"))
+        let move = Task { await visit.store.send(.flip(index: 2)) }
+        #expect(await eventually { await transport.isHolding })
+        visit.socket.deliver(try referenceData("drawn") { $0["version"] = 7 })
+        #expect(await eventually { visit.store.table.version == 7 })
+        await transport.release()
+        #expect(await move.value)
+        #expect(visit.store.table.version == 7 && visit.store.selection.isEmpty)
+        await visit.store.close()
+    }
+
+    @Test(arguments: [
+        (FakeTransport.Answer.failure(.timedOut), "Can't reach Golf. Check your connection."),
+        (.status(422, Data(#"{"detail":"That card is locked."}"#.utf8)), "That card is locked."),
+        (.status(200, Data("{nope".utf8)), "The server could not complete the request."),
+    ])
+    func aFailedMoveSaysWhyAndIsNotRepeated(
+        answer: FakeTransport.Answer, words: String
+    ) async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "action"), answer)
+        #expect(await !visit.store.send(.draw))
+        #expect(told == [words])
+        #expect(try await moves == ["draw"])
+        #expect(!visit.store.isSending, "the player can try again")
+        await visit.store.close()
+    }
+
+    /// The server knows why a move cannot be made, and the player is told.
+    @Test func aMoveTheTableDoesNotOfferIsStillAnswered() async throws {
+        let visit = try await sitDown()
+        await transport.route(
+            path(visit, "action"), .status(422, Data(#"{"detail":"Not now."}"#.utf8)))
+        #expect(await !visit.store.send(.endTurn))
+        #expect(told == ["Not now."])
+        await visit.store.close()
+    }
+
+    /// Only the latest flip waits, and it goes out once the move before it has landed.
+    @Test func aFlipTappedDuringAnotherMoveIsKept() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "action"), try answer("choose", version: 6))
+        await transport.hold(path(visit, "action"))
+        let first = Task { await visit.store.send(.flip(index: 2)) }
+        #expect(await eventually { await transport.isHolding })
+        #expect(visit.store.isSending)
+        #expect(await !visit.store.send(.discard), "anything else is turned away")
+        #expect(await !visit.store.send(.flip(index: 3)))
+        #expect(await !visit.store.send(.draw))
+        await transport.release()
+        #expect(await first.value)
+        #expect(await eventually { (try? await self.moves) == ["flip", "draw"] })
+        await visit.store.close()
+    }
+
+    @Test func aKeptFlipThatIsNoLongerLegalIsDropped() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "action"), try answer("drawn", version: 6))
+        await transport.hold(path(visit, "action"))
+        let first = Task { await visit.store.send(.draw) }
+        #expect(await eventually { await transport.isHolding })
+        #expect(await !visit.store.send(.draw))
+        await transport.release()
+        #expect(await first.value)
+        #expect(await eventually { !visit.store.isSending })
+        #expect(try await moves == ["draw"])
+        await visit.store.close()
+    }
+
+    // MARK: - The connection
+
+    @Test func aNewPhaseClearsTheSelection() async throws {
+        let visit = try await sitDown()
+        visit.store.selection = [.discard]
+        visit.socket.deliver(try referenceData("choose") { $0["version"] = 6 })
+        #expect(await eventually { visit.store.table.version == 6 })
+        #expect(visit.store.selection == [.discard], "the choice is still the same one")
+        visit.socket.deliver(try referenceData("drawn") { $0["version"] = 7 })
+        #expect(await eventually { visit.store.table.version == 7 })
+        #expect(visit.store.selection.isEmpty)
+        await visit.store.close()
+    }
+
+    @Test func aLostConnectionIsSaidOnce() async throws {
+        let visit = try await sitDown()
+        visit.socket.deliver(try referenceData("choose") { $0["version"] = 6 })
+        #expect(await eventually { visit.store.connection == .live })
+        visit.socket.close()
+        #expect(await eventually { visit.store.connection == .reconnecting })
+        #expect(told == ["Reconnecting to the table…"])
+        await visit.store.close()
+    }
+
+    @Test func aConnectionThatNeverOpenedIsNotAnnounced() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "state"), try answer("choose", version: 5))
+        visit.socket.close()
+        #expect(await eventually { visit.store.connection == .reconnecting })
+        #expect(told.isEmpty)
+        await visit.store.close()
+    }
+
+    @Test func aSeatThatIsGoneIsGivenUp() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "state"), .status(404))
+        visit.socket.close()
+        #expect(await eventually { visit.store.connection == .seatLost })
+        #expect(visit.session.tableID == nil)
+        await visit.store.close()
+    }
+
+    @Test func aNoticeOnSittingDownIsTold() async throws {
+        let visit = try await sitDown { $0["resume_notice"] = "Your game was kept." }
+        #expect(await eventually { !self.told.isEmpty })
+        #expect(told == ["Your game was kept."])
+        await visit.store.close()
+    }
+
+    // MARK: - Leaving
+
+    @Test func leavingGivesUpTheSeat() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "leave"), .status(200))
+        #expect(await visit.store.leave())
+        #expect(visit.session.tableID == nil)
+        await visit.following.value
+    }
+
+    @Test func aFailureToLeaveSaysWhyAndStays() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "leave"), .failure(.timedOut))
+        #expect(await !visit.store.leave())
+        #expect(told == ["Can't reach Golf. Check your connection."])
+        #expect(visit.session.tableID == visit.store.table.id)
+        await visit.store.close()
+    }
+
+    /// The answer is for a page the player is no longer on.
+    @Test func anAnswerAfterLeavingChangesNothing() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "action"), .status(422, Data(#"{"detail":"No."}"#.utf8)))
+        await transport.hold(path(visit, "action"))
+        let move = Task { await visit.store.send(.draw) }
+        #expect(await eventually { await transport.isHolding })
+        await visit.store.close()
+        await transport.release()
+        #expect(await !move.value)
+        #expect(told.isEmpty && visit.store.table.version == 5)
+    }
+
+    @Test func emotesAndVoidOffersGoOut() async throws {
+        let visit = try await sitDown()
+        await transport.route(path(visit, "emote"), try answer("choose", version: 5))
+        await transport.route(path(visit, "void-offer"), try answer("choose", version: 6))
+        await transport.route(path(visit, "void-reply"), .failure(.timedOut))
+        #expect(await visit.store.emote("wow"))
+        #expect(await visit.store.offerVoid())
+        #expect(visit.store.table.version == 6)
+        #expect(await !visit.store.answerVoid(accept: false))
+        #expect(told == ["Can't reach Golf. Check your connection."])
+        await visit.store.close()
+    }
+}
