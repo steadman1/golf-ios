@@ -192,13 +192,16 @@ public struct TableBoardView: View {
 
     public var body: some View {
         GeometryReader { proxy in
+            let topInset = Double(proxy.safeAreaInsets.top)
+            let bottomInset = Double(proxy.safeAreaInsets.bottom)
+            let fullSize = CGSize(
+                width: proxy.size.width,
+                height: proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom
+            )
             let drawCount = table.game?.drawCount ?? 0
             let layout = TableLayout(
-                size: proxy.size,
-                insets: SafeInsets(
-                    top: Double(proxy.safeAreaInsets.top),
-                    bottom: Double(proxy.safeAreaInsets.bottom)
-                ),
+                size: fullSize,
+                insets: SafeInsets(top: topInset, bottom: bottomInset),
                 drawCount: drawCount
             )
             let myPalette = Palette.seat(table.viewer % 8, in: theme)
@@ -206,7 +209,11 @@ public struct TableBoardView: View {
             ZStack {
                 Backdrop(theme: theme)
                 if let game = table.game {
-                    boardContent(game: game, layout: layout)
+                    boardContent(
+                        game: game,
+                        layout: layout,
+                        topInset: proxy.safeAreaInsets.top
+                    )
                 } else {
                     waitingView(unit: layout.unit)
                 }
@@ -214,15 +221,19 @@ public struct TableBoardView: View {
                     updateOverlay(unit: layout.unit)
                 }
             }
-            .frame(width: proxy.size.width, height: proxy.size.height)
+            .frame(width: fullSize.width, height: fullSize.height)
+            .offset(y: -proxy.safeAreaInsets.top)
             .golfUnit(layout.unit)
             .golfPalette(myPalette)
         }
-        .ignoresSafeArea()
     }
 
     @ViewBuilder
-    private func boardContent(game: GameState, layout: TableLayout) -> some View {
+    private func boardContent(
+        game: GameState,
+        layout: TableLayout,
+        topInset: CGFloat
+    ) -> some View {
         let opponent = opponentSeat(in: game)
         let deriver = MoveDeriver(table: table)
         let targets = destinationMap(deriver: deriver)
@@ -235,6 +246,7 @@ public struct TableBoardView: View {
                 game: game,
                 opponent: opponent,
                 layout: layout,
+                topInset: topInset,
                 onOpenMenu: onOpenMenu
             )
             HandView(

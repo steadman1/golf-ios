@@ -8,6 +8,7 @@ struct TagViews: View {
     let game: GameState
     let opponent: Int
     let layout: TableLayout
+    let topInset: CGFloat
     let onOpenMenu: () -> Void
 
     @Environment(\.theme) private var theme
@@ -62,7 +63,8 @@ struct TagViews: View {
                     .padding(.horizontal, Unit.rem(1.2, unit: unit))
                 }
                 .padding(.horizontal, framePad)
-                .padding(side == .theirs ? .bottom : .top, framePad)
+                .padding(.top, side == .theirs ? topInset : framePad)
+                .padding(.bottom, side == .theirs ? framePad : 0)
             }
             .frame(width: place.size.width, height: place.size.height)
             .accessibilityElement(children: .combine)
@@ -133,7 +135,8 @@ struct TagViews: View {
                     .padding(.horizontal, Unit.rem(0.5, unit: unit))
                 }
                 .padding(.horizontal, framePad)
-                .padding(side == .theirs ? .bottom : .top, bandHeight)
+                .padding(.top, side == .theirs ? topInset : bandHeight)
+                .padding(.bottom, side == .theirs ? bandHeight : 0)
 
                 if let turnText {
                     Text(turnText)
