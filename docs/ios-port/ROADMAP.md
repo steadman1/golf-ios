@@ -180,6 +180,8 @@ Consolidate ─▶ M1 ─▶ M2 ─▶ M3 ─▶ M4 ─▶ M5 ─▶ M6 ─▶ M
                  GolfBot server work ──────────┴──────┘
 ```
 
+**Everything left now has a written plan.** Start at the [master plan](../superpowers/plans/2026-12-24-p0-remaining-features.md): it lists what can be built today, what is blocked and by whom, and links eight plans in order. The first, [P1](../superpowers/plans/2026-12-24-p1-first-playable.md), ends with a whole solo game played in the iOS simulator. The plans follow the milestones below and add no scope.
+
 DESIGN's milestones stand, with four changes: a device checkpoint before the full table is polished, missing components given an owner, server work started early, and M7 split so offline does not wait for puzzles.
 
 ### M1: Models and networking
@@ -198,7 +200,7 @@ DESIGN's milestones stand, with four changes: a device checkpoint before the ful
 
 ### Checkpoint: first real move on an iPhone
 
-Alex's plan A, using `GolfDesign` and a plain table: start Practice, flip, take a turn, lock and unlock, then join a browser host. Run the CPython spike on the same phone. This tests the two riskiest assumptions before the expensive table work.
+P1 reaches this in the simulator first, without a phone. On the phone: Alex's plan A, using `GolfDesign` and a plain table: start Practice, flip, take a turn, lock and unlock, then join a browser host. Run the CPython spike on the same phone. This tests the two riskiest assumptions before the expensive table work.
 
 ### M2–M3: The table
 
