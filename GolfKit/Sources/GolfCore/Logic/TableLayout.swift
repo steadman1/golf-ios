@@ -220,7 +220,9 @@ public struct TableLayout: Equatable, Sendable {
         }
         return nil
     }
+}
 
+extension TableLayout {
     // MARK: - Layout geometry
 
     private func rem(_ value: Double) -> Double {

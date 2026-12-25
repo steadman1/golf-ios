@@ -36,6 +36,20 @@
                ReferencedContainer = "container:Golf.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8D6A713FB5B192A794F03A40"
+               BuildableName = "GolfUITests.xctest"
+               BlueprintName = "GolfUITests"
+               ReferencedContainer = "container:Golf.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

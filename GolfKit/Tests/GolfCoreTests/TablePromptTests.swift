@@ -12,7 +12,17 @@ import Testing
     }
 
     @Test func allTwentyFourRowsOfC1Section81() throws {
-        let rows: [Row] = [
+        let rows = Self.spectatorAndSetupRows + Self.otherPlayerRows + Self.myTurnRows
+        for row in rows {
+            let table: TableSnapshot = try reference("choose", changing: row.mutate)
+            let prompt = TablePrompt(table: table)
+            #expect(prompt?.text == row.expectedText, "row \(row.name)")
+            #expect(prompt?.side == row.expectedSide, "row \(row.name)")
+        }
+    }
+
+    private static var spectatorAndSetupRows: [Row] {
+        [
             // 1. closed, spectator
             Row(
                 name: "1: closed spectator",
@@ -126,6 +136,11 @@ import Testing
                 expectedText: "Waiting for opening flips…",
                 expectedSide: .theirs
             ),
+        ]
+    }
+
+    private static var otherPlayerRows: [Row] {
+        [
             // 8a. guess, someone else guessing your card
             Row(
                 name: "8a: guessing your card",
@@ -237,6 +252,11 @@ import Testing
                 expectedText: "Golfbot's turn",
                 expectedSide: .theirs
             ),
+        ]
+    }
+
+    private static var myTurnRows: [Row] {
+        [
             // 12. choose
             Row(
                 name: "12: choose",
@@ -351,13 +371,6 @@ import Testing
                 expectedSide: .mine
             ),
         ]
-
-        for row in rows {
-            let table: TableSnapshot = try reference("choose", changing: row.mutate)
-            let prompt = TablePrompt(table: table)
-            #expect(prompt?.text == row.expectedText, "row \(row.name)")
-            #expect(prompt?.side == row.expectedSide, "row \(row.name)")
-        }
     }
 
     @Test(arguments: CapturedTable.kinds)

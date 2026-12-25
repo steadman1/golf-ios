@@ -100,100 +100,118 @@ import Testing
             guard table.acceptsMoves, let game = table.game else { continue }
             if let draft = table.draft, !draft.done { continue }
 
-            let deriver = MoveDeriver(table: table)
-            let legal = game.legal
+            let reached = gatherReachedMoves(table: table, game: game)
+            verifyAllLegalReached(legal: game.legal, reached: reached, capture: capture)
+        }
+    }
 
-            var spots: [TableSpot] = [.held, .card(.draw), .card(.discard)]
-            for seat in game.players.indices {
-                for index in 0..<game.players[seat].count {
-                    spots.append(.card(.hand(player: seat, index: index)))
-                }
+    private func gatherReachedMoves(table: TableSnapshot, game: GameState) -> Set<Move> {
+        let deriver = MoveDeriver(table: table)
+        var spots: [TableSpot] = [.held, .card(.draw), .card(.discard)]
+        for seat in game.players.indices {
+            for index in 0..<game.players[seat].count {
+                spots.append(.card(.hand(player: seat, index: index)))
             }
+        }
 
-            var reached: Set<Move> = []
+        var reached: Set<Move> = []
+        for spot in spots {
+            if let flip = deriver.flip(at: spot) {
+                reached.insert(flip)
+            }
+            for dest in deriver.destinations(from: spot) {
+                reached.insert(dest.move)
+            }
+        }
+        for action in TableAction.allCases {
+            if let move = deriver.move(for: action, selection: []) {
+                reached.insert(move)
+            }
             for spot in spots {
-                if let flip = deriver.flip(at: spot) {
-                    reached.insert(flip)
-                }
-                for dest in deriver.destinations(from: spot) {
-                    reached.insert(dest.move)
-                }
-            }
-            for action in TableAction.allCases {
-                if let move = deriver.move(for: action, selection: []) {
+                if let move = deriver.move(for: action, selection: [spot]) {
                     reached.insert(move)
                 }
-                for spot in spots {
-                    if let move = deriver.move(for: action, selection: [spot]) {
-                        reached.insert(move)
-                    }
+            }
+        }
+        for ref in game.legal.pick {
+            reached.insert(.pick(ref))
+        }
+        if let choice = deriver.choice {
+            switch choice {
+            case .guess:
+                reached.insert(.guess(rank: 7, save: false))
+            case .arrange(let pairs):
+                for pair in pairs {
+                    reached.insert(.arrange(columns: pair))
                 }
+                reached.insert(.arrange(columns: nil))
             }
-            for ref in legal.pick {
-                reached.insert(.pick(ref))
-            }
-            if let choice = deriver.choice {
-                switch choice {
-                case .guess:
-                    reached.insert(.guess(rank: 7, save: false))
-                case .arrange(let pairs):
-                    for pair in pairs {
-                        reached.insert(.arrange(columns: pair))
-                    }
-                    reached.insert(.arrange(columns: nil))
-                }
-            }
+        }
+        return reached
+    }
 
-            for index in legal.flip {
-                #expect(reached.contains(.flip(index: index)), "\(capture) missing flip \(index)")
-            }
-            for index in legal.swap {
-                #expect(reached.contains(.swap(index: index)), "\(capture) missing swap \(index)")
-            }
-            if legal.draw {
-                #expect(reached.contains(.draw), "\(capture) missing draw")
-            }
-            if legal.discard {
-                #expect(reached.contains(.discard), "\(capture) missing discard")
-            }
-            if legal.endTurn {
-                #expect(reached.contains(.endTurn), "\(capture) missing endTurn")
-            }
-            for ref in legal.pick {
-                #expect(reached.contains(.pick(ref)), "\(capture) missing pick \(ref)")
-            }
-            if legal.trade.count == 2 {
-                for left in legal.trade[0] {
-                    for right in legal.trade[1] {
-                        #expect(
-                            reached.contains(.exchange(left, right)),
-                            "\(capture) missing trade \(left)->\(right)"
-                        )
-                        #expect(
-                            reached.contains(.exchange(right, left)),
-                            "\(capture) missing trade \(right)->\(left)"
-                        )
-                    }
+    private func verifyAllLegalReached(
+        legal: LegalMoves,
+        reached: Set<Move>,
+        capture: CapturedTable
+    ) {
+        for index in legal.flip {
+            #expect(reached.contains(.flip(index: index)), "\(capture) missing flip \(index)")
+        }
+        for index in legal.swap {
+            #expect(reached.contains(.swap(index: index)), "\(capture) missing swap \(index)")
+        }
+        if legal.draw {
+            #expect(reached.contains(.draw), "\(capture) missing draw")
+        }
+        if legal.discard {
+            #expect(reached.contains(.discard), "\(capture) missing discard")
+        }
+        if legal.endTurn {
+            #expect(reached.contains(.endTurn), "\(capture) missing endTurn")
+        }
+        verifySpecialLegalReached(legal: legal, reached: reached, capture: capture)
+    }
+
+    private func verifySpecialLegalReached(
+        legal: LegalMoves,
+        reached: Set<Move>,
+        capture: CapturedTable
+    ) {
+        for ref in legal.pick {
+            #expect(reached.contains(.pick(ref)), "\(capture) missing pick \(ref)")
+        }
+        if legal.trade.count == 2 {
+            for left in legal.trade[0] {
+                for right in legal.trade[1] {
+                    #expect(
+                        reached.contains(.exchange(left, right)),
+                        "\(capture) missing trade \(left)->\(right)"
+                    )
+                    #expect(
+                        reached.contains(.exchange(right, left)),
+                        "\(capture) missing trade \(right)->\(left)"
+                    )
                 }
             }
-            for pair in legal.arrange {
-                #expect(
-                    reached.contains(.arrange(columns: pair)),
-                    "\(capture) missing arrange \(pair)"
-                )
-            }
-            if legal.keepLayout {
-                #expect(reached.contains(.arrange(columns: nil)), "\(capture) missing keepLayout")
-            }
+        }
+        for pair in legal.arrange {
+            #expect(
+                reached.contains(.arrange(columns: pair)),
+                "\(capture) missing arrange \(pair)"
+            )
+        }
+        if legal.keepLayout {
+            #expect(reached.contains(.arrange(columns: nil)), "\(capture) missing keepLayout")
+        }
 
-            let hasAnyLegal =
-                !legal.flip.isEmpty || !legal.swap.isEmpty || legal.draw || legal.discard
-                || legal.endTurn || legal.bonus || legal.guess || !legal.pick.isEmpty
-                || !legal.arrange.isEmpty || legal.keepLayout
-                || (legal.trade.count == 2 && !legal.trade[0].isEmpty && !legal.trade[1].isEmpty)
-            if hasAnyLegal {
-                #expect(!reached.isEmpty, "\(capture) has legal moves but none reached")
-            }
+        let hasAnyLegal =
+            !legal.flip.isEmpty || !legal.swap.isEmpty || legal.draw || legal.discard
+            || legal.endTurn || legal.bonus || legal.guess || !legal.pick.isEmpty
+            || !legal.arrange.isEmpty || legal.keepLayout
+            || (legal.trade.count == 2 && !legal.trade[0].isEmpty && !legal.trade[1].isEmpty)
+        if hasAnyLegal {
+            #expect(!reached.isEmpty, "\(capture) has legal moves but none reached")
         }
     }
 }

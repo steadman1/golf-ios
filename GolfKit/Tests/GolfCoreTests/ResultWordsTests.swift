@@ -263,7 +263,9 @@ import Testing
             normalReady.main
                 == .play(label: "Ready", symbol: "checkmark.circle.fill", move: .nextRound)
         )
+    }
 
+    @Test func mainButtonRowsFinishedAndRated() throws {
         // 10: left
         let left = try #require(
             ResultWords(
