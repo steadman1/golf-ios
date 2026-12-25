@@ -1,6 +1,6 @@
 # GolfCore review remediation implementation plan
 
-> **Status, 24 December 2026:** R1–R3 are done. Hold R4–R6 until the package moves into `GolfKit`. The [unified roadmap](../../ios-port/ROADMAP.md#alexs-open-remediation-tasks-r4r6) recommends changing the retry, input-gating and same-version rules below to match the web client.
+> **Status, 24 December 2026: closed.** R1–R3 were done here. R4–R6 are covered by `TableConnection` and `MoveSender` in `GolfKit`, using the web's rules rather than the ones below. `Packages/GolfCore` no longer exists. See the [unified roadmap](../../ios-port/ROADMAP.md#4-where-the-two-codebases-disagreed).
 
 > **For agentic workers:** Use `superpowers:subagent-driven-development` with independent review per task, or `superpowers:executing-plans` for inline execution. Track steps with checkboxes. This document authorizes no implementation by itself.
 

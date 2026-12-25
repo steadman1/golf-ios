@@ -44,6 +44,18 @@ the gallery against web reference shots in all five themes.
 | `B §9` Icons | verified | `IconResourceTests.swift` (icons.json's 158 symbols against `web/icons.js`), the CI regeneration gate on `GolfKit/Sources/GolfDesign/Resources/icons.json` (gen_icons.py), `RoughEdgeTests.swift`'s per-size rough paths; the gallery's icon rows side-by-side |
 | `B §10` Asset inventory | verified | the CI regeneration gate on `Golf/Assets.xcassets` (sync_assets.py), the catalog's actool compile in every xcodebuild run, `BackdropTests.swift`'s per-theme image sets; the backdrops side-by-side on all five themes |
 
+### M1 and limited-time modes
+
+Checked on Windows only, against GolfBot `5b0f48f`, which is newer than the pin above.
+
+| Area (appendix section) | Status | How verified (test / fixture / side-by-side review) |
+|---|---|---|
+| `A` Table snapshot models | built | `CapturedTablesTests.swift` over `Fixtures/snapshots/` (15 kinds of table, every phase). `puzzle` is not typed until M7 |
+| `A` Moves and resending | built | `MoveDeriverTests.swift`, `RoomStoreTests.swift`, `APIClientTests.swift` |
+| `A` Table socket and session cookie | built | `TableConnectionTests.swift`; `LiveServerTests.swift` against a local debug server |
+| Rule Bonanza (`limited_modes.py`) | todo | Models, queue and moves built; whole games played in `LiveServerTests.swift`. No screens |
+| Fog of War (`limited_modes.py`) | todo | As Rule Bonanza |
+
 ## 2. Intentional differences
 
 Every place the iOS app knowingly differs from the web, with the reason.
