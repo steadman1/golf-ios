@@ -94,7 +94,7 @@ private let ada = Identity(username: "Ada", avatar: "cat")
     ])
     func eachQueueHasItsMode(mode: QueueMode, name: String) async throws {
         await transport.script(.status(200, Data(#"{"status":"waiting","mode":"\#(name)"}"#.utf8)))
-        let status = try await client().send(.joinQueue(mode, as: ada))
+        let status = try await client().send(.joinQueue(mode, as: ada)).status
         #expect(status == .waiting(mode, notice: nil))
         let body = try jsonObject(try #require(await transport.bodies.first))
         #expect(body as? [String: String] == ["username": "Ada", "avatar": "cat", "mode": name])
@@ -110,14 +110,15 @@ private let ada = Identity(username: "Ada", avatar: "cat")
             .status(200, Data(#"{"status":"matched","room_id":"r1"}"#.utf8)),
             .status(200, Data(#"{"status":"off","notice":"Fog of War has ended."}"#.utf8)))
         let client = try client()
-        guard case .offer(let found) = try await client.send(.joinQueue(.fogOfWar, as: ada)) else {
+        guard case .offer(let found) = try await client.send(.joinQueue(.fogOfWar, as: ada)).status
+        else {
             Issue.record("expected an offer")
             return
         }
         #expect(found.opponent == "Grace" && found.mode == .fogOfWar && !found.accepted)
-        let answered = try await client.send(.answerOffer(found.id, accept: true, as: ada))
+        let answered = try await client.send(.answerOffer(found.id, accept: true, as: ada)).status
         #expect(answered == .matched(tableID: "r1"))
-        #expect(try await client.send(.leaveQueue) == .off(notice: "Fog of War has ended."))
+        #expect(try await client.send(.leaveQueue).status == .off(notice: "Fog of War has ended."))
         #expect(await transport.log[1] == "POST api/queue/offers/o1/respond")
     }
 

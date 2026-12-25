@@ -71,7 +71,7 @@ import Testing
     @Test func theSessionDecodes() throws {
         let session: Session = try reference("guest")
         #expect(session.username == "Player" && session.avatar == "club")
-        #expect(session.roomID == nil && session.account == nil && session.patch == "1.7.0")
+        #expect(session.tableID == nil && session.account == nil && session.patch == "1.7.0")
         #expect(session.limitedModes.isEmpty)
     }
 

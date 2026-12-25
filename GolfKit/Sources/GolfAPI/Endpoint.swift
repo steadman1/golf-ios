@@ -36,6 +36,31 @@ extension Endpoint where Response == Session {
     public static var session: Self { fetch("api", "session") }
 }
 
+extension Endpoint where Response == AvatarCatalog {
+    public static var avatars: Self { fetch("api", "avatars") }
+}
+
+extension Endpoint where Response == Presence {
+    /// Tells the server the player is here, and asks what is going on. `visible` says the app
+    /// is in front, so that the server need not send a notification.
+    public static func presence(as player: Identity, visible: Bool) -> Self {
+        submit("api", "presence", body: PresenceBody(player: player, visible: visible))
+    }
+}
+
+private struct PresenceBody: Encodable, Sendable {
+    let player: Identity
+    let visible: Bool
+
+    enum CodingKeys: String, CodingKey { case visible }
+
+    func encode(to encoder: any Encoder) throws {
+        try player.encode(to: encoder)
+        var body = encoder.container(keyedBy: CodingKeys.self)
+        try body.encode(visible, forKey: .visible)
+    }
+}
+
 // MARK: - Finding and opening tables
 
 extension Endpoint where Response == [TableInfo] {
@@ -186,7 +211,7 @@ extension Endpoint where Response == Acknowledgement {
 
 // MARK: - The queues
 
-extension Endpoint where Response == QueueStatus {
+extension Endpoint where Response == QueueAnswer {
     public static func joinQueue(_ mode: QueueMode, as player: Identity) -> Self {
         submit("api", "queue", "join", body: JoinQueueBody(player: player, mode: mode))
     }

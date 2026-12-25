@@ -5,9 +5,10 @@
 Plays short games at every kind of table through the server's HTTP API, in this process,
 with moves chosen at random from what the server says is legal. Keeps one snapshot for each
 distinct situation (status, phase, what is legal, whose turn, which marks are on the cards)
-and writes them to Fixtures/snapshots/<table>.json.
+and writes them to Fixtures/snapshots/<table>.json. The answers that are not tables (the
+session, the avatars, presence) go to Fixtures/answers.json.
 
-One-way: reads the GolfBot checkout, writes only Fixtures/snapshots/. Every player is an
+One-way: reads the GolfBot checkout, writes only those. Every player is an
 invented guest and nothing reaches a real server or database.
 
 The deals are seeded, but ids and times are not, so two runs differ in detail. The test is
@@ -272,7 +273,37 @@ def capture(golfbot, out, names=()):
                         time.sleep(0.1)
         write(name, recorder)
 
+    def answers(name):
+        """What the server says of a player and those around them, in each place they can stand."""
+        random.seed(0)
+        store, player = session()
+        ada, grace = player(), player()
+
+        def presence(client, username):
+            return post(client, "/api/presence", username=username, avatar="club", visible=True)
+        kept = {"avatars": ada.get("/api/avatars").json()}
+        kept["session"] = {key: value for key, value in ada.get("/api/session").json().items()
+                           if key not in ("csrf_token", "google_nonce", "google_client_id", "player_id")}
+        presence(grace, "Grace")
+        kept["idle"] = presence(ada, "Ada")
+        table = post(grace, "/api/lobbies", username="Grace")
+        guest = presence(grace, "Grace")["players"][0]
+        post(grace, f"/api/lobbies/{table['id']}/invite", player_id=guest["id"])
+        kept["invited"] = presence(ada, "Ada")
+        post(grace, f"/api/lobbies/{table['id']}/leave")
+        kept["joined"] = post(ada, "/api/queue/join", username="Ada", mode="fog")
+        kept["waiting"] = presence(ada, "Ada")
+        offer = post(grace, "/api/queue/join", username="Grace", mode="fog")
+        kept["offered"] = presence(ada, "Ada")
+        post(grace, f"/api/queue/offers/{offer['id']}/respond", accept=True)
+        post(ada, f"/api/queue/offers/{offer['id']}/respond", accept=True)
+        kept["matched"] = presence(ada, "Ada")
+        text = json.dumps(kept, ensure_ascii=False, indent=1, sort_keys=True)
+        (out.parent / "answers.json").write_text(text + "\n", encoding="utf-8", newline="\n")
+        print(f"{name:12} {', '.join(kept)}")
+
     jobs = {
+        "answers": answers,
         "house": lambda name: hosted(name, 4),
         "every-rule": lambda name: hosted(name, 16, rules=every),
         "four-kind": lambda name: hosted(name, 4, rules={"four_kind": True}, staged={0: 7, 1: 7, 2: 7, 3: 7}),
@@ -309,7 +340,7 @@ def source(golfbot, out):
     (out / "SOURCE").write_text(commit + "\n", encoding="utf-8", newline="\n")
 
 
-TABLES = ("practice", "tutorial", "daily-puzzle", "every-rule", "rule-puzzle", "pass-play", "many", "bonanza",
+TABLES = ("answers", "practice", "tutorial", "daily-puzzle", "every-rule", "rule-puzzle", "pass-play", "many", "bonanza",
           "rule-draft", "fog", "house", "four-kind", "locks", "ranked", "quick")
 
 if __name__ == "__main__":

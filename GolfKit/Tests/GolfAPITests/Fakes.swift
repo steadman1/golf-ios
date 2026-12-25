@@ -15,11 +15,26 @@ actor FakeTransport: HTTPTransport {
     }
 
     private var answers: [Answer]
+    /// Standing answers by path, for tests where the order of the requests is not the point.
+    private var routes: [String: Answer] = [:]
+    private var heldPath: String?
+    private var held: CheckedContinuation<Void, Never>?
     private(set) var requests: [URLRequest] = []
 
     init(_ answers: [Answer] = []) { self.answers = answers }
 
     func script(_ answers: Answer...) { self.answers = answers }
+
+    func route(_ path: String, _ answer: Answer) { routes[path] = answer }
+
+    /// Keeps the next request for this path waiting until ``release()``. Its answer is
+    /// the one that stood when it was asked.
+    func hold(_ path: String) { heldPath = path }
+    var isHolding: Bool { held != nil }
+    func release() {
+        held?.resume()
+        held = nil
+    }
 
     /// The method and path of each request so far, base path left out.
     var log: [String] {
@@ -33,7 +48,14 @@ actor FakeTransport: HTTPTransport {
 
     func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         requests.append(request)
-        switch answers.isEmpty ? .failure(.networkConnectionLost) : answers.removeFirst() {
+        let path = request.url?.path.replacingOccurrences(of: "/golf/", with: "") ?? ""
+        let routed = routes[path]
+        if path == heldPath {
+            heldPath = nil
+            await withCheckedContinuation { held = $0 }
+        }
+        switch routed ?? (answers.isEmpty ? .failure(.networkConnectionLost) : answers.removeFirst())
+        {
         case .failure(let code):
             throw URLError(code)
         case .status(let status, let body):
@@ -162,7 +184,9 @@ func environment(_ address: String = golfTest) throws -> APIEnvironment {
 }
 
 /// Waits for something another task does. It has no signal of its own to wait on.
-func eventually(_ condition: () async -> Bool) async -> Bool {
+func eventually(
+    isolation: isolated (any Actor)? = #isolation, _ condition: () async -> Bool
+) async -> Bool {
     for _ in 0..<600 {
         if await condition() { return true }
         try? await Task.sleep(for: .milliseconds(5))

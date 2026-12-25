@@ -98,7 +98,7 @@ struct LiveServerTests {
         let device = try await Device(name: "Grace")
         let session = try await device.client.send(Endpoint<Session>.session)
         #expect(session.limitedModes[mode.wireName]?.open == true)
-        let status = try await device.client.send(.joinQueue(queue, as: device.player))
+        let status = try await device.client.send(.joinQueue(queue, as: device.player)).status
         guard case .matched = status else {
             Issue.record("a debug server seats a lone player at once, and answered \(status)")
             return

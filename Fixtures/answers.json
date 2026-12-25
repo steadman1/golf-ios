@@ -1,0 +1,610 @@
+{
+ "avatars": {
+  "avatars": [
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "tree.fill",
+    "id": "tree",
+    "name": "Tree",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "bird.fill",
+    "id": "bird",
+    "name": "Bird",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "dog.fill",
+    "id": "dog",
+    "name": "Dog",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "cup.and.heat.waves.fill",
+    "id": "cup",
+    "name": "Cup",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "fork.knife",
+    "id": "fork",
+    "name": "Fork",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "figure.golf",
+    "id": "club",
+    "name": "Golfer",
+    "rules": [],
+    "selectable": true,
+    "shared": true
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "cat.fill",
+    "id": "cat",
+    "name": "Cat",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "fish.fill",
+    "id": "fish",
+    "name": "Fish",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "hare.fill",
+    "id": "hare",
+    "name": "Hare",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "tortoise.fill",
+    "id": "tortoise",
+    "name": "Tortoise",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "ladybug.fill",
+    "id": "ladybug",
+    "name": "Ladybug",
+    "rules": [],
+    "selectable": true,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "gamecontroller.fill",
+    "id": "golfbot",
+    "name": "Golfbot",
+    "rules": [],
+    "selectable": false,
+    "shared": false
+   },
+   {
+    "abilities": [],
+    "bonuses": [],
+    "icon": "puzzlepiece.fill",
+    "id": "puzzlebot",
+    "name": "PuzzleBot",
+    "rules": [],
+    "selectable": false,
+    "shared": false
+   }
+  ],
+  "default": "club"
+ },
+ "idle": {
+  "available_lobbies": 0,
+  "challenges": {
+   "incoming": [],
+   "notice": null,
+   "outgoing": null
+  },
+  "draft_queue_size": 0,
+  "draft_window": {
+   "closes_in": 3600,
+   "days": 7,
+   "open": true,
+   "opens_in": 0,
+   "released": true
+  },
+  "invitations": [],
+  "invited": [],
+  "ltm_queue_sizes": {
+   "bonanza": 0,
+   "fog": 0
+  },
+  "ltm_windows": {
+   "bonanza": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   },
+   "fog": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   }
+  },
+  "notifications_unread": 0,
+  "players": [
+   {
+    "avatar": "club",
+    "display_name": "Grace",
+    "id": "ssTeGc8uFCp3zTgA",
+    "solo": false,
+    "unique_name": null
+   }
+  ],
+  "queue": {
+   "notice": null,
+   "status": "off"
+  },
+  "queue_size": 0,
+  "quick_queue_size": 0,
+  "race": {
+   "status": "off"
+  },
+  "race_waiting": 0,
+  "race_window": {
+   "closes_in": 0.0,
+   "days": 7,
+   "open": false,
+   "opens_in": 0.0
+  },
+  "spectatable_games": 0,
+  "tournament": null,
+  "username": "Ada"
+ },
+ "invited": {
+  "available_lobbies": 1,
+  "challenges": {
+   "incoming": [],
+   "notice": null,
+   "outgoing": null
+  },
+  "draft_queue_size": 0,
+  "draft_window": {
+   "closes_in": 3600,
+   "days": 7,
+   "open": true,
+   "opens_in": 0,
+   "released": true
+  },
+  "invitations": [
+   {
+    "host": "Grace",
+    "id": "Wpcukuq1jUKPyD3-",
+    "lobby": {
+     "ai_match": false,
+     "avatars": [
+      "club",
+      "club"
+     ],
+     "best_of": 3,
+     "capacity": 2,
+     "first": "alternate",
+     "game_type": "1v1",
+     "house_rules": false,
+     "house_version": null,
+     "id": "kCJLw8csbRxY",
+     "ltm": null,
+     "name": "Friendly Golf",
+     "names": [
+      "Grace",
+      "Waiting..."
+     ],
+     "patch": "1.7.0",
+     "players": 1,
+     "practice": false,
+     "quick": false,
+     "rated": false,
+     "rematch_votes": [],
+     "rule_draft": false,
+     "rules": {
+      "all_in_color": false,
+      "angel_numbers": false,
+      "beggars": false,
+      "burn_card": false,
+      "capitalism": false,
+      "colorblind": false,
+      "four_kind": false,
+      "holdem": false,
+      "interlocking_tens": false,
+      "king_queen": false,
+      "peeking_nines": false,
+      "poisoned_card": false,
+      "ripped_five": false,
+      "roman_fives": false,
+      "royal_pairs": false,
+      "royal_rows": false,
+      "socialism": false,
+      "suited_rows": false,
+      "tricky_straights": false,
+      "v10": false,
+      "v3": false,
+      "v_color": false
+     },
+     "score_preview": true,
+     "series_mode": "wins",
+     "show_odds": true,
+     "solo": false,
+     "status": "waiting",
+     "tournament": null,
+     "tutorial": false,
+     "tutorial_lesson": null,
+     "tutorial_offer": false,
+     "tutorial_paused": null
+    }
+   }
+  ],
+  "invited": [],
+  "ltm_queue_sizes": {
+   "bonanza": 0,
+   "fog": 0
+  },
+  "ltm_windows": {
+   "bonanza": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   },
+   "fog": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   }
+  },
+  "notifications_unread": 0,
+  "players": [],
+  "queue": {
+   "notice": null,
+   "status": "off"
+  },
+  "queue_size": 0,
+  "quick_queue_size": 0,
+  "race": {
+   "status": "off"
+  },
+  "race_waiting": 0,
+  "race_window": {
+   "closes_in": 0.0,
+   "days": 7,
+   "open": false,
+   "opens_in": 0.0
+  },
+  "spectatable_games": 0,
+  "tournament": null,
+  "username": "Ada"
+ },
+ "joined": {
+  "counts": {
+   "draft_queue_size": 0,
+   "ltm_queue_sizes": {
+    "bonanza": 0,
+    "fog": 1
+   },
+   "queue_size": 0,
+   "quick_queue_size": 0,
+   "race_waiting": 0
+  },
+  "mode": "fog",
+  "notice": null,
+  "status": "waiting"
+ },
+ "matched": {
+  "available_lobbies": 0,
+  "challenges": {
+   "incoming": [],
+   "notice": null,
+   "outgoing": null
+  },
+  "draft_queue_size": 0,
+  "draft_window": {
+   "closes_in": 3600,
+   "days": 7,
+   "open": true,
+   "opens_in": 0,
+   "released": true
+  },
+  "invitations": [],
+  "invited": [],
+  "ltm_queue_sizes": {
+   "bonanza": 0,
+   "fog": 0
+  },
+  "ltm_windows": {
+   "bonanza": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   },
+   "fog": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   }
+  },
+  "notifications_unread": 0,
+  "players": [],
+  "queue": {
+   "room_id": "nc6I1qVXOCm5",
+   "status": "matched"
+  },
+  "queue_size": 0,
+  "quick_queue_size": 0,
+  "race": {
+   "status": "off"
+  },
+  "race_waiting": 0,
+  "race_window": {
+   "closes_in": 0.0,
+   "days": 7,
+   "open": false,
+   "opens_in": 0.0
+  },
+  "spectatable_games": 0,
+  "tournament": null,
+  "username": "Ada"
+ },
+ "offered": {
+  "available_lobbies": 0,
+  "challenges": {
+   "incoming": [],
+   "notice": null,
+   "outgoing": null
+  },
+  "draft_queue_size": 0,
+  "draft_window": {
+   "closes_in": 3600,
+   "days": 7,
+   "open": true,
+   "opens_in": 0,
+   "released": true
+  },
+  "invitations": [],
+  "invited": [],
+  "ltm_queue_sizes": {
+   "bonanza": 0,
+   "fog": 2
+  },
+  "ltm_windows": {
+   "bonanza": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   },
+   "fog": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   }
+  },
+  "notifications_unread": 0,
+  "players": [
+   {
+    "avatar": "club",
+    "display_name": "Grace",
+    "id": "ssTeGc8uFCp3zTgA",
+    "solo": false,
+    "unique_name": null
+   }
+  ],
+  "queue": {
+   "accepted": false,
+   "expires_at": 1798164592.8635058,
+   "id": "9ycuqoS3n9Sb3Kr_",
+   "lobby": {
+    "best_of": null,
+    "first": "random",
+    "house_rules": true,
+    "name": "Fog of War",
+    "rules": {
+     "all_in_color": true,
+     "angel_numbers": true,
+     "beggars": false,
+     "burn_card": false,
+     "capitalism": false,
+     "colorblind": false,
+     "four_kind": false,
+     "holdem": false,
+     "interlocking_tens": false,
+     "king_queen": true,
+     "peeking_nines": false,
+     "poisoned_card": true,
+     "ripped_five": true,
+     "roman_fives": true,
+     "royal_pairs": true,
+     "royal_rows": false,
+     "socialism": false,
+     "suited_rows": true,
+     "tricky_straights": false,
+     "v10": true,
+     "v3": false,
+     "v_color": false
+    },
+    "series_mode": "points"
+   },
+   "mode": "fog",
+   "opponent": "Grace",
+   "status": "offer"
+  },
+  "queue_size": 0,
+  "quick_queue_size": 0,
+  "race": {
+   "status": "off"
+  },
+  "race_waiting": 0,
+  "race_window": {
+   "closes_in": 0.0,
+   "days": 7,
+   "open": false,
+   "opens_in": 0.0
+  },
+  "spectatable_games": 0,
+  "tournament": null,
+  "username": "Ada"
+ },
+ "session": {
+  "account": null,
+  "avatar": "club",
+  "draft_window": {
+   "closes_in": 3600,
+   "days": 7,
+   "open": true,
+   "opens_in": 0,
+   "released": true
+  },
+  "ltm_windows": {
+   "bonanza": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   },
+   "fog": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   }
+  },
+  "patch": "1.7.0",
+  "preferences": null,
+  "race_window": {
+   "closes_in": 0.0,
+   "days": 7,
+   "open": false,
+   "opens_in": 0.0
+  },
+  "room_id": null,
+  "username": "Player"
+ },
+ "waiting": {
+  "available_lobbies": 0,
+  "challenges": {
+   "incoming": [],
+   "notice": null,
+   "outgoing": null
+  },
+  "draft_queue_size": 0,
+  "draft_window": {
+   "closes_in": 3600,
+   "days": 7,
+   "open": true,
+   "opens_in": 0,
+   "released": true
+  },
+  "invitations": [],
+  "invited": [],
+  "ltm_queue_sizes": {
+   "bonanza": 0,
+   "fog": 1
+  },
+  "ltm_windows": {
+   "bonanza": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   },
+   "fog": {
+    "closes_in": 3600,
+    "days": 7,
+    "open": true,
+    "opens_in": 0,
+    "released": true
+   }
+  },
+  "notifications_unread": 0,
+  "players": [
+   {
+    "avatar": "club",
+    "display_name": "Grace",
+    "id": "ssTeGc8uFCp3zTgA",
+    "solo": false,
+    "unique_name": null
+   }
+  ],
+  "queue": {
+   "mode": "fog",
+   "notice": null,
+   "status": "waiting"
+  },
+  "queue_size": 0,
+  "quick_queue_size": 0,
+  "race": {
+   "status": "off"
+  },
+  "race_waiting": 0,
+  "race_window": {
+   "closes_in": 0.0,
+   "days": 7,
+   "open": false,
+   "opens_in": 0.0
+  },
+  "spectatable_games": 0,
+  "tournament": null,
+  "username": "Ada"
+ }
+}

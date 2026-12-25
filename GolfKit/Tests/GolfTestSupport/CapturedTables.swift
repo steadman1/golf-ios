@@ -28,3 +28,25 @@ public struct CapturedTable: Sendable, CustomStringConvertible {
         }
     }
 }
+
+/// The answers that are not tables: the session, the avatars, and presence.
+public func capturedAnswers() throws -> [String: Any] {
+    let file = try repositoryRoot().appendingPathComponent("Fixtures/answers.json")
+    return try jsonObject(Data(contentsOf: file))
+}
+
+public func capturedAnswerData(
+    _ name: String, changing change: (inout [String: Any]) -> Void = { _ in }
+) throws -> Data {
+    guard var answer = try capturedAnswers()[name] as? [String: Any] else {
+        throw ReferenceError.notFound(name)
+    }
+    change(&answer)
+    return try JSONSerialization.data(withJSONObject: answer)
+}
+
+public func capturedAnswer<T: Decodable>(
+    _ name: String, changing change: (inout [String: Any]) -> Void = { _ in }
+) throws -> T {
+    try JSONDecoder().decode(T.self, from: capturedAnswerData(name, changing: change))
+}
