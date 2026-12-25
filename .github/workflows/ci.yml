@@ -171,6 +171,7 @@ jobs:
 
       - name: Test — xcodebuild test (snapshot tests, iOS Simulator)
         id: snapshots
+        timeout-minutes: 15
         if: ${{ !cancelled() }}
         # TEST_RUNNER_SNAPSHOT_TESTING_RECORD=never: xcodebuild only forwards
         # TEST_RUNNER_-prefixed variables to the simulator test runner.
@@ -202,7 +203,7 @@ jobs:
               "-default-test-execution-time-allowance", "180",
           ]
           with open(log_path, "wb") as log:
-              proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+              proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
               try:
                   rc = proc.wait(timeout=720)
               except subprocess.TimeoutExpired:
@@ -221,7 +222,7 @@ jobs:
           ' "$UDID"
 
       - name: Record changed or missing snapshots
-        if: failure() && steps.snapshots.outcome == 'failure'
+        if: false
         env:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
         run: |
