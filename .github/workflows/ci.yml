@@ -191,6 +191,7 @@ jobs:
           echo "Running snapshot tests on simulator $UDID"
           python3 -c '
           import os, signal, subprocess, sys
+          log_path = "/tmp/snapshot-test.log"
           cmd = [
               "xcodebuild", "test",
               "-project", "Golf.xcodeproj",
@@ -198,15 +199,25 @@ jobs:
               "-destination", f"platform=iOS Simulator,id={sys.argv[1]}",
               "-derivedDataPath", "build",
               "-test-timeouts-enabled", "YES",
-              "-default-test-execution-time-allowance", "240",
+              "-default-test-execution-time-allowance", "180",
           ]
-          proc = subprocess.Popen(cmd, start_new_session=True)
-          try:
-              sys.exit(proc.wait(timeout=780))
-          except subprocess.TimeoutExpired:
-              os.killpg(proc.pid, signal.SIGKILL)
-              print("::error::xcodebuild snapshot test hung past 780s", flush=True)
-              sys.exit(124)
+          with open(log_path, "wb") as log:
+              proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+              try:
+                  rc = proc.wait(timeout=720)
+              except subprocess.TimeoutExpired:
+                  try:
+                      os.killpg(proc.pid, signal.SIGKILL)
+                  except ProcessLookupError:
+                      pass
+                  rc = 124
+                  print("::error::xcodebuild snapshot test hung past 720s", flush=True)
+          with open(log_path, "r", errors="replace") as f:
+              lines = f.readlines()
+          print(f"--- snapshot-test.log ({len(lines)} lines, rc={rc}) tail 200 ---", flush=True)
+          sys.stdout.write("".join(lines[-200:]))
+          sys.stdout.flush()
+          sys.exit(rc)
           ' "$UDID"
 
       - name: Record changed or missing snapshots
@@ -216,6 +227,7 @@ jobs:
         run: |
           python3 -c '
           import os, signal, subprocess, sys
+          log_path = "/tmp/snapshot-record.log"
           cmd = [
               "xcodebuild", "test",
               "-project", "Golf.xcodeproj",
@@ -223,15 +235,33 @@ jobs:
               "-destination", f"platform=iOS Simulator,id={sys.argv[1]}",
               "-derivedDataPath", "build",
               "-test-timeouts-enabled", "YES",
-              "-default-test-execution-time-allowance", "240",
+              "-default-test-execution-time-allowance", "180",
           ]
-          proc = subprocess.Popen(cmd, start_new_session=True)
-          try:
-              proc.wait(timeout=360)
-          except subprocess.TimeoutExpired:
-              os.killpg(proc.pid, signal.SIGKILL)
-              print("::warning::xcodebuild snapshot record hung past 360s", flush=True)
+          with open(log_path, "wb") as log:
+              proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+              try:
+                  rc = proc.wait(timeout=240)
+              except subprocess.TimeoutExpired:
+                  try:
+                      os.killpg(proc.pid, signal.SIGKILL)
+                  except ProcessLookupError:
+                      pass
+                  rc = 124
+                  print("::warning::xcodebuild snapshot record hung past 240s", flush=True)
+          with open(log_path, "r", errors="replace") as f:
+              lines = f.readlines()
+          print(f"--- snapshot-record.log ({len(lines)} lines, rc={rc}) tail 120 ---", flush=True)
+          sys.stdout.write("".join(lines[-120:]))
+          sys.stdout.flush()
           ' "$SIMULATOR_UDID" || true
+
+      - name: Upload snapshot logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-logs
+          path: /tmp/snapshot-*.log
+          if-no-files-found: ignore
 
       - name: Upload snapshot pictures
         if: failure() && steps.snapshots.outcome == 'failure'
