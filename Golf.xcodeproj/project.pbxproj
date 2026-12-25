@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		112CF443130594F70455F15F /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 1A68F5AEE8C23C12B7CB0103 /* SnapshotTesting */; };
 		1C014B72BCF49EA58B16634B /* GolfApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BE579BAC7EE841489CC007 /* GolfApp.swift */; };
 		1ECF317F696D66A939C4E88C /* TranscriptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4196CA780628FE3435A48 /* TranscriptTests.swift */; };
 		335535B78ABCED336A3D99BC /* PythonSpikeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */; };
@@ -24,6 +23,7 @@
 		DAD40321BE2EB3C3235B70E8 /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9991701E668BB31EA18AAB5 /* Python.xcframework */; };
 		E3F555D1023A8EA45DD010E4 /* SpikeMeasureMarker.c in Sources */ = {isa = PBXBuildFile; fileRef = 13757243D0028C5A49A333EF /* SpikeMeasureMarker.c */; };
 		F07833B9C20C29EBF0D6476B /* BackdropSources.json in Resources */ = {isa = PBXBuildFile; fileRef = 926376290A8AEBA15D0DFC1C /* BackdropSources.json */; };
+		F12CD9B46028210F37716A63 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 1A68F5AEE8C23C12B7CB0103 /* SnapshotTesting */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -158,7 +158,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B71C4E10727B32445B2B6454 /* GolfDesign in Frameworks */,
-				112CF443130594F70455F15F /* SnapshotTesting in Frameworks */,
+				F12CD9B46028210F37716A63 /* SnapshotTesting in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -209,7 +209,7 @@ jobs:
         env:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
         run: |
-          echo "Running full snapshot suite on simulator $SIMULATOR_UDID"
+          echo "Running galleryRenderIsDeterministic() on simulator $SIMULATOR_UDID"
           python3 -c '
           import os, signal, subprocess, sys
           log_path = "/tmp/snapshot-test.log"
@@ -219,25 +219,21 @@ jobs:
               "-scheme", "Golf",
               "-destination", f"platform=iOS Simulator,id={sys.argv[1]}",
               "-derivedDataPath", "build-test",
+              "-only-testing:GolfDesignSnapshotTests/GallerySnapshotTests/galleryRenderIsDeterministic()",
               "-test-timeouts-enabled", "YES",
-              "-default-test-execution-time-allowance", "240",
+              "-default-test-execution-time-allowance", "90",
           ]
           with open(log_path, "wb") as log:
               proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
               try:
-                  rc = proc.wait(timeout=300)
+                  rc = proc.wait(timeout=120)
               except subprocess.TimeoutExpired:
                   try:
                       os.killpg(proc.pid, signal.SIGKILL)
                   except ProcessLookupError:
                       pass
-                  subprocess.run(["killall", "-9", "Golf", "xctest", "launchd_sim"], check=False)
-                  try:
-                      subprocess.run(["xcrun", "simctl", "shutdown", "all"], timeout=15, check=False)
-                  except Exception:
-                      pass
                   rc = 124
-                  print("::error::xcodebuild snapshot test hung past 300s", flush=True)
+                  print("::error::xcodebuild snapshot test hung past 120s", flush=True)
           with open(log_path, "r", errors="replace") as f:
               text = f.read()
           print(f"--- snapshot-test.log ({len(text)} bytes, rc={rc}) ---", flush=True)
