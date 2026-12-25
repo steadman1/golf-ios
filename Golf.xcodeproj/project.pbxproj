@@ -13,7 +13,6 @@
 		335535B78ABCED336A3D99BC /* PythonSpikeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A405CE05C4BE367BB7FF4169 /* PythonSpikeApp.swift */; };
 		3E16AA1C3EAFD4916C9FE457 /* SpikeShim.c in Sources */ = {isa = PBXBuildFile; fileRef = 1233555224B05F2F42D170EA /* SpikeShim.c */; };
 		4399ABC69C185231F2E680DB /* Transcript.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C973D3351E769DE611ED69 /* Transcript.swift */; };
-		6DCB63E755F82C73F7910AF8 /* GolfFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = 59F6B9E2B9BD821101ED945A /* GolfFeatures */; };
 		7699384C98D40AFFA8C6F4FD /* SpikeMeasurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A89BD365BAAF3444FF2FC0 /* SpikeMeasurement.swift */; };
 		892C78B56BC94CA51436D513 /* SpikeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05E3F25BE16B47C57F213F9 /* SpikeEngine.swift */; };
 		B71C4E10727B32445B2B6454 /* GolfDesign in Frameworks */ = {isa = PBXBuildFile; productRef = 7404B824DAB220A29D6AAF1E /* GolfDesign */; };
@@ -25,7 +24,6 @@
 		DAD40321BE2EB3C3235B70E8 /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9991701E668BB31EA18AAB5 /* Python.xcframework */; };
 		E3F555D1023A8EA45DD010E4 /* SpikeMeasureMarker.c in Sources */ = {isa = PBXBuildFile; fileRef = 13757243D0028C5A49A333EF /* SpikeMeasureMarker.c */; };
 		F07833B9C20C29EBF0D6476B /* BackdropSources.json in Resources */ = {isa = PBXBuildFile; fileRef = 926376290A8AEBA15D0DFC1C /* BackdropSources.json */; };
-		F12CD9B46028210F37716A63 /* GolfTable in Frameworks */ = {isa = PBXBuildFile; productRef = EA07971EFD17ABAE5845C17C /* GolfTable */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -160,8 +158,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				B71C4E10727B32445B2B6454 /* GolfDesign in Frameworks */,
-				F12CD9B46028210F37716A63 /* GolfTable in Frameworks */,
-				6DCB63E755F82C73F7910AF8 /* GolfFeatures in Frameworks */,
 				112CF443130594F70455F15F /* SnapshotTesting in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -318,8 +314,6 @@
 			name = GolfDesignSnapshotTests;
 			packageProductDependencies = (
 				7404B824DAB220A29D6AAF1E /* GolfDesign */,
-				EA07971EFD17ABAE5845C17C /* GolfTable */,
-				59F6B9E2B9BD821101ED945A /* GolfFeatures */,
 				1A68F5AEE8C23C12B7CB0103 /* SnapshotTesting */,
 			);
 			productName = GolfDesignSnapshotTests;
@@ -936,10 +930,6 @@
 			package = 729B55F2756A66DBC707BB2E /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
 			productName = SnapshotTesting;
 		};
-		59F6B9E2B9BD821101ED945A /* GolfFeatures */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = GolfFeatures;
-		};
 		7404B824DAB220A29D6AAF1E /* GolfDesign */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GolfDesign;
@@ -947,10 +937,6 @@
 		D52DCE48A8B954F33E52EDD0 /* GolfFeatures */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GolfFeatures;
-		};
-		EA07971EFD17ABAE5845C17C /* GolfTable */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = GolfTable;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

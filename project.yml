@@ -88,10 +88,6 @@ targets:
       - target: Golf
       - package: GolfKit
         product: GolfDesign
-      - package: GolfKit
-        product: GolfTable
-      - package: GolfKit
-        product: GolfFeatures
       - package: SnapshotTesting
         product: SnapshotTesting
     settings:
