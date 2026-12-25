@@ -28,7 +28,7 @@ struct Player {
             return true
         }
 
-        if app.buttons["held"].exists {
+        if app.buttons["action.discard"].exists, app.buttons["held"].exists {
             if lowerPrompt.contains("flipped"), app.buttons["action.discard"].exists {
                 app.buttons["action.discard"].tap()
                 return true

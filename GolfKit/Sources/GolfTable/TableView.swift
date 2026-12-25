@@ -21,42 +21,51 @@ public struct TableView: View {
     }
 
     public var body: some View {
-        GeometryReader { fullProxy in
-            let tableUnit = Unit.table(width: fullProxy.size.width, height: fullProxy.size.height)
-            let showingResultsModal =
-                showResults && !resultsHidden && ResultWords(table: store.table) != nil
-            ZStack {
-                TableBoardView(
-                    table: store.table,
-                    selection: store.selection,
-                    isSending: store.isSending,
-                    requiresUpdate: store.connection == .updateRequired,
-                    onTap: { spot in
-                        let uptime = Duration.seconds(ProcessInfo.processInfo.systemUptime)
-                        store.tap(spot, at: uptime)
-                    },
-                    onPress: { action in
-                        store.press(action)
-                    },
-                    onDirectMove: { move in
-                        Task { await store.send(move) }
-                    },
-                    onGuess: { rank, save in
-                        await store.send(.guess(rank: rank, save: save))
-                    },
-                    onArrange: { columns in
-                        Task { await store.send(.arrange(columns: columns)) }
-                    },
-                    onOpenMenu: openTableMenu,
-                    onLeave: onLeave
+        GeometryReader { safeProxy in
+            GeometryReader { fullProxy in
+                let tableUnit = Unit.table(
+                    width: fullProxy.size.width,
+                    height: fullProxy.size.height
                 )
-                .accessibilityHidden(showingResultsModal)
+                let showingResultsModal =
+                    showResults && !resultsHidden && ResultWords(table: store.table) != nil
+                ZStack {
+                    TableBoardView(
+                        table: store.table,
+                        selection: store.selection,
+                        isSending: store.isSending,
+                        requiresUpdate: store.connection == .updateRequired,
+                        safeInsets: SafeInsets(
+                            top: Double(safeProxy.safeAreaInsets.top),
+                            bottom: Double(safeProxy.safeAreaInsets.bottom)
+                        ),
+                        onTap: { spot in
+                            let uptime = Duration.seconds(ProcessInfo.processInfo.systemUptime)
+                            store.tap(spot, at: uptime)
+                        },
+                        onPress: { action in
+                            store.press(action)
+                        },
+                        onDirectMove: { move in
+                            Task { await store.send(move) }
+                        },
+                        onGuess: { rank, save in
+                            await store.send(.guess(rank: rank, save: save))
+                        },
+                        onArrange: { columns in
+                            Task { await store.send(.arrange(columns: columns)) }
+                        },
+                        onOpenMenu: openTableMenu,
+                        onLeave: onLeave
+                    )
+                    .accessibilityHidden(showingResultsModal)
 
-                resultsOverlay
+                    resultsOverlay
+                }
+                .golfUnit(tableUnit)
             }
-            .golfUnit(tableUnit)
+            .ignoresSafeArea()
         }
-        .ignoresSafeArea()
         .onAppear {
             if store.table.status == .playing {
                 sawPlay = true
@@ -162,6 +171,7 @@ public struct TableBoardView: View {
     private let selection: [TableSpot]
     private let isSending: Bool
     private let requiresUpdate: Bool
+    private let safeInsets: SafeInsets?
     private let onTap: (TableSpot) -> Void
     private let onPress: (TableAction) -> Void
     private let onDirectMove: (Move) -> Void
@@ -177,6 +187,7 @@ public struct TableBoardView: View {
         selection: [TableSpot] = [],
         isSending: Bool = false,
         requiresUpdate: Bool = false,
+        safeInsets: SafeInsets? = nil,
         onTap: @escaping (TableSpot) -> Void = { _ in },
         onPress: @escaping (TableAction) -> Void = { _ in },
         onDirectMove: @escaping (Move) -> Void = { _ in },
@@ -189,6 +200,7 @@ public struct TableBoardView: View {
         self.selection = selection
         self.isSending = isSending
         self.requiresUpdate = requiresUpdate
+        self.safeInsets = safeInsets
         self.onTap = onTap
         self.onPress = onPress
         self.onDirectMove = onDirectMove
@@ -201,8 +213,8 @@ public struct TableBoardView: View {
     public var body: some View {
         GeometryReader { safeProxy in
             GeometryReader { fullProxy in
-                let topInset = Double(safeProxy.safeAreaInsets.top)
-                let bottomInset = Double(safeProxy.safeAreaInsets.bottom)
+                let topInset = safeInsets?.top ?? Double(safeProxy.safeAreaInsets.top)
+                let bottomInset = safeInsets?.bottom ?? Double(safeProxy.safeAreaInsets.bottom)
                 let drawCount = table.game?.drawCount ?? 0
                 let layout = TableLayout(
                     size: fullProxy.size,
@@ -215,13 +227,13 @@ public struct TableBoardView: View {
                     Backdrop(theme: theme)
                     let homeBar = max(
                         0,
-                        safeProxy.safeAreaInsets.bottom - Unit.rem(2, unit: layout.unit)
+                        CGFloat(bottomInset) - Unit.rem(2, unit: layout.unit)
                     )
                     if let game = table.game {
                         boardContent(
                             game: game,
                             layout: layout,
-                            topInset: safeProxy.safeAreaInsets.top,
+                            topInset: CGFloat(topInset),
                             homeBar: homeBar
                         )
                     } else {
