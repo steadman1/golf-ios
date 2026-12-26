@@ -168,7 +168,7 @@ func anyTraceOfTheGameMeansNotNew(key: String) { … #expect(!store.isNewHere) }
 
 **Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
 
-- **SH-11**, **TR-50** (B §6.8, C1 §1.13): on Pool, `Caustics` is mounted in `RootView` above every page, the table included, and below sheets. Test: picture `home-pool` and `table-pool`.
+- **SH-11**, **TR-50** (B §6.8, C1 §1.13): on Pool, `Caustics` is mounted in `RootView` above every page (the table included), sheet, banner and toast, taking no taps; only `ModalHost`'s dialogs are over it. Test: picture `home-pool`, `table-pool` and `sheet-pool`.
 
 ### Task 3: CatalogStore and the rule book
 
@@ -267,7 +267,8 @@ func webAddressesOpenTheirTab(path: String, tab: HomeTab) { #expect(Router.link(
 - **DS-17** (B §1.4): record reference pictures of a page, a sheet and a toast on a device shape with a home bar, beside the web's at 402 × 874; if `PageScaffold`, `SheetHost` or `ToastHost` counts an inset twice, or `SheetHost` takes 86 % of the safe-area height instead of the screen's, correct it. Test: pictures `page-insets`, `sheet-insets`, `toast-insets`.
 - **DS-2** (B §5.2): `PageScaffold` takes an optional `extra` view under the title. No test beyond the gallery.
 - **DS-10**, **HM-18** (B §7.1, I §2.5): list rows and cards enter with the web's `row-in` and `card-pop` staggers, through one modifier `.rowEntrance(index:)` that Match History, Friends, Aces, record cards, flag cards, open tables and history use. Test: `rowsEnterInOrderAndAtOnceWithReducedMotion`.
-- **HM-20**, **PL-12** (B §7.6): while `ProcessInfo.isLowPowerModeEnabled`, `.rowEntrance` does nothing, as idle drift already does; move the ledger's row for this rule from Proposed once Spencer agrees. Test: `rowsArriveWithThePageInLowPowerMode`.
+- **HM-20**, **PL-12** (B §7.6): while `ProcessInfo.isLowPowerModeEnabled`, `.rowEntrance` does nothing, as idle drift already does; move `PARITY.md`'s row for this rule from Proposed once Spencer agrees. Test: `rowsArriveWithThePageInLowPowerMode`.
+- **DS-7** (B §5.13): `PageScaffold` (`GolfDesign/Pages/PageScaffold.swift`) and `SheetHost` (`GolfDesign/Overlays/SheetHost.swift`) stop hiding the scroll indicator, so the system's is shown, as `PARITY.md` records. Test: `pagesAndSheetsShowTheSystemScrollIndicator`.
 
 ### Task 6: Shared components that are pressed
 
@@ -299,11 +300,11 @@ public struct SettingRow: View { public init(_ label: String, systemImage: Strin
 - **DS-4** (B §5.15): one `Scrim` view blurs what is behind it by 3 px (nothing under Reduce Transparency) and is used by `SheetHost`, `ModalHost`, the results and the newer-version overlay. Test: picture `sheet-blur`.
 - **DS-1** (B §5.3): `StickerButton` gains the states `pending` (breathing), `dimmed`, `unavailable` (0.5) and `armed`; a disabled close button is opacity 0.6 only. Test: `aDisabledCloseButtonIsSixtyPercent`, the gallery's button row.
 - **DS-16** (B §11): sheet notes balance their lines. No test.
-- **SH-17** (D1 §4.1): `Field(limit:)` counts grapheme clusters, and every name field passes 12. Test: `aNameStopsAtTwelveGraphemes` with a family emoji.
+- **SH-17** (D1 §4.1): `Field(limit:)` counts grapheme clusters, and every display-name field passes 12. Test: `aNameStopsAtTwelveGraphemes` with a family emoji.
 
 ### Task 6a: The guess and arrange dialogs, on the shared modal
 
-**Files:** Modify `GolfKit/Sources/GolfTable/ChoiceDialog.swift`. Test `GolfKit/Tests/GolfTableTests/ChoiceDialogTests.swift`; pictures `dialog-beggars`, `dialog-fantastic4`.
+**Files:** Modify `GolfKit/Sources/GolfTable/ChoiceDialog.swift`, `GolfKit/Sources/GolfAPI/Stores/TableStore.swift`, `GolfKit/Sources/GolfAPI/App/AppModel.swift`. Test `GolfKit/Tests/GolfAPITests/GuessSaveTests.swift`, `GolfKit/Tests/GolfTableTests/ChoiceDialogTests.swift`; pictures `dialog-beggars`, `dialog-fantastic4`.
 
 **Interfaces:** Consumes Task 6's `ModalHost`, `ModalPresenter` and `SettingRow`. Produces `TableStore.guessSave`:
 ```swift
@@ -312,12 +313,15 @@ public var guessSave: Bool     // on TableStore; outlives the dialog, carried to
 
 - [ ] **Failing tests** (RS-11, RS-12; C1 §10.8, C2 §1.8)
 ```swift
+// GuessSaveTests
 @Test func theSaveChoiceIsStillOnAtTheNextGuess()        // set true, dismiss, present again: true
 @Test func theSaveChoiceIsStillOnAtTheNextTable()        // new TableStore from AppModel: true
+@Test func theSaveChoiceGoesOffOnceAGuessIsAccepted()    // C2 §1.8: accepted → false; refused → still true
+// ChoiceDialogTests
 @Test func theSaveSwitchIsAnnouncedAsASwitch()
 ```
-- [ ] **Implement.** The dialogs are drawn by `ModalHost` (3 px blur, 0.2 s fade, a 0.4 s pop, a hard 0.4rem shadow) and labelled `Beggars rank guess` and `Arrange four of a kind`. Rank stickers are 3.8rem with a 5.6rem minimum height and idle drift. Fantastic 4's choices are 4.8rem high, radius 1.6rem, 2rem type, and `Keep layout` is a small button. The save switch is a `SettingRow` in `c-p4` at 1.5rem with the `snap` haptic and the switch trait. The saved choice moves out of the view: `TableStore` gains `public var guessSave: Bool`, which outlives the dialog and is carried to the next table by `AppModel`.
-- [ ] *CI*, both jobs. Commit `feat: the guess and arrange dialogs on the shared modal`.
+- [ ] **Implement.** The dialogs are drawn by `ModalHost` (3 px blur, 0.2 s fade, a 0.4 s pop, a hard 0.4rem shadow) and labelled `Beggars rank guess` and `Arrange four of a kind`. Rank stickers are 3.8rem with a 5.6rem minimum height and idle drift. Fantastic 4's choices are 4.8rem high, radius 1.6rem, 2rem type, and `Keep layout` is a small button. The save switch is a `SettingRow` in `c-p4` at 1.5rem with the `snap` haptic and the switch trait. The saved choice moves out of the view: `TableStore` gains `public var guessSave: Bool`, which outlives the dialog and is carried to the next table by `AppModel`. It goes back to off only after a guess is accepted; refused, it stays as set (C2 §1.8).
+- [ ] *Windows* `GuessSaveTests`; *CI*, both jobs. Commit `feat: the guess and arrange dialogs on the shared modal`.
 
 ### Task 7: What's new, Patch Notes and How to Play
 
@@ -410,9 +414,8 @@ public struct HomeBadges: Equatable, Sendable { public let play, friendRequests,
 
 **Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
 
-- **HM-17** (I §2.3): tapping the tab already in front scrolls Watch to its top and refetches, and switches You between Profile and Your Deck. Test: `tappingTheFrontTabActsOnIt`.
+- **HM-17** (I §2.3): tapping the tab already in front on the bar tells that tab to reset: `HomeStore` gains `reselect(_ tab: HomeTab)`, which counts up `resets[tab]`, a number the tab's view watches. Flags and Play scroll to the top; P5 Task 16 gives You its switch and P6 Task 6 Watch its refetch. Test: `tappingTheFrontTabTellsItToReset`.
 - **HM-19** (I §2.6): nothing redraws while the pager or bar is moving, and idle drift pauses. Test: `aPollDuringASwipeIsDrawnAfterIt`.
-- **SV-4** (A §7): presence sends the app's real visibility. Test: `presenceSaysHiddenInTheBackground`.
 
 ### Task 10: The Play tab
 
@@ -696,6 +699,8 @@ public enum TableMenu {
 **Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
 
 - **RS-23**, **RS-24**, **RS-25** (C2 §9.1–9.5): the rules sheet remembers its scroll per table and player and each example's open state per player and rule; it has the `Match` tally, `Turn order · {n} decks` and the footer. Test: `theRulesSheetKeepsItsPlaceThroughAnUpdate`, `theRulesSheetHasItsThreeClosingBlocks`.
+- **SV-8** (A §7): the void offer's countdown from `expires_at` is measured against the server's clock: `URLSessionTransport` records the difference between a response's `Date` header and the device's clock, and `TableMenu.voidSeconds(until:now:)` is given `now` corrected by it. Test: `aCountdownAllowsForADeviceClockTwoMinutesFast`.
+- **RS-13** (C2 §10.1): the menu's header is `{state.name}`, as the server sends it; P1's invented `Solo table` (`TableView.swift`) is removed with the old menu. Test: `theMenuIsHeadedByTheTablesOwnName`.
 
 ### Task 20: The coach, decided
 
@@ -779,10 +784,6 @@ public enum CoachBubble { public static func top(height: CGFloat, screen: CGFloa
 - [ ] **Implement**; *Windows*. The Tutorial leaves another table through `giveUpSeat()`; at its own table the server deals again.
 - [ ] **Launch order:** preferences (so `isNewHere` is true to the last launch) → session and catalogs together → `sync(with:)` → time zone, silent → first page → presence → the what's-new sheet once home is up. P4 adds auto-join after the first presence; P5 the flags, and the split recap after the sheet.
 - [ ] **The welcome** (G §8.2–8.4): `Welcome to` over the logo, `A custom version of the classic card game, designed by Spencer and Alex.`, `Skip`, `Learn to Play!`; letters arrive one by one; it leaves in 380 ms; still with `reducesMotion`. *CI*. Commit `feat: the welcome, the Tutorial's ways in, and the launch order`.
-
-**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
-
-- **RC-8** (D2 §12.4): the boards are fetched once at launch, after flags, so a record that changed hands while away is told. Test: `launchAsksForTheBoards`.
 
 ### Task 23: Played for real
 
