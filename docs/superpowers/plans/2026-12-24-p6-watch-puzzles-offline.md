@@ -193,6 +193,10 @@ public struct WatchCard: Equatable, Sendable {
 ```
 - [ ] **Step 2: Run** *Windows*: does not compile. **Implement. Run:** PASS. **Commit** `feat: decide what the Watch tab lists`
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **WA-5** (I §13 item 13): Tutorial tables are left off the Watch list. Test: `aTutorialTableIsNotListed`.
+
 ### Task 5: A table can talk to something other than the server
 **Files:** Create `GolfAPI/TableChannel.swift`, `ServerChannel.swift`, `WatchingChannel.swift`. Modify `Stores/TableStore.swift`, `TableConnection.swift` (`send(_ text:)`), `GolfCore/Models/TableSnapshot.swift`, `GolfAPI/App/AppModel.swift`. Test `GolfAPITests/WatchingChannelTests.swift`, `TableStoreTests.swift`, `TableSnapshotTests.swift`.
 
@@ -256,6 +260,10 @@ func oddsAreWholePercents(value: Double, words: String) { #expect(OddsWords.text
 ```
 - [ ] **Step 2: Run** *Windows*: FAIL. **Implement**, then draw I §6.1–6.5 and D1 §13: sections, cards and their entrance; at the table the seat button turns the table (P4's cycle button at tables of three or more, the name tag at two), odds on each score tag while `Preferences.showOdds` is on, the prompts and disabled controls of a spectator, `Stop watching` in the menu, spectators' emotes. P4's binoculars on a friend call `watch(_:)`, puzzles included.
 - [ ] **Step 3: Run** *CI*: pictures of the tab loading, empty, full and stacked; a watched table from each seat with odds; one with odds off. *Live*: `aBotTableIsWatchedToItsEnd` watches a debug bot table and sees `odds` and `round_over`. **Commit** `feat: watch other people's games`
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **TR-19** (C1 §8.1): a spectator's prompt names the turn's player, which is `game.current` during a guess, not the decision player. Test: `aSpectatorSeesWhoseTurnItIsDuringAGuess`.
 
 ### Task 7: Passing the phone, decided
 **Files:** Create `GolfCore/Logic/PassHandOver.swift`, `PassPlaySetup.swift`. Test `GolfCoreTests/PassHandOverTests.swift`, `PassPlaySetupTests.swift`.
@@ -398,6 +406,11 @@ func levelsTakeMoreEveryTen(points: Int, level: Int) { #expect(PuzzleLevel(point
 - [ ] **Step 2: Run** *Windows*: FAIL. **Implement**, then draw: the graded prompt as one ringed shape (F §10.1), the two results (F §7, §11), cards in a move's words (F §11.4), the level bar with points flying in, help sheets (F §12), the name-tag blocks (F §6.5, §10.6). `Try again` and `Next puzzle` work while anything flies. With Reduce Motion the bar stands at its end.
 - [ ] **Step 3: Run** *CI*: pictures of all five difficulties, both results, `Almost!`, an offline result, the add-ons section and the tooltip; a simulator test plays two Rule Puzzles in a row at one table. *Live*: `aRulePuzzleIsMarkedAndTheNextDealt`. **Commit** `feat: play puzzles`
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **PZ-7** (F §10, E §2): ticking a puzzle add-on plays `snap`. Test: `anAddOnTicks`.
+- **PZ-8** (F §11.7, E §2): each point landing in the level bar plays `point`, and a level going up plays `win`; with Reduce Motion the bar stands at its end and one tick per point earned is played 190 ms apart, starting after 620 ms. Test: `threePointsPlayThreeTicks`, `reducedMotionPlaysTheFlurry`.
+
 ### Task 12: The limited-time modes in Start a Game
 **Files:** Create `GolfAPI/Stores/ModeStore.swift`, `GolfFeatures/Modes/ModeButton.swift`, `ModeSheet.swift`. Modify `StartGame.swift`, `QueueLook.swift`, `PresenceStore.swift` (tells `ModeStore` of windows). Test `GolfAPITests/ModeStoreTests.swift`, `StartGameTests.swift`, *CI* pictures.
 
@@ -458,6 +471,10 @@ public struct DraftBoard: Equatable, Sendable {
 - [ ] **Step 2: Run** *Windows*: FAIL. **Implement**, then draw G §10–14 through `TableView`'s `above:`: the kept rule flies to its place (480 ms), the other sinks, theirs pop in, the layer fades in 320 ms when the draft is done. Tapping anything under it does nothing.
 - [ ] **Step 3: Run** *CI*: pictures at the first pair, the third, waiting, watching, and on a 320-point-wide phone at the largest text size. *Live*: `aDraftIsPlayedOut` with two devices to the first flip. **Commit** `feat: draft your rules`
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **LT-4** (G §13, E §2): a draft pick plays `snap`. Test: `aDraftPickTicks`.
+
 ### Task 14: Puzzle Rush, decided
 **Files:** Create `GolfCore/Logic/RaceClock.swift`, `RaceBoard.swift`, `GolfAPI/Stores/RaceStore.swift`. Modify `AppModel+Play.swift`, `RoomStore.swift` (tests only: equal versions are accepted). Test `GolfCoreTests/RaceTests.swift`, `GolfAPITests/RaceStoreTests.swift`.
 
@@ -506,6 +523,10 @@ public struct RaceResult: Equatable, Sendable { public init?(_ race: Race); publ
 @Test func aSpectatorNeverAsksForTheNextPuzzle() async
 ```
 - [ ] **Step 2: Run** *Windows*: FAIL. **Implement. Run:** PASS. **Commit** `feat: run a Puzzle Rush`
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **PZ-11** (F §14, E §2): each second of the race countdown plays `tap`; the start plays `win` unless motion is reduced; a puzzle that earns points plays `snap` and one that earns none `tap`; taking first place plays `win`. Test: `aRacePlaysItsHaptics`, as a list of kinds over a scripted race.
 
 ### Task 15: Puzzle Rush on screen
 **Files:** Create `GolfTable/Overlays/RaceOverlay.swift`, `RaceResultView.swift`. Modify P2's `TableView` (hides PuzzleBot's side), `ChallengeWords.swift` (`ChallengeMode.offered(raceIsOpen:)` gets `ModeStore`'s answer), `EmoteStage.swift`. Test `GolfAPITests/RaceStoreTests.swift`, *CI* pictures and UI test.
