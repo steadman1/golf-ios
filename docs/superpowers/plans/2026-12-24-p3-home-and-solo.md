@@ -54,7 +54,7 @@ Leave prompts and `AppModel.giveUpSeat()` are built here, in Task 16; P4 to P7 u
 | Start a Game | Only the modes in `StartGame.offered`: `resume`, `friends`, `solo` | P4, P6 widen the set |
 | Play with Friends | Title and `Host a Table`, whose `Players` offers only `Solo` | P4 |
 | `Match history` in Settings | The Play tab's card as a page, all matches | P5 |
-| A guest leaving Practice | `Leave table?`, `You are playing as a guest, so your streak will be lost.`, `Leave` and `Keep playing` | P5: the web's `Sign in` version |
+| A guest leaving Practice | [RS-14] The web's own prompt without its `Sign in` button: `Sign in to keep your streak`, `Save your streak by signing in, otherwise it will be lost.`, `Leave` and `Keep playing` | P5 Task 15: the `Sign in` button |
 | Notifications → Preferences | Rows dimmed under `Notifications can't be sent to this device yet. They're all kept in History.` | P8 |
 | Invite, tournament and profile links | Home, and the toast `Open this link on the website for now.` | P4, P7, P5 |
 
@@ -599,8 +599,9 @@ extension AppModel { public private(set) var leaveQuestion: LeaveQuestion?
     #expect(ask(ranked[12])?.text == "Leaving loses the series and costs you 130 MMR. Completed games are kept.") }
 @Test func aGuestIsToldTheirStreakGoes() throws {
     let asked = LeaveQuestion.needed(for: practice[4], isGuest: true, canSignIn: true)
-    #expect(asked?.title == "Sign in to keep your streak" && asked?.text == "Save your streak by signing in, otherwise it will be lost.")
-    #expect(LeaveQuestion.needed(for: practice[4], isGuest: true, canSignIn: false)?.title == "Leave table?") }
+    #expect(asked?.title == "Sign in to keep your streak" && asked?.text == "Save your streak by signing in, otherwise it will be lost." && asked?.offersSignIn == true)
+    let without = LeaveQuestion.needed(for: practice[4], isGuest: true, canSignIn: false)
+    #expect(without?.title == asked?.title && without?.text == asked?.text && without?.offersSignIn == false) }
 @Test func otherTablesAreLeftAtOnce() throws { for table in [tutorial[3], quick[3], house[7]] { #expect(ask(table) == nil) }; #expect(LeaveQuestion.needed(for: practice[4], isGuest: false, canSignIn: true) == nil) }
 @Test func aTournamentMatchGoesToTheOpponent() throws { … #expect(asked?.text == "Leaving gives this tournament match to your opponent.") }
 @Test func theWordsFollowTheTable() async { … #expect(app.leaveQuestion?.text.hasPrefix("Leaving loses the series") == true) }    // the game ends while asked
@@ -609,7 +610,7 @@ extension AppModel { public private(set) var leaveQuestion: LeaveQuestion?
 @Test func aGameResetByAnUpdateSaysSo() async { … #expect(said == ["Your saved game was reset for this update. Your solo streak is preserved."]) }
 @Test func practiceIsLeftAndStartedAgain() async throws { … #expect(second.info.id != first.info.id) }    // live, as a guest: a game, `nextRound`, leave, Play Solo
 ```
-- [ ] **Implement**; *Windows*, then with `GOLFBOT_URL`. `leaveTable()` goes through `giveUpSeat()`; opening any table marks the patch seen. A `404` on `/state` means the table is gone: stand up and return `true`. A second ask while one is up means stay. The dialog (C2 §10.3): `Leave` small at the left, in `p1` for Practice and `p2` elsewhere, `Keep playing` wide; the shade means stay; an open sheet closes first.
+- [ ] **Implement**; *Windows*, then with `GOLFBOT_URL`. `leaveTable()` goes through `giveUpSeat()`; opening any table marks the patch seen. A `404` on `/state` means the table is gone: stand up and return `true`. A second ask while one is up means stay. The dialog (C2 §10.3): `Leave` small at the left, in `p1` for Practice and `p2` elsewhere, `Keep playing` wide; the shade means stay; an open sheet closes first. [RS-14] A guest in Practice gets the web's title and text whether or not sign-in is offered; until P5 Task 15, `canSignIn` is false and the wide button is `Keep playing`.
 - [ ] *CI*. Commit `feat: Play Solo, and a question before leaving where it costs something`.
 
 ### Task 17: The results, decided

@@ -12,7 +12,7 @@ Written 25 December 2026, for the AI agent that implements them. Everything is o
 - **Done:** the design system, the models, networking and move logic, the three stores (session, presence, table), a proof of the offline engine, and CI.
 - **Built:** P1, the first playable (Play Solo by tapping, the table, results, Home), on `alex-qwen`. It differs from the web in about 80 places: see the [gap ledger](../superpowers/specs/2026-12-25-web-parity-gaps-design.md).
 - **Not started:** P2 to P8. Read the ledger and the [amendments plan](../superpowers/plans/2026-12-25-web-parity-amendments.md) first: where a plan task ends with an Amendments block, the block is part of the task.
-- **Waiting on Spencer:** three choices in the gap ledger (8.1 items 1, 3 and 9) change P2 Task 15, P3 Task 16 and P5 Task 11. Ask before building those three tasks; the amendments plan's Task 9 holds the edits.
+- **Settled by Spencer (25 December 2026):** the three choices in the gap ledger (8.1 items 1, 3 and 9). P2 Task 15 fixes a drag's moves when the drag begins and P3 Task 16 uses the web's leave prompt, both as the web does; P5 Task 11 keeps claiming only the flags it knows, which `PARITY.md` records.
 - **Written before P1 was built:** the sections below. Where they speak of P1 as still ahead, or of what a P1 task will add or fix, read them as history.
 - **CI** passed on `c2a01e6`, the commit with the plans.
 - **Spencer** (`steadman1`, who owns the repository) had nothing unmerged on 25 December, and Alex believes Spencer is not working on anything now. Run `git fetch` and look again before you start.

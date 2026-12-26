@@ -108,6 +108,7 @@ marked **proposed**, pending the owner.
 | A phone on its side gets the wide table (B §13) | iPhone is portrait only (DS-18) | **Proposed** (ledger 8.1 item 15): owner default O5 |
 | Settings has an `Offline play` row (J §1, added at `5b0f48f`) | No row: the engine ships in the app (OF-8) | **Proposed** (ledger 8.1 item 16): ROADMAP §7 item 2 |
 | A refused play leaves the selection cleared (C2 §3.2, §5.2) | The selection is restored (TP-4) | **Proposed** (ledger 8.1 item 17): the player loses nothing by it |
+| `Claim` sends every unclaimed flag name the server listed, known to the page or not (H §8) | `Claim` sends only the flags this version knows; an unknown flag is not due and is never claimed (FL-4; P5 Task 11) | Decided by Spencer, 25 December 2026 (ledger 8.1 item 9). A flag this version does not know stays unclaimed on the server until a version that knows it. |
 | Nothing is said when a table has gone (DESIGN §9.3) | Toast `This table is no longer open.` (HM-9, TP-14) | **Proposed** (ledger 8.2): the master plan's "nothing fails silently" outranks going home with no word |
 | Names and scores always come from the server | Fallbacks `Player N`, `Player` and `–` when a name or score is missing (TR-23) | **Proposed** (ledger 8.2): a guard against bad data |
 | Without a game the table draws nothing (C1 §12.3) | A `Waiting for players…` panel until P4 Task 3's waiting room replaces it (TR-21) | **Proposed** (ledger 8.2): the table is never left blank |
