@@ -511,6 +511,10 @@ public struct TournamentDraft: Equatable, Sendable {
   - *P5 Task 8:* a standings row opens `Route.profile`.
 - [ ] **CI**, **Commit** `feat: find a tournament, or be invited to one`
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **RC-4** (D2 §6.2): when history holds both, finished tournaments come first and the matches follow under the title `Tournament Matches`. Test: `historyTitlesTheMatchesUnderTournaments`.
+
 ---
 
 ### Task 14: Played for real
