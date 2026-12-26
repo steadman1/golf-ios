@@ -166,6 +166,10 @@ func anyTraceOfTheGameMeansNotNew(key: String) { … #expect(!store.isNewHere) }
 - [ ] **Implement.** A failed save has no toast, as on the web: the choice is safe on the device (app.js:4727-4734). `RootView` takes theme, high-contrast suits, reduced motion and haptics (off: `NoopHaptics`) from the store.
 - [ ] *Windows* `PreferencesStoreTests`; *CI* "Swift tests" for the old sticker tests. Commit `feat: settings are kept, applied and offered to the account`.
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **SH-11**, **TR-50** (B §6.8, C1 §1.13): on Pool, `Caustics` is mounted in `RootView` above every page, the table included, and below sheets. Test: picture `home-pool` and `table-pool`.
+
 ### Task 3: CatalogStore and the rule book
 
 **Files:** Create `GolfCore/Models/Catalog.swift`, `GolfCore/Logic/RuleBook.swift`, `GolfAPI/Stores/CatalogStore.swift`; modify `Endpoint.swift`, `tools/ios/capture_snapshots.py`, `Fixtures/answers.json`. Test `RuleBookTests.swift`, `CatalogStoreTests.swift`.
@@ -233,6 +237,11 @@ func webAddressesOpenTheirTab(path: String, tab: HomeTab) { #expect(Router.link(
 - [ ] **Implement.** Back from `.table` closes the visit and keeps the seat: `TableStore.close()`, not `leave()`. A page enters from 1.2rem below at 0.985 and no opacity, over 0.35 s; at once with `reducesMotion` (B §7.3). `RootView` switches with no `default`, so a later plan cannot miss a page.
 - [ ] *Windows* `RouterTests`; *CI* "App build and snapshots". Commit `feat: the router knows every page and its way back`.
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **SH-12** (D1 §17): the status bar's style follows the theme: light content on Poker, Night Golf and Focus. Test: `theStatusBarIsLightOnDarkThemes`.
+- **SH-13** (DESIGN §8.5): a swipe from the left edge is Back on every page except home and a table. Test: `anEdgeSwipeGoesBackExceptAtHomeAndATable`.
+
 ### Task 5: Shared components that hold things
 
 **Files:** Create in `GolfDesign/Controls/`: `Panel`, `Pill`, `Chip`, `Boxed`, `Badge`, `Loading`, `Note`, `PlayerRow`, `AvatarBadge`, `LogoView`, `SelectorStrip`, `TallyTable`, `WebLink`; `GolfCore/Logic/TabTitle.swift`. Modify `PageScaffold.swift` (logo in the bar, a slot for P4's `QueueBanner`, a `foot` that stays down). Test `GolfCoreTests/TabTitleTests.swift`, `GolfDesignTests/ComponentTests.swift`, one gallery picture per theme.
@@ -249,6 +258,16 @@ func webAddressesOpenTheirTab(path: String, tab: HomeTab) { #expect(Router.link(
 ```
 - [ ] **Implement** B §5.1, 5.6–5.8, 5.10, 5.12, 5.14, 5.21–5.24 and the logo, in rem. Scrollbars (§5.13) are the system's. Badges arrive in 420 ms, change in 380, go in 260; the arrow slides 420 ms; all at once with `reducesMotion`.
 - [ ] *Windows* `TabTitleTests`; *CI*, both jobs. Commit `feat: panels, chips, pills, boxes, badges and the logo`.
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **DS-13** (B §3.1): `…` is drawn in SF Rounded Bold in every Seurat text, not only inside `StickerText`; `Note` and `Loading` do this for their callers. Test: `anEllipsisInPlainSeuratTextIsRounded`.
+- **DS-14** (B §5.12): the launch line is 1.6rem in `--on-bg2` and fades in over 0.25 s. Test: picture `launch-slow`.
+- **DS-15** (B §5.17): the toast's close mark uses `StickerPress`. Test: `theToastCloseMarkTicks`.
+- **DS-17** (B §1.4): record reference pictures of a page, a sheet and a toast on a device shape with a home bar, beside the web's at 402 × 874; if `PageScaffold`, `SheetHost` or `ToastHost` counts an inset twice, or `SheetHost` takes 86 % of the safe-area height instead of the screen's, correct it. Test: pictures `page-insets`, `sheet-insets`, `toast-insets`.
+- **DS-2** (B §5.2): `PageScaffold` takes an optional `extra` view under the title. No test beyond the gallery.
+- **DS-10**, **HM-18** (B §7.1, I §2.5): list rows and cards enter with the web's `row-in` and `card-pop` staggers, through one modifier `.rowEntrance(index:)` that Match History, Friends, Aces, record cards, flag cards, open tables and history use. Test: `rowsEnterInOrderAndAtOnceWithReducedMotion`.
+- **HM-20**, **PL-12** (B §7.6): while `ProcessInfo.isLowPowerModeEnabled`, `.rowEntrance` does nothing, as idle drift already does; move the ledger's row for this rule from Proposed once Spencer agrees. Test: `rowsArriveWithThePageInLowPowerMode`.
 
 ### Task 6: Shared components that are pressed
 
@@ -273,6 +292,32 @@ public struct SettingRow: View { public init(_ label: String, systemImage: Strin
 ```
 - [ ] **Implement** B §5.4, 5.5, 5.9, 5.11, 5.15 (modal), 5.16, 5.20: modal at most 37rem wide, dialog 42rem, `Collapse` 0.45 s on `(0.3, 1, 0.3, 1)`. `PickerField` opens a system `Menu`, the native form of the web's `select`. A `SettingRow` is a switch to VoiceOver, with its value.
 - [ ] *CI*, both jobs. Commit `feat: fields, switches, collapses and dialogs`.
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **DS-3** (B §5.15): `AnySheetRoute` carries `palette: Palette`, `subtitle: String?` and `showsClose: Bool`, and `SheetHost` draws them; section headings are a `SheetHeading` view. Task 19 and P5 Tasks 9 and 11 use these. Test: `aSheetWearsItsOwnPaletteAndCanHaveNoClose`, picture `sheet-purple-no-close`.
+- **DS-4** (B §5.15): one `Scrim` view blurs what is behind it by 3 px (nothing under Reduce Transparency) and is used by `SheetHost`, `ModalHost`, the results and the newer-version overlay. Test: picture `sheet-blur`.
+- **DS-1** (B §5.3): `StickerButton` gains the states `pending` (breathing), `dimmed`, `unavailable` (0.5) and `armed`; a disabled close button is opacity 0.6 only. Test: `aDisabledCloseButtonIsSixtyPercent`, the gallery's button row.
+- **DS-16** (B §11): sheet notes balance their lines. No test.
+- **SH-17** (D1 §4.1): `Field(limit:)` counts grapheme clusters, and every name field passes 12. Test: `aNameStopsAtTwelveGraphemes` with a family emoji.
+
+### Task 6a: The guess and arrange dialogs, on the shared modal
+
+**Files:** Modify `GolfKit/Sources/GolfTable/ChoiceDialog.swift`. Test `GolfKit/Tests/GolfTableTests/ChoiceDialogTests.swift`; pictures `dialog-beggars`, `dialog-fantastic4`.
+
+**Interfaces:** Consumes Task 6's `ModalHost`, `ModalPresenter` and `SettingRow`. Produces `TableStore.guessSave`:
+```swift
+public var guessSave: Bool     // on TableStore; outlives the dialog, carried to the next table by AppModel
+```
+
+- [ ] **Failing tests** (RS-11, RS-12; C1 §10.8, C2 §1.8)
+```swift
+@Test func theSaveChoiceIsStillOnAtTheNextGuess()        // set true, dismiss, present again: true
+@Test func theSaveChoiceIsStillOnAtTheNextTable()        // new TableStore from AppModel: true
+@Test func theSaveSwitchIsAnnouncedAsASwitch()
+```
+- [ ] **Implement.** The dialogs are drawn by `ModalHost` (3 px blur, 0.2 s fade, a 0.4 s pop, a hard 0.4rem shadow) and labelled `Beggars rank guess` and `Arrange four of a kind`. Rank stickers are 3.8rem with a 5.6rem minimum height and idle drift. Fantastic 4's choices are 4.8rem high, radius 1.6rem, 2rem type, and `Keep layout` is a small button. The save switch is a `SettingRow` in `c-p4` at 1.5rem with the `snap` haptic and the switch trait. The saved choice moves out of the view: `TableStore` gains `public var guessSave: Bool`, which outlives the dialog and is carried to the next table by `AppModel`.
+- [ ] *CI*, both jobs. Commit `feat: the guess and arrange dialogs on the shared modal`.
 
 ### Task 7: What's new, Patch Notes and How to Play
 
@@ -331,6 +376,11 @@ func theBarMatchesTheWebs(current: Int, x: [CGFloat], widths: [CGFloat]) { … e
 ```
 - [ ] **Implement.** Settling: `a = −144x − 24v`, steps clamped to 1–32 ms, done at `|x| < 1` and `|v| < 20`, first speed clamped to `±(12|x| + 400)`. *Windows*. Commit `feat: the pager's and the bar's arithmetic`.
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **HM-13** (I §2.1): while swiping, the incoming page arrives at its top, the top bar glides 520 ms, and scroll is restored on a drag back. Test: `anIncomingPageStartsAtItsTop`.
+- **HM-24** (I §4.1): above 560 px the bar is 2.8rem wider on each side than the strip. Test: `theBarWidensAboveFiveSixty`.
+
 ### Task 9: The home shell
 
 **Files:** Create `GolfAPI/Stores/HomeStore.swift`; in `GolfFeatures/Home/`: `HomeView` (P1's inside replaced), `HomeTabPager`, `NavBar`, `TabStandIn`, `YouStandIn`. Test `GolfAPITests/HomeStoreTests.swift`, pictures of all five tabs.
@@ -357,6 +407,12 @@ public struct HomeBadges: Equatable, Sendable { public let play, friendRequests,
 - [ ] **The view.** One drag drives `HomePager`, stepped by a `TimelineView` while it moves. A tap moves the bar first (640 ms on `(0.4, 0, 0.1, 1)`, arrows 340 ms), then fades the page in over 0.26 s once its data has come or 2500 ms have passed; it never slides (I §2.4, §4.4). A swipe is refused with Start a Game, a sheet or a dialog open, and when it starts on the avatar wheel, a text field or a wide table (I §2.2). Tapping the current tab goes to its top (I §2.3).
 - [ ] Bar 9rem plus `max(0, bottom inset − 2rem)`; pages end 11rem above the foot, Play 31rem; column at most 48rem (I §1.3). VoiceOver: a bar named `Golf`, arrows `Previous tab` and `Next tab` (I §4.6). Tabs with no content yet show their stand-in.
 - [ ] *CI*, both jobs. Commit `feat: the home screen's five tabs`.
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **HM-17** (I §2.3): tapping the tab already in front scrolls Watch to its top and refetches, and switches You between Profile and Your Deck. Test: `tappingTheFrontTabActsOnIt`.
+- **HM-19** (I §2.6): nothing redraws while the pager or bar is moving, and idle drift pauses. Test: `aPollDuringASwipeIsDrawnAfterIt`.
+- **SV-4** (A §7): presence sends the app's real visibility. Test: `presenceSaysHiddenInTheBackground`.
 
 ### Task 10: The Play tab
 
@@ -408,6 +464,12 @@ public enum StartGame {
 - [ ] **Implement**; *Windows*.
 - [ ] **The view** (I §5.3–5.4): `c-p3`, min 6.4rem, `figure.golf` either side, `Close` while open; its corner shows `play.fill` (`You have a table to resume`) and the queue count. Rows spring up bottom first, 45 ms apart, 420 ms, over a 35 % shade that closes it; haptic `snap`. `Resume your table` opens `.table`; a table that is gone (`404`) says why, and the row goes.
 - [ ] *CI*. Commit `feat: Start a Game`.
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **HM-30** (I §5.3): the page is blurred 0.8rem behind Start a Game and the bar. Test: picture `start-a-game-open`.
+- **HM-32** (I §5.4): on a short screen the open list scrolls between the safe-area top and the button. Test: picture at 375 × 667.
+- **HM-5** (D1 §12): Play Solo shows no loading state; home stays as it is until the table arrives. Test: `playSoloDimsNothing`.
 
 ### Task 12: Settings and themes
 
@@ -494,6 +556,11 @@ public enum AvatarWheel {
     #expect(abs(AvatarWheel.eased(0, toward: 88, milliseconds: 16) - 38.30) < 0.01) }
 ```
 - [ ] **Implement** (the wheel's formulas: D1 §11.7). *Windows*. Commit `feat: match setup and the avatar wheel, decided`.
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **HM-6** (D1 §12): Play Solo's body is exactly `{practice: true, best_of: null, username, avatar, house_rules: true}`. Test: `practiceSendsFiveKeys`.
+- **MS-8** (D1 §18.8): the draft's fields last for the launch, and Pass & Play starts from the rules last chosen. Test: `passAndPlayInheritsTheLastRules`.
 
 ### Task 15: Match setup, drawn
 
@@ -589,6 +656,10 @@ public struct ChartScale: Equatable, Sendable {
 - [ ] **Implement**; *Windows*. The view (C1 §10.3–10.7): letters come 60 ms apart and hop, or slump, by verdict; the chart with its view button, tags and scrub readout; tiles by score, then seat; `Quit`, the main button, `View`. `View` or a tap beside the panel sets it aside, `Results` brings it back. It fades in 220 ms when the next game is dealt and takes no taps meanwhile. A closed table shows the server's message and `Back to menu`. No motion with `reducesMotion`.
 - [ ] The haptic plays once per `id|round|status`; the chart reads out the web's sentence (C1 §10.6, last line). The emote tab is P4's. *CI*, both jobs. Commit `feat: the full results`.
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **RS-2**, **RS-3** (C1 §10.4): `You Lose` is filled `theme.sad`; the small line sits in a 0.225rem rounded `--black` outline, 0.9rem lower under a loss. Test: picture `results-lose`.
+
 ### Task 19: Rules sheet, table menu and void offer
 
 **Files:** Create `GolfCore/Logic/RulesSheetContent.swift`, `TableMenu.swift`; `RulesSheet`, `RuleCard`, `TableMenuSheet`, `VoidOfferDialog` in `GolfTable/`. Test `RulesSheetContentTests.swift`, `TableMenuTests.swift`, a picture of each.
@@ -621,6 +692,10 @@ public enum TableMenu {
 - [ ] **Implement**; *Windows*. **Rules sheet**: in step with the table; a card just switched glides 520 ms above the rest, the others 380 ms (C2 §9.2); `View` opens the examples, the live hand first; a switch sends `.setRule`. **Player's sheet** (C2 §9.7): the series block; P5 puts the profile above it.
 - [ ] **Table menu**: the items, then the preference rows. `Copy invite link` copies `<server>/lobby/<id>` and says `Invite link copied.` **Void offer**: one dialog per `id|by|expiresAt`; the shade does not close it; `Decline` and `Accept` only for the other player; it goes when a table without the offer comes.
 - [ ] *CI*. Commit `feat: rules sheet, table menu and void offers`.
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **RS-23**, **RS-24**, **RS-25** (C2 §9.1–9.5): the rules sheet remembers its scroll per table and player and each example's open state per player and rule; it has the `Match` tally, `Turn order · {n} decks` and the footer. Test: `theRulesSheetKeepsItsPlaceThroughAnUpdate`, `theRulesSheetHasItsThreeClosingBlocks`.
 
 ### Task 20: The coach, decided
 
@@ -704,6 +779,10 @@ public enum CoachBubble { public static func top(height: CGFloat, screen: CGFloa
 - [ ] **Implement**; *Windows*. The Tutorial leaves another table through `giveUpSeat()`; at its own table the server deals again.
 - [ ] **Launch order:** preferences (so `isNewHere` is true to the last launch) → session and catalogs together → `sync(with:)` → time zone, silent → first page → presence → the what's-new sheet once home is up. P4 adds auto-join after the first presence; P5 the flags, and the split recap after the sheet.
 - [ ] **The welcome** (G §8.2–8.4): `Welcome to` over the logo, `A custom version of the classic card game, designed by Spencer and Alex.`, `Skip`, `Learn to Play!`; letters arrive one by one; it leaves in 380 ms; still with `reducesMotion`. *CI*. Commit `feat: the welcome, the Tutorial's ways in, and the launch order`.
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **RC-8** (D2 §12.4): the boards are fetched once at launch, after flags, so a record that changed hands while away is told. Test: `launchAsksForTheBoards`.
 
 ### Task 23: Played for real
 
