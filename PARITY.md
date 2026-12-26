@@ -92,6 +92,31 @@ marked **proposed**, pending the owner.
 | Web derives idle-drift `nth` from per-render occurrence counts (ui.js:26-31) | iOS passes `nth` explicitly at duplicate call sites — same seeded generator and parameter function | SwiftUI has no render pass; explicit `nth` keeps duplicate stickers decorrelated across redraws (M0 Task 6) |
 | The sheet's shade blurs what is behind it (`backdrop-filter: var(--scrim-blur)`, style.css:5519-5524) | M0: the scrim's color and alpha (`--scrim`), no blur — natively the blur needs the app-root overlay coordination that lands with M1's Router/DialogHost layering (DESIGN §8.6) | M0 deferral, recorded at Task 14 and reviewed at Task 15 (`compare-<theme>-phone-sheet.png`: the dim matches, the blur does not yet) |
 | The page top bar's right slot carries the logo (`logoHtml`, app.js:787/796) | The Settings gear stands in until M4's home pager and the real page chrome land | M4 scope; recorded at Task 13's ruling, visible in any `-gallery-page` shot |
+| A bonus swap offers locked cards and burned places; the server refuses with `A locked card, or an empty place, can't be swapped.` (C2 §1.3, §15.5) | They are not offered (TP-9) | **Proposed** (ledger 8.1 item 2): the web's offer is a dead end for the player |
+| A failed launch says `Refresh to reconnect to your server.` (D2 §12.4) | A `Try again` button (SH-18) | **Proposed** (ledger 8.1 item 4): "refresh" means nothing in an app |
+| Settings' note says "website" (D1 §9) | "app" | **Proposed** (ledger 8.1 item 5): the app is not a website |
+| After a failure, Play's Match History box stays on `Loading…`; Notifications History and Patch notes show an error with no retry (D1, D2 §10.1, E §6.9) | Each shows the error with `Try again` (HM-27, ST-16, RC-15) | **Proposed** (ledger 8.1 item 6): every wait has a way out (master plan) |
+| The waiting room offers `Copy` only (D2 §3.4) | `Copy` and the system share sheet (LB-5) | **Proposed** (ledger 8.1 item 7): the system share sheet is the native way to send a code |
+| The host's Back closes a tournament unasked (D2 §13.4) | `Sure?` once anyone else has joined (TN-3) | **Proposed** (ledger 8.1 item 8): closing it affects the people who have joined |
+| `Setting up the table on this device…` always shows (J §2) | Shown only when the deal takes 1 s or more (OF-2) | **Proposed** (ledger 8.1 item 10): a fast deal needs no notice |
+| Starting a puzzle can delete the saved offline game (J §11) | The save is kept (OF-6) | **Proposed** (ledger 8.1 item 11): the web's is a fault |
+| In a race the table menu's `Skip to another puzzle` does nothing (F §23) | The row is left out in a race (PZ-1) | **Proposed** (ledger 8.1 item 12): a row that does nothing is left out |
+| A styled pill scrollbar in `--scroll-thumb` (B §5.13) | The system's scroll indicators, shown (DS-7) | **Proposed** (ledger 8.1 item 14): the system's indicators are the native ones |
+| A phone on its side gets the wide table (B §13) | iPhone is portrait only (DS-18) | **Proposed** (ledger 8.1 item 15): owner default O5 |
+| Settings has an `Offline play` row (J §1, added at `5b0f48f`) | No row: the engine ships in the app (OF-8) | **Proposed** (ledger 8.1 item 16): ROADMAP §7 item 2 |
+| A refused play leaves the selection cleared (C2 §3.2, §5.2) | The selection is restored (TP-4) | **Proposed** (ledger 8.1 item 17): the player loses nothing by it |
+| Nothing is said when a table has gone (DESIGN §9.3) | Toast `This table is no longer open.` (HM-9, TP-14) | **Proposed** (ledger 8.2): the master plan's "nothing fails silently" outranks going home with no word |
+| Names and scores always come from the server | Fallbacks `Player N`, `Player` and `–` when a name or score is missing (TR-23) | **Proposed** (ledger 8.2): a guard against bad data |
+| Without a game the table draws nothing (C1 §12.3) | A `Waiting for players…` panel until P4 Task 3's waiting room replaces it (TR-21) | **Proposed** (ledger 8.2): the table is never left blank |
+| An unreadable update is not handled | An overlay `This table needs a newer version of Golf.` with `Leave table`, until P8 Task 13's Update page replaces it (RS-15) | **Proposed** (ledger 8.2): the player is never left on a table the app cannot read |
+
+### Not ported, on purpose (gap ledger 7.3)
+
+- Tinted debug card designs (TR-55): debug-only styling the app does not need.
+- The words of the four lessons the web does not teach (TU-7): the web has none to copy.
+- The unread fields `RatingChange.rd`, `Emote.expires_at`, `Emote.slot`, `Avatar.shared` (SV-9): no screen reads them.
+- Optional server parts S7 to S9, and S1 unless the Google SDK needs it (SV-12): optional, not needed by any screen.
+- `GET /api/practice` (SV-3): no screen reads it.
 
 ### Owner defaults in force (DESIGN §3.2)
 
