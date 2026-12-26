@@ -264,6 +264,7 @@ func oddsAreWholePercents(value: Double, words: String) { #expect(OddsWords.text
 **Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
 
 - **TR-19** (C1 §8.1): a spectator's prompt names the turn's player, which is `game.current` during a guess, not the decision player. Test: `aSpectatorSeesWhoseTurnItIsDuringAGuess`.
+- **HM-17** (I §2.3): tapping Watch on the bar while on Watch, which P3 Task 9's `HomeStore.reselect(_:)` passes on, scrolls the tab to its top and fetches it again. Test: `tappingWatchAgainFetchesItAgain`.
 
 ### Task 7: Passing the phone, decided
 **Files:** Create `GolfCore/Logic/PassHandOver.swift`, `PassPlaySetup.swift`. Test `GolfCoreTests/PassHandOverTests.swift`, `PassPlaySetupTests.swift`.
@@ -526,7 +527,7 @@ public struct RaceResult: Equatable, Sendable { public init?(_ race: Race); publ
 
 **Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
 
-- **PZ-11** (F §14, E §2): each second of the race countdown plays `tap`; the start plays `win` unless motion is reduced; a puzzle that earns points plays `snap` and one that earns none `tap`; taking first place plays `win`. Test: `aRacePlaysItsHaptics`, as a list of kinds over a scripted race.
+- **PZ-11** (F §14, E §2): each second of the race countdown plays `tap`; the start plays `win` unless motion is reduced; a puzzle that earns points plays `snap` and one that earns none `tap`; the points landing on your score play `snap` again (E §2.3); taking first place plays `win`. Test: `aRacePlaysItsHaptics`, as a list of kinds over a scripted race.
 
 ### Task 15: Puzzle Rush on screen
 **Files:** Create `GolfTable/Overlays/RaceOverlay.swift`, `RaceResultView.swift`. Modify P2's `TableView` (hides PuzzleBot's side), `ChallengeWords.swift` (`ChallengeMode.offered(raceIsOpen:)` gets `ModeStore`'s answer), `EmoteStage.swift`. Test `GolfAPITests/RaceStoreTests.swift`, *CI* pictures and UI test.

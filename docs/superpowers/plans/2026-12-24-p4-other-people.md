@@ -318,10 +318,6 @@ public struct PresenceChoices: Sendable { public var autoAccepts, tellsRanked, t
 - [ ] **Step 4: Run** `--filter "QueuePillWordsTests|QueueMannersTests|PresenceStoreTests"`. Expected: PASS.
 - [ ] **Step 5: Commit** `feat: accept a match in the menus, and say who joined`
 
-**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
-
-- **SV-8** (A §7): a countdown from `expires_at` is measured against the server's clock: the difference between the response's `Date` header and the device's clock is kept and applied. Test: `aCountdownAllowsForADeviceClockTwoMinutesFast`.
-
 ---
 
 ### Task 6: `QueueBanner` and the invitation pill
@@ -456,6 +452,10 @@ extension FriendsList { public func away(besides players: [NearbyPlayer]) -> [Fr
 - [ ] **Step 3: Implement**, then draw D1 §5.11 (it closes itself once the table stops waiting) and H §3.3. `Invite a friend` shares with `ShareLink`; without a unique name it toasts `Choose your unique name first.` The welcome's sign-in button is P5's; until then only `Look around first`.
 - [ ] **Step 4: Run** the tests: PASS. Pictures: dialog empty, with four players and two friends away; welcome.
 - [ ] **Step 5: Commit** `feat: invite who is on, who is away, and who is new`
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **ST-9** (H §3): `DeviceStorage` can remove a key, and `InviteStore` removes `golf-invited-by` once the remembered inviter has been used (sent with a new unique name, or accepted after signing in) and in `forget()`. Test: `theRememberedInviterIsClearedAfterUse`.
 
 ---
 

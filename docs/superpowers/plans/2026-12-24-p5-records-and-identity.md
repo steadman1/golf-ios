@@ -171,7 +171,8 @@ public enum HistoryList: String, CaseIterable, Sendable { case pvp, tournament, 
 
 **Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
 
-- **LT-8** (ROADMAP §3, M6): a Fog of War or Rule Bonanza match is labelled with the mode's name on its card and in the match sheet. Take the strings from `web/app.js` at `5b0f48f`; do not write them. Test: `aFogMatchIsNamed`, over a captured history answer.
+- **LT-8** (ROADMAP §3, M6): a Fog of War or Rule Bonanza match is labelled with the mode's name on its card, in the match sheet and on profiles (Task 8). Take the strings from `web/app.js` at `5b0f48f`; do not write them. Test: `aFogMatchIsNamed`, over a captured history answer.
+- **SV-10** (A §4.8): `GameResult` reads every key of a history entry. Besides the seven it reads now (`round`, `scores`, `winner`, `turns`, `game_rating`, `mmr`, `series_forfeit`): `rules`, `drafted`, `house_rules`, `house_version`, `patch`, `ended_at`, `first`, `first_random`, `spectators`, `started_at`, `timeline`, `local_hours`, `move_seconds`, `move_counts`, `moves`, `emote_spam`, `long_waits`, `activations`, `subrule_activations`, `divisors`, `modifier_counts`, `streak`, `emotes`, `series_winner` and `forfeit`; those A §4.8 marks optional may be absent, as most are on a forfeit entry. `RatingChange.rd` stays unread (SV-9). Test: `aHistoryEntryKeepsEveryKey`, over a captured Ranked entry and a forfeit entry.
 
 ### Task 4: The boards
 
@@ -304,6 +305,10 @@ public struct RecordNews: Equatable, Sendable, Identifiable {
 - [ ] **Run**: do not compile. **Implement; run**: pass.
 - [ ] **Draw** the pill with P4's `SocialPill` body and motion (420 ms in, 260 ms out): `Record broken!` with `The record is yours!`, or `Record lost` with `Taken by {name}`, and `Dismiss`. Haptic `win` or `lose`. It waits its turn, stays until dismissed, also over a table. VoiceOver hears it.
 - [ ] **Run** *CI*: pictures of `+2`, `−1`, `NEW` and both pills. **Commit** `feat: mark what is new on Aces`
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **RC-8** (D2 §12.4): `AppModel` calls `BoardsStore.refresh()` once at launch, after `FlagsStore.refresh()`, so a record that changed hands while away is told. Test: `launchAsksForTheBoardsAfterTheFlags`.
 
 ### Task 7: The stats table
 
