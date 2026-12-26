@@ -426,7 +426,7 @@ Where P2 to P8, `PARITY.md` and the ledger now differ from the tables above, aft
 
 ## Task 9, as run
 
-- Item 1 (TP-27): done as Step 1 says. P2 Task 15 Step 3 now fixes a drag's moves when it begins, and `aCardDroppedOnAStateThatNoLongerAllowsItGoesHome()` is replaced by `aStaleDropIsSentAndItsRefusalToasted()`.
+- Item 1 (TP-27): done as Step 1 says. P2 Task 15 Step 3 now fixes a drag's moves when it begins, and `aCardDroppedOnAStateThatNoLongerAllowsItGoesHome()` is replaced by `aDropUsesTheMovesFromTheLift()` in `PointerStateMachineTests`; the `TableInputTests` sentence gains `aStaleDropIsSentAndItsRefusalToasted` (version, toast, spring back).
 - Item 3 (RS-14): P3's "until then" row and Task 16 (the test `aGuestIsToldTheirStreakGoes` and the Implement step) now use the web's title and text, with `offersSignIn` false until P5 Task 15. In P5 Task 15's Draw step the sentence now reads "The leave dialog gets its `Sign in` button (`LeaveQuestion` with `canSignIn: true`; P3 Task 16 already shows the web's words)."
 - Item 9 (FL-4): Spencer kept the plan, so Step 3 was not applied and P5 Task 11 is unchanged. `PARITY.md` has a decided row in section 2, not a Proposed one.
 - `HANDOFF.md` and the ledger no longer say the three are open.

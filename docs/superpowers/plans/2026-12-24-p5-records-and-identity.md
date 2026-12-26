@@ -605,7 +605,7 @@ extension AppModel { public func signInAndLeave(with kind: SignInKind) async }  
 ```
 
 - [ ] **Run**: do not compile. **Implement; run**: pass. In `DEBUG`, `-golf-sign-in <name>` adds a provider that answers `test:<name>`. `GoogleAuthProvider` is not written here (see Blocked): `AppModel` is given its list of providers, empty in a release build.
-- [ ] **Draw** the button (`Sign in` in every place D2 §5.2 lists), the unique-name sheet and the account sheet (D2 §5.4). With one kind offered the button opens it at once; with two, a sheet asks which. The leave dialog gets its `Sign in` button (`LeaveQuestion` with `canSignIn: true`; P3 Task 16 already shows the web's words). The text field takes no capitals or corrections; problems show under it and are read out.
+- [ ] **Draw** the button (`Sign in` in every place D2 §5.2 lists), the unique-name sheet and the account sheet (D2 §5.4). With one kind offered the button opens it at once; with two, a sheet asks which. With `LeaveQuestion` `canSignIn: true` the leave dialog's wide button becomes `Sign in` in place of `Keep playing`, and a ✕ labelled `Keep playing` appears at the top right (C2 §10.3); P3 Task 16 already shows the web's words. The text field takes no capitals or corrections; problems show under it and are read out.
 - [ ] **Run** *CI*: both sheets, an error, the leave dialog. **Commit** `feat: sign in, choose a unique name, sign out`
 
 **Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):

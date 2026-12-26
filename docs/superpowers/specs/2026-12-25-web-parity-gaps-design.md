@@ -380,7 +380,7 @@ The P1 table is played by tapping only. The six behaviours settled in ROADMAP §
 | TP-24 | A drag note sits 6 px above the card in the viewer's colour: the move's label, or `release to draw`. The go-fish pile dragged more than 44 px and released draws, and is never staged | C2 §2.5–2.6 | P2 Tasks 15, 16 |
 | TP-25 | A drag that ends on no target with under 30 px of travel in under 280 ms is still a tap | C2 §2.6 | P2 Task 15 |
 | TP-26 | A drop with Confirm off: haptic `drop`; the card holds at its drop pose (1.04) and is the flight's origin; it springs back on refusal. A drop while the table is busy springs back with no toast | C2 §2.6, §5.3 | P2 Tasks 5, 15, 16 |
-| TP-27 | The moves a drag may make are fixed when it begins; a stale drop is sent with the current version and the refusal toasted | C2 §13.7–8 | P2 Task 15 plans to ask again at the drop, **which contradicts the web** Settled 25 December 2026: the plan now follows the web. |
+| TP-27 | The moves a drag may make are fixed when it begins; a stale drop is sent with the current version and the refusal toasted | C2 §13.7–8 | P2 Task 15 plans to ask again at the drop, **which contradicts the web**. Settled 25 December 2026: the plan now follows the web. |
 | TP-28 | Mouse hover tilts a card up to ±10° and scales it 1.06 (if it can act) or 1.02 | C2 §2.8 | P2 Task 16 |
 | TP-29 | Priming a flip: face to 140°, lift 1, scale 1.1, kick 2.2; 92° while the request is out; back to 180° on refusal. Under Beggars the flipped card waits tipped at 140° while the opponent guesses | C2 §3.3, §13.16 | P2 Tasks 6, 15 |
 | TP-30 | Select, deselect and the pinned card pop at 0.45; other taps while a card is pinned pop at 0.3 | C2 §3.2 | P2 Tasks 6, 15 |
@@ -419,7 +419,7 @@ The P1 table is played by tapping only. The six behaviours settled in ROADMAP §
 | RS-11 | Beggars and Fantastic 4 dialogs: the shade blurs 3 px and fades 0.2 s; the card pops 0.4 s with a hard shadow; labelled `Beggars rank guess` / `Arrange four of a kind`. Rank stickers are 3.8rem (5.6rem minimum height) with idle drift and a press scale. Fantastic 4's choices are 4.8rem high, radius 1.6rem, 2rem type, and `Keep layout` is a small button | C1 §10.8 | **Wrong.** `ChoiceDialog.swift:28-54,85-94,170-184`: a flat scrim, no animation, shadow or label; ranks at 3.4 / 5.0rem, still; all four Fantastic 4 buttons full size | **None** |
 | RS-12 | The save switch is a `c-p4` button at 1.5rem with a `snap` haptic, announced as a switch. Its value outlives the dialog and the table: left on, it is still on at the next game's first guess | C1 §10.8, C2 §1.8 | **Wrong.** `ChoiceDialog.swift:12,103-142`: a custom box at 1.4rem, no haptic, no switch trait; the value dies with the dialog | Haptic: P2 Task 17. The rest: **None** |
 | RS-13 | The table menu's header is the table's name over a line such as `Game 1 · Play until you leave`. Rows: `Rules & scores`, `How to play`, `Copy invite link` (toast `Invite link copied.`), `Void game & end series early`, `Leave table`; then the `Preferences` rows | C2 §10.1–10.2 | **Wrong.** `TableView.swift:129-166`: titled `Table menu`, with the name or an invented `Solo table`, and `Leave table` only | P3 Tasks 12, 19 |
-| RS-14 | Leaving asks first. A guest in Practice is asked `Sign in to keep your streak`; a rated or tournament table gets `Leave table?` with the MMR wording | C2 §10.3 | **Wrong.** `AppModel.swift:107-121` leaves unasked, so a guest's streak goes without a word. P3 Task 16 plans stand-in copy (`You are playing as a guest, so your streak will be lost.`) until P5 Task 15 Settled 25 December 2026: the plan now follows the web. | P3 Task 16; P5 Task 15 |
+| RS-14 | Leaving asks first. A guest in Practice is asked `Sign in to keep your streak`; a rated or tournament table gets `Leave table?` with the MMR wording | C2 §10.3 | **Wrong.** `AppModel.swift:107-121` leaves unasked, so a guest's streak goes without a word. P3 Task 16 plans stand-in copy (`You are playing as a guest, so your streak will be lost.`) until P5 Task 15. Settled 25 December 2026: the plan now follows the web. | P3 Task 16; P5 Task 15 |
 | RS-15 | An unreadable update from a newer server | — | **Invented.** `TableView.swift:365-393` shows `This table needs a newer version of Golf.` with `Leave table`. The designed answer is TP-39 | P8 Task 13 |
 
 **Missing**
@@ -755,19 +755,19 @@ Built exactly as written, P2 to P8 would leave these rows open: the 56 marked **
 
 ### 8.1 Where a plan departs from the web
 
-The roadmap settled on the web's behaviour everywhere. Each of these is a plan choosing otherwise. Each should be reversed, or kept and recorded in `PARITY.md`. The recommendations are mine and none is decided. Three would undo work a plan is built on, so they need an answer before P2 or P5 starts: items 1 (P2 Task 15's drag machine), 3 and 9. Those three were settled on 25 December 2026; see their rows.
+The roadmap settled on the web's behaviour everywhere. Each of these is a plan choosing otherwise. Each should be reversed, or kept and recorded in `PARITY.md`. The recommendations are mine and none was decided when I wrote them. Three would undo work a plan is built on, so they need an answer before P2 or P5 starts: items 1 (P2 Task 15's drag machine), 3 and 9. Those three were settled on 25 December 2026; see their rows.
 
 | # | Row | The web | The plan | My recommendation |
 |---|---|---|---|---|
-| 1 | TP-27 | The moves a drag may make are fixed when the drag begins | P2 Task 15 asks again at the drop | Follow the web: it is the settled rule, and the server refuses a stale move anyway **Decided 25 December 2026: follow the web.** |
+| 1 | TP-27 | The moves a drag may make are fixed when the drag begins | P2 Task 15 asks again at the drop | Follow the web: it is the settled rule, and the server refuses a stale move anyway. **Decided 25 December 2026: follow the web.** |
 | 2 | TP-9 | A bonus swap offers locked cards and burned places; the server refuses | P1 filters them out; P2 Task 21 records it | Keep the filter and record it: the web's behaviour here is a dead end for the player |
-| 3 | RS-14 | A guest leaving Practice is offered sign-in | P3 Task 16 ships invented copy until P5 | Ship the web's own leave prompt without the sign-in button until P5 **Decided 25 December 2026: follow the web.** |
+| 3 | RS-14 | A guest leaving Practice is offered sign-in | P3 Task 16 ships invented copy until P5 | Ship the web's own leave prompt without the sign-in button until P5. **Decided 25 December 2026: follow the web.** |
 | 4 | SH-18 | A failed launch says `Refresh to reconnect to your server.` | A `Try again` button | Keep: "refresh" means nothing in an app |
 | 5 | ST (6.4) | Settings' note says "website" | "app" | Keep |
 | 6 | HM-27, ST-16, RC-15 | After a failure, Play's Match History box stays on `Loading…`, and Notifications History and Patch notes show an error with no way to retry | P3 Tasks 7, 10, 13 add `Try again` | Keep |
 | 7 | LB-5 | The waiting room has `Copy` only | P4 Task 3 adds a system share button | Keep |
 | 8 | TN-3 | The host's Back closes a tournament unasked | P7 asks `Sure?` once anyone has joined | Keep |
-| 9 | FL-4 | `Claim` also claims flags the client does not know | P5 Task 11 claims known flags only | Follow the web, or a newer server's flags can never be cleared **Decided 25 December 2026: keep the plan; recorded in `PARITY.md`.** |
+| 9 | FL-4 | `Claim` also claims flags the client does not know | P5 Task 11 claims known flags only | Follow the web, or a newer server's flags can never be cleared. **Decided 25 December 2026: keep the plan; recorded in `PARITY.md`.** |
 | 10 | OF-2 | `Setting up the table on this device…` always shows | P6 shows it only if the deal takes a second or more | Keep |
 | 11 | OF-6 | Starting a puzzle can delete the saved offline game | P6 keeps the save | Keep: the web's is a fault |
 | 12 | PZ-1 | In a race, the table menu's `Skip to another puzzle` does nothing | P6 Task 11 leaves the row out in a race | Keep |
