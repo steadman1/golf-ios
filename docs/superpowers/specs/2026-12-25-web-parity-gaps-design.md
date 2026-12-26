@@ -1,7 +1,7 @@
 # Golf for iOS: what the port is missing, and what closing each gap requires
 
 **Date:** 25 December 2026
-**Status:** Draft, awaiting Spencer's approval. Nothing here has been built.
+**Status:** Approved by Spencer on 25 December 2026. Section 7 is folded into P2 to P8 by the [amendments plan](../plans/2026-12-25-web-parity-amendments.md). Section 8's recommendations are proposals, not decisions; items 1, 3 and 9 of 8.1 await Spencer's answer, so the amendments plan's Task 9 has not been run.
 **Checked against:** branch `alex-qwen` at `62a8b40`; the web app's spec in `docs/ios-port/` (appendices A to J, written at GolfBot `4b87c8f`); plans P1 to P8 in `docs/superpowers/plans/` (written against GolfBot `5b0f48f`); and the web app itself, side by side, on a local debug server (GolfBot `ff9d929`, patch 1.7.0, which is one commit behind `5b0f48f`; the one commit adds the `Offline play` row to Settings).
 
 ---
@@ -699,6 +699,8 @@ Nothing in this section exists on iOS.
 ---
 
 ## 7. Gaps no plan covers
+
+Done: each row below now has an Amendments bullet in the task named, or a row in `PARITY.md`.
 
 Built exactly as written, P2 to P8 would leave these rows open: the 56 marked **None** in section 6, and four more (PZ-7, PZ-8, PZ-11, LT-4) whose screens are planned but whose haptics are in no task. Each needs a task, a step added to an existing task, or a recorded decision not to do it. The "Proposed home" column is my suggestion, not something anyone has agreed.
 
