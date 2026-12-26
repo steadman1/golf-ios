@@ -33,7 +33,7 @@ This file says where the port stands and what happens next. It does not replace 
 | Table snapshot fields read, top level | 11 of 61 | 64 of 64 |
 | Table snapshot fields read, `game` | 17 of 35 | 37 of 37 |
 
-The field totals grew because the new captures cover more kinds of table. The `puzzle` block is kept but not typed until M7. Ten of the 94 routes serve only the browser or operations, so the target is 84 (appendix A §2.2; gap ledger 6.18).
+The field totals grew because the new captures cover more kinds of table. The `puzzle` block is kept but not typed until M7. Ten of the 94 routes serve only the browser or operations, so the target is 84 (appendix A §2.2; gap ledger 6.18). One of the 84, `GET /api/practice`, is recorded in PARITY.md as not ported; another, `GET /api/account/display-names`, has no caller on the web (A §10.4).
 
 ### Milestones
 

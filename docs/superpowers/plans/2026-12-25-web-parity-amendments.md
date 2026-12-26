@@ -400,7 +400,7 @@ git add docs/superpowers/specs/2026-12-25-web-parity-gaps-design.md && git commi
 
 Where P2 to P8, `PARITY.md` and the ledger now differ from the tables above, after the whole-branch review. The plans and `PARITY.md` are what to build from.
 
-- P2 Task 13a: `VersionedMove` carries `origin` (not encoded); `MoveSender` resends from `move.origin`; `TableStore.send(_:origin:)` defaults to `.button`; the Flip button and a queued flip are `.flipGesture`; new test `aFlipFromTheFlipButtonIsResent`.
+- P2 Task 13a: `VersionedMove` carries `origin` (not encoded); `MoveSender` resends from `move.origin`; `VersionedMove.init`, `versioned(_:origin:)` and `TableStore.send(_:origin:)` take `origin: MoveOrigin? = nil`, and with no origin a `.flip` is `.flipGesture` and any other move `.button` (so `play(_:)`, the queued flip and VoiceOver's `Flip` are resent); the Flip button and a queued flip are `.flipGesture`; new tests `aFlipFromTheFlipButtonIsResent`, `aQueuedFlipIsStillResent`, `aFlipSentWithNoOriginIsResent`; the `MoveSenderTests` path is `APIClientTests.swift`.
 - P2 Task 15: a TP-6 bullet added: the `.flip` effect is sent as `.flipGesture`, `.dropDraw` as `.drag`; tests `aDragToDrawIsNotResentAfterA409`, `aDoubleTapFlipIsResentAfterA409`.
 - P2 Task 9: TR-15 also moves the gear's placement out of `TagViews.swift` into `TableLayout`.
 - P2 Task 11: TP-10 says `StickerButton`, which wraps the internal `StickerPress`.
@@ -409,16 +409,17 @@ Where P2 to P8, `PARITY.md` and the ledger now differ from the tables above, aft
 - P3 Task 6: SH-17 says every display-name field passes 12.
 - P3 Task 6a: the tests about the saved choice are in `GolfAPITests/GuessSaveTests.swift`, with `TableStore.swift` and `AppModel.swift` in its Files; new sentence and test `theSaveChoiceGoesOffOnceAGuessIsAccepted` (C2 §1.8).
 - P3 Task 9: SV-4 removed (withdrawn: D1 §5.2, §17); HM-17 reworded to `HomeStore.reselect(_:)`, which tells the tab in front to reset.
-- P3 Task 19: SV-8 moved here from P4 Task 5 (the transport keeps the `Date` header's offset; `voidSeconds(until:now:)` is given the corrected `now`); RS-13 bullet added (`Solo table` removed).
+- P3 Task 19: SV-8 moved here from P4 Task 5 (`LiveAPIClient` records the `Date` header's offset as `clockOffset`; the caller of `voidSeconds(until:now:)` passes the corrected `now`; test in `APIClientTests.swift`); RS-13 bullet added (`Solo table` removed).
 - P3 Task 22: RC-8 removed; P5 Task 6 has it.
 - P4 Task 5: no block (SV-8 moved to P3 Task 19).
 - P4 Task 8: ST-9 bullet added.
 - P5 Task 3: LT-8 also covers profiles; SV-10 bullet added, naming A §4.8's keys.
-- P5 Task 6: RC-8 bullet added: `AppModel` calls `BoardsStore.refresh()` at launch after `FlagsStore.refresh()`.
+- P5 Task 6: RC-8 bullet added: `AppModel.swift` calls `BoardsStore.refresh()` at launch; Task 10, which adds `FlagsStore`, completes the order after `FlagsStore.refresh()` and its test.
 - P6 Task 6: HM-17 bullet added for Watch's refetch.
 - P6 Task 14: PZ-11 adds the second `snap` when race points land.
-- P8 Task 10: SV-13 names `Router.link(_:server:)` and adds `Router.Link`'s `case aces(AcesView)`.
-- P8 Task 16: DB-4 and DB-5 bullets added.
+- P8 Task 10: SV-13 names `Router.link(_:server:)` and adds `Router.Link`'s `case aces(AcesView)`, with P5 Task 4's `AcesView`.
+- P8 Task 16: DB-4 and DB-5 bullets added; DB-5 carries the picker's text line and the ✕'s label `Cancel` (D1 §10).
 - P8 Task 20: SV-13 adds `/golf/puzzle`, and the step's component list becomes fourteen.
 - `PARITY.md`: an SV-4 row in section 2 (as designed, not Proposed); the TU-7 reason; a WA-5 line; heading `(gap ledger 7.2, 7.3)`; item 7's "link"; the engine-pin line moved under "Engine bundle pin".
+- `ROADMAP.md`: the routes sentence says `GET /api/practice` is recorded in PARITY.md as not ported and `GET /api/account/display-names` has no caller on the web.
 - Ledger: SV-4 marked withdrawn in sections 6 and 7 and on the status line; section 7's "Done:" sentence.
