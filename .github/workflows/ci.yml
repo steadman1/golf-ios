@@ -1,0 +1,331 @@
+# golf-ios CI (DESIGN §16.2).
+#
+# M0 Task 1 skeleton: lint, unit tests, app build. Task 2 adds the
+# regeneration step (run the GolfBot tools at WEB_COMMIT, then
+# `git diff --exit-code`); Task 4 extends it with the logic/token fixture
+# captures (Fixtures/logic/); Task 15 adds simulator snapshot tests; the full
+# §16.2 step 4 (xcodebuild test on iPhone and iPad simulators) comes with
+# M1's contract tests. The M0 CPython spike adds the engine bundle
+# (engine-bundle.json) to the regeneration step (DESIGN §6.7).
+name: CI
+
+on:
+  push:
+    branches: [main, "agents/**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+
+# Separate jobs, so they run side by side and one failure hides no other.
+jobs:
+  lint:
+    name: Lint and regeneration
+    # The project is built with Xcode 27.3 (PARITY.md). The macos-15 image
+    # defaults to 16.4, whose swift-format cannot read .swift-format.
+    runs-on: xcode-27
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Read WEB_COMMIT
+        id: web-commit
+        run: |
+          WEB_COMMIT="$(tr -d '[:space:]' < WEB_COMMIT)"
+          echo "WEB_COMMIT=$WEB_COMMIT" >> "$GITHUB_OUTPUT"
+          echo "Pinned GolfBot commit: $WEB_COMMIT"
+
+      - name: Check out GolfBot at WEB_COMMIT
+        run: |
+          git clone https://github.com/alexslep04/GolfBot.git ../GolfBot
+          git -C ../GolfBot checkout --detach "${{ steps.web-commit.outputs.WEB_COMMIT }}"
+
+      - name: Regenerate icons and assets from the pinned web source
+        # DESIGN §16.2 step 1: regenerate the committed outputs from the
+        # pinned GolfBot commit, then fail on any diff. The tools live in
+        # GolfBot's tools/ios/ (DESIGN §16.1); the upstream pin may predate
+        # them, so run the check whenever the scripts exist and say so loudly
+        # when they do not — the check must never pass silently.
+        run: |
+          if [ -f ../GolfBot/tools/ios/gen_icons.py ]; then
+            python3 ../GolfBot/tools/ios/gen_icons.py "$GITHUB_WORKSPACE"
+            python3 ../GolfBot/tools/ios/sync_assets.py "$GITHUB_WORKSPACE"
+            # M0 CPython spike Task 1: the engine bundle — offline_table's
+            # import closure plus RULES.md, stamped at the pin (DESIGN §6.7).
+            if [ -f ../GolfBot/tools/ios/bundle_engine.py ]; then
+              python3 ../GolfBot/tools/ios/bundle_engine.py "$GITHUB_WORKSPACE"
+            fi
+          else
+            echo "::notice title=Web tools absent::../GolfBot at ${{ steps.web-commit.outputs.WEB_COMMIT }} has no tools/ios/gen_icons.py yet — the regeneration check runs once the port branch merges upstream"
+          fi
+          # M0 Task 4: the logic/token captures (DESIGN §15.2). Same
+          # one-way-write convention: they read GolfBot and write into the
+          # golf-ios checkout (Fixtures/logic/) only.
+          if [ -f ../GolfBot/tools/ios/fixtures/capture_logic.mjs ]; then
+            node ../GolfBot/tools/ios/fixtures/capture_logic.mjs "$GITHUB_WORKSPACE"
+            node ../GolfBot/tools/ios/fixtures/capture_tokens.mjs "$GITHUB_WORKSPACE"
+          fi
+
+      - name: Regeneration diff — committed outputs match the pin
+        run: |
+          if [ -f ../GolfBot/tools/ios/gen_icons.py ]; then
+            git diff --exit-code -- GolfKit/Sources/GolfDesign/Resources/icons.json Golf/Assets.xcassets
+          else
+            echo "No diff to check: ../GolfBot at WEB_COMMIT has no tools/ios yet (see notice above)"
+          fi
+          if [ -f ../GolfBot/tools/ios/fixtures/capture_logic.mjs ]; then
+            git diff --exit-code -- Fixtures/logic/
+          fi
+          if [ -f ../GolfBot/tools/ios/bundle_engine.py ]; then
+            git diff --exit-code -- GolfKit/Sources/GolfEngine/Resources/engine-bundle.json
+          fi
+
+      - name: Show tool versions
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun swift-format --version
+
+      - name: Lint — swift-format
+        if: ${{ !cancelled() }}
+        run: xcrun swift-format lint --configuration .swift-format -r Golf GolfKit
+
+      - name: Lint — SwiftLint
+        if: ${{ !cancelled() }}
+        run: |
+          if ! command -v swiftlint >/dev/null 2>&1; then
+            brew install swiftlint
+          fi
+          swiftlint --config .swiftlint.yml
+
+  project:
+    name: Project file
+    runs-on: xcode-27
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Generate Golf.xcodeproj
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen generate
+
+      - name: Upload generated project
+        uses: actions/upload-artifact@v4
+        with:
+          name: project
+          path: Golf.xcodeproj
+
+      - name: Check Golf.xcodeproj matches project.yml
+        run: git diff --exit-code -- Golf.xcodeproj
+
+  unit:
+    name: Swift tests
+    runs-on: xcode-27
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Test — swift test (GolfKit)
+        env:
+          TABLE_RENDER_DIR: /tmp/table-renders
+        run: swift test --package-path GolfKit
+
+      - name: Upload 375x667 table renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: table-renders
+          path: /tmp/table-renders
+
+  app:
+    name: App build and snapshots
+    runs-on: xcode-27
+    timeout-minutes: 35
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Create Secrets.xcconfig placeholder
+        # Config/Debug.xcconfig and Config/Release.xcconfig include
+        # Secrets.xcconfig (never committed; see Secrets.example.xcconfig).
+        # Simulator builds need no secrets — the example is all comments.
+        run: cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
+
+      - name: Check the server addresses survive the xcconfig
+        # `//` starts a comment in an xcconfig, which would leave "https:".
+        run: |
+          for pair in "Debug http://localhost:8000/golf/" "Release https://sleptsov.dev/golf/"; do
+            read -r configuration expected <<< "$pair"
+            actual="$(xcodebuild -showBuildSettings -project Golf.xcodeproj -scheme Golf \
+              -configuration "$configuration" | sed -n 's/^ *API_BASE_URL = //p' | head -1)"
+            echo "$configuration: $actual"
+            [ "$actual" = "$expected" ] || { echo "::error::$configuration API_BASE_URL is '$actual', not '$expected'"; exit 1; }
+          done
+
+      - name: Test — xcodebuild test (snapshot tests, iOS Simulator)
+        id: snapshots
+        timeout-minutes: 18
+        if: ${{ !cancelled() }}
+        # TEST_RUNNER_SNAPSHOT_TESTING_RECORD=never: xcodebuild only forwards
+        # TEST_RUNNER_-prefixed variables to the simulator test runner.
+        env:
+          TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
+        run: |
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices):
+              for device in devices[runtime]:
+                  if device["isAvailable"] and device["name"].startswith("iPhone"):
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit(1)
+          ') || { echo "::error title=No simulator::no available iPhone simulator on this runner"; exit 1; }
+          echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
+          echo "Running snapshot tests on simulator $UDID"
+          xcodebuild test \
+            -project Golf.xcodeproj \
+            -scheme Golf \
+            -destination "platform=iOS Simulator,id=$UDID"
+
+      - name: Record changed or missing snapshots
+        if: failure() && steps.snapshots.outcome == 'failure'
+        timeout-minutes: 10
+        env:
+          TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
+        run: |
+          xcodebuild test \
+            -project Golf.xcodeproj \
+            -scheme Golf \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" || true
+
+      - name: Upload snapshot pictures
+        if: failure() && steps.snapshots.outcome == 'failure'
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: GolfKit/Tests/GolfDesignSnapshotTests/__Snapshots__
+
+      - name: Build — Golf (iOS Simulator)
+        timeout-minutes: 8
+        run: |
+          xcodebuild build \
+            -project Golf.xcodeproj \
+            -scheme Golf \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            -derivedDataPath build
+
+      - name: Check GolfAPIBaseURL in built app
+        run: |
+          actual="$(plutil -extract GolfAPIBaseURL raw build/Build/Products/Debug-iphonesimulator/Golf.app/Info.plist)"
+          echo "Built GolfAPIBaseURL: $actual"
+          [ "$actual" = "http://localhost:8000/golf/" ] || { echo "::error::GolfAPIBaseURL is '$actual', not 'http://localhost:8000/golf/'"; exit 1; }
+
+  simulator-play:
+    name: Plays in the simulator
+    runs-on: xcode-27
+    timeout-minutes: 35
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Create Secrets.xcconfig placeholder
+        run: cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
+
+      - name: Start local GolfBot test server
+        run: bash tools/ios/serve_golfbot.sh /tmp/golfbot-ci
+
+      - name: Test — xcodebuild test (GolfUITests, iOS Simulator)
+        timeout-minutes: 20
+        run: |
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices):
+              for device in devices[runtime]:
+                  if device["isAvailable"] and device["name"].startswith("iPhone"):
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit(1)
+          ') || { echo "::error title=No simulator::no available iPhone simulator on this runner"; exit 1; }
+          echo "Running GolfUITests on simulator $UDID"
+          rm -rf /tmp/PlayTests.xcresult
+          xcodebuild test \
+            -project Golf.xcodeproj \
+            -scheme GolfUITests \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -resultBundlePath /tmp/PlayTests.xcresult
+
+      - name: Collect screenshots and server log
+        if: always()
+        run: |
+          mkdir -p /tmp/play-artifacts/screenshots
+          if [ -f /tmp/golfbot-ci/server.log ]; then
+            cp /tmp/golfbot-ci/server.log /tmp/play-artifacts/server.log
+          fi
+          if [ -d /tmp/PlayTests.xcresult ]; then
+            xcrun xcresulttool export attachments \
+              --path /tmp/PlayTests.xcresult \
+              --output-path /tmp/play-artifacts/screenshots || true
+          fi
+
+      - name: Upload simulator play artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-play
+          path: /tmp/play-artifacts
+
+  spike:
+    name: Python spike
+    runs-on: xcode-27
+    steps:
+      - name: Check out golf-ios
+        uses: actions/checkout@v4
+
+      - name: Create Secrets.xcconfig placeholder
+        # Config/Debug.xcconfig and Config/Release.xcconfig include
+        # Secrets.xcconfig (never committed; see Secrets.example.xcconfig).
+        # Simulator builds need no secrets — the example is all comments.
+        run: cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
+
+      # M0 CPython spike (DESIGN §6.7, §17-M0): the PEP 730 Python XCFramework
+      # is fetched, never committed (Vendor/ is gitignored) — fetch_python.sh
+      # verifies its sha256 and skips a verified fetch. The spike's scheme is
+      # then tested on an available iPhone simulator (the same discovery the
+      # snapshot step above uses — the runner's Xcode decides which); the Golf
+      # scheme is untouched — the spike gates nothing in the app, but it must
+      # keep running: the embedded interpreter is the risk D13 rests on.
+      - name: Fetch the Python XCFramework (M0 CPython spike)
+        run: bash tools/ios/fetch_python.sh
+
+      - name: Test — PythonSpike (iOS Simulator)
+        # The spike's smoke tests and the offline-table transcript
+        # (PythonSpikeTests/) run hosted by PythonSpike.app on the simulator —
+        # the plan's Task 3 witness that the bundle imports and a real Solo game
+        # plays to its end through the embedded interpreter.
+        run: |
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices):
+              for device in devices[runtime]:
+                  if device["isAvailable"] and device["name"].startswith("iPhone"):
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit(1)
+          ') || { echo "::error title=No simulator::no available iPhone simulator on this runner"; exit 1; }
+          echo "Running PythonSpike tests on simulator $UDID"
+          xcodebuild test \
+            -project Golf.xcodeproj \
+            -scheme PythonSpike \
+            -destination "platform=iOS Simulator,id=$UDID"

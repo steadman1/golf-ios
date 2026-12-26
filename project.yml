@@ -1,0 +1,226 @@
+# XcodeGen project spec for the Golf app (DESIGN §16.1).
+#
+# The generated Golf.xcodeproj is committed — CI must not need XcodeGen
+# (it is a dev-only tool). Regenerate after changing this file with:
+#
+#   xcodegen generate
+#
+# Config/Debug.xcconfig and Config/Release.xcconfig are wired per
+# configuration; Config/Secrets.example.xcconfig documents the secrets
+# those two include.
+name: Golf
+
+options:
+  minimumXcodeGenVersion: "2.44.0"
+  deploymentTarget:
+    iOS: "18.0"
+
+packages:
+  GolfKit:
+    path: GolfKit
+  # M0 Task 15 — swift-snapshot-testing, test-only (DESIGN §3.1 D11 allows
+  # dev-only tools; nothing here ships in the app). Pinned to the 1.19 line.
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    from: "1.19.0"
+
+settings:
+  base:
+    # Swift 6 language mode, strict concurrency complete (DESIGN §14.1).
+    SWIFT_VERSION: "6.0"
+    # Marketing version is independent of the game's patch number (DESIGN
+    # §16.3); build numbers come from CI.
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  Golf:
+    type: application
+    platform: iOS
+    sources:
+      - path: Golf
+    dependencies:
+      - package: GolfKit
+        product: GolfFeatures
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Release: Config/Release.xcconfig
+    settings:
+      base:
+        INFOPLIST_FILE: Golf/Info.plist
+        # The project ships its own Info.plist (Golf/Info.plist); do not let
+        # Xcode generate one from INFOPLIST_KEY_* settings instead.
+        GENERATE_INFOPLIST_FILE: NO
+        # Run the preprocessor over Info.plist in every configuration so the
+        # Debug-only ATS localhost exception (DESIGN §14.18, #ifdef DEBUG in
+        # Golf/Info.plist) is preprocessed out of Release builds. DEBUG=1 is
+        # defined only in Config/Debug.xcconfig
+        # (INFOPLIST_PREPROCESSOR_DEFINITIONS).
+        INFOPLIST_PREPROCESS: YES
+        PRODUCT_BUNDLE_IDENTIFIER: dev.sleptsov.golf
+        PRODUCT_NAME: Golf
+        # Universal app: iPhone (portrait only, O5) and iPad (all four
+        # orientations, DESIGN §3.1 D4).
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+  # M0 Task 15 — the snapshot tests (DESIGN §15.1's snapshot layer): the
+  # component gallery rendered on the iOS Simulator per theme and size, with
+  # Reduce Motion on, held against committed baselines. A unit-test bundle
+  # hosted by the Golf app (TEST_HOST): the gallery and the Backdrop assets
+  # live in the app target and its asset catalog, and the tests render the
+  # real view hierarchy (UIHostingController in a window, as §15.3's
+  # reference shots do). Sources live under GolfKit/Tests/ per the plan, but
+  # this target — not the package — owns them: `swift test --package-path
+  # GolfKit` never sees them (they are not a package target), so the macOS
+  # suite stays green while xcodebuild runs these on the simulator.
+  GolfDesignSnapshotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: GolfKit/Tests/GolfDesignSnapshotTests
+        type: syncedFolder
+        # The recorded baselines are generated artifacts, not sources —
+        # without the exclusion XcodeGen bakes the PNGs in as build inputs
+        # and a re-record (which rewrites them) breaks the next build.
+        excludes:
+          - __Snapshots__
+    dependencies:
+      - target: Golf
+      - package: GolfKit
+        product: GolfDesign
+      - package: SnapshotTesting
+        product: SnapshotTesting
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Golf.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Golf"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  GolfUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: GolfUITests
+        type: syncedFolder
+    dependencies:
+      - target: Golf
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Golf
+
+  # M0 CPython spike (DESIGN §3.1 D13–D14, §6.7, §17-M0): a bare app target
+  # that embeds the official PEP 730 Python iOS XCFramework and runs
+  # GolfBot's own offline_table bundle through a thin C shim (SpikeShim) —
+  # no PythonKit (D11's empty dependency list). Not shipped; kept for
+  # regression. GolfKit's targets stay completely free of libPython: only
+  # this target links it (the spike plan's Task 2).
+  PythonSpike:
+    type: application
+    platform: iOS
+    sources:
+      - path: PythonSpike
+    dependencies:
+      # The official python.org PEP 730 build, fetched (not committed) by
+      # tools/ios/fetch_python.sh — Vendor/ is gitignored. Embed & Sign per
+      # docs.python.org/3.14/using/ios.html §7.2.2 (the guide's "Frameworks,
+      # Libraries and Embedded Content" step; XcodeGen carries it the same
+      # way the framework's own testbed does: CodeSignOnCopy).
+      - framework: Vendor/Python/Python.xcframework
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: dev.sleptsov.golf.spike
+        PRODUCT_NAME: PythonSpike
+        # The guide's Build Settings (§7.2.2), verbatim: the script phase
+        # reads the framework's utils.sh and writes into the app bundle, the
+        # shim includes Python.h from the materialized framework's Headers,
+        # and the test bundle @testable-imports the target.
+        USER_SCRIPT_SANDBOXING: NO
+        HEADER_SEARCH_PATHS: "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers"
+        # The guide's "Quoted Include In Framework Header: No" — Python's own
+        # framework headers include each other with double quotes; without
+        # this, compiling against them buries the build in
+        # -Wquoted-include-in-framework-header warnings (the spike's gate is
+        # 0 warnings, DESIGN §14.1).
+        CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER: NO
+        ENABLE_TESTABILITY: YES
+        SWIFT_OBJC_BRIDGING_HEADER: PythonSpike/PythonSpike-Bridging-Header.h
+    postBuildScripts:
+      # "Process Python libraries" (the guide's build step; the XCFramework's
+      # own testbed runs the same utils.sh): install the standard library
+      # into the app (python/lib/python3.15, lib-dynload .so's converted to
+      # signed frameworks) and copy the engine bundle in (DESIGN §6.7: the
+      # bundle ships inside the app, stamped at build time — D14). The shim's
+      # spike_init extracts it onto sys.path at first use.
+      #
+      # XcodeGen places post-build scripts after Embed Frameworks; the guide
+      # asks for the phase before it. The two write disjoint bundle regions
+      # (python/ + Frameworks/<module>.framework vs Frameworks/Python.framework)
+      # and every nested code is signed before the app's final signing, so
+      # the order cannot change what ships (Task 2's ruling).
+      - name: BuildPythonStdlib
+        script: |
+          set -e
+          source "$PROJECT_DIR/Vendor/Python/Python.xcframework/build/utils.sh"
+          install_python "Vendor/Python/Python.xcframework"
+          cp "$PROJECT_DIR/GolfKit/Sources/GolfEngine/Resources/engine-bundle.json" "$CODESIGNING_FOLDER_PATH/engine-bundle.json"
+        basedOnDependencyAnalysis: false
+
+  # The spike's test bundle (the plan's Task 2): hosted by PythonSpike —
+  # Task 3's transcript lands here, not in GolfKit (GolfKit's targets must
+  # not link libPython). iOS/simulator only (§5.1's exception).
+  PythonSpikeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: PythonSpikeTests
+    dependencies:
+      - target: PythonSpike
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PythonSpike.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PythonSpike"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  Golf:
+    build:
+      targets:
+        Golf: all
+        GolfDesignSnapshotTests: [test]
+        GolfUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - GolfDesignSnapshotTests
+    archive:
+      config: Release
+  GolfUITests:
+    build:
+      targets:
+        Golf: all
+        GolfUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - GolfUITests
+  # The spike's scheme (CI builds it for the simulator; the Golf scheme is
+  # untouched — the spike gates nothing in the app, DESIGN §17-M0).
+  PythonSpike:
+    build:
+      targets:
+        PythonSpike: all
+        PythonSpikeTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PythonSpikeTests

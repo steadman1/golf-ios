@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Golf</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>GolfAPIBaseURL</key>
+	<string>$(API_BASE_URL)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<!-- ATS stays on; the only exception is localhost in Debug (DESIGN §14.18,
+	     §16.3). The block below is wrapped in #ifdef DEBUG: with
+	     INFOPLIST_PREPROCESS = YES (project.yml) and DEBUG=1 defined only in
+	     Config/Debug.xcconfig (INFOPLIST_PREPROCESSOR_DEFINITIONS), the
+	     exception exists in Debug builds only and is preprocessed out of
+	     Release. NSAllowsLocalNetworking permits HTTP to localhost and .local
+	     hosts — the Debug API_BASE_URL is http://localhost:8000/golf/
+	     (Config/Debug.xcconfig); Release talks HTTPS only
+	     (Config/Release.xcconfig). -->
+#ifdef DEBUG
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+#endif
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<!-- Fonts: Seurat (FOT-Seurat Pro B) lives in the GolfDesign resource
+	     bundle and is registered at launch via CTFontManagerRegisterFontsForURL
+	     (Golf/GolfApp.swift init -> FontRegistration.registerFonts), so
+	     UIAppFonts is deliberately omitted — one copy of the font ships, and
+	     font ownership stays inside GolfDesign (B §3.6; DESIGN §3.2 O1). SF Pro
+	     Rounded needs no registration: it is the system rounded design
+	     (B §3.6). -->
+	<key>UILaunchScreen</key>
+	<dict/>
+	<!-- iPhone: portrait only (O5; DESIGN §3.2). iPad: all four orientations
+	     (DESIGN §3.1 D4, §11.6). -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>
