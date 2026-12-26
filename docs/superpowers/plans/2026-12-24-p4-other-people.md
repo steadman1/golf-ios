@@ -158,6 +158,10 @@ func aMatchLengthIsSaid(bestOf: Int?, mode: SeriesMode, words: String) { … }
 - [ ] **Step 5: Build the views** from D2 §3.1–3.2. Unlike the web, a failed first load shows its message and `Refresh` on the page (P0: every wait has a way out). `Host a Table` opens P3's match setup; its `submitSetup()` calls `host(_:)` for two or more players. `Pass & Play` is P6's. `Host a Tournament` is added by P7. The avatar wheel and name field show only while `golf-name` or `golf-avatar` is unset (app.js:407). Pictures: empty, five rows, full table.
 - [ ] **Step 6: Commit** `feat: find an open table and join it`
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **SV-14** (D2 §3.3): a join that began from a `lobby/{id}` link sends `via: "link"`. Test: `aJoinFromALinkSaysSo`.
+
 ---
 
 ### Task 3: The waiting room and its link
@@ -314,6 +318,10 @@ public struct PresenceChoices: Sendable { public var autoAccepts, tellsRanked, t
 - [ ] **Step 4: Run** `--filter "QueuePillWordsTests|QueueMannersTests|PresenceStoreTests"`. Expected: PASS.
 - [ ] **Step 5: Commit** `feat: accept a match in the menus, and say who joined`
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **SV-8** (A §7): a countdown from `expires_at` is measured against the server's clock: the difference between the response's `Date` header and the device's clock is kept and applied. Test: `aCountdownAllowsForADeviceClockTwoMinutesFast`.
+
 ---
 
 ### Task 6: `QueueBanner` and the invitation pill
@@ -402,6 +410,11 @@ extension Friend { public func statusWords(now: Double) -> String; public var ca
 - [ ] **Step 3: Implement**, then draw H §2.4–2.6: ten rows, then `View {n} more`. Signed out, the box says `Sign in to add friends and see when they're playing.` without its button until P5 Task 15 brings one. A name opens the challenge sheet (Task 9) until P5 Task 8 points it at the profile. The binoculars wait for P6, which owns watching: until then the row shows points and no mark.
 - [ ] **Step 4: Run** the tests: PASS. Pictures: signed out, none, twelve friends, sheet with requests both ways.
 - [ ] **Step 5: Commit** `feat: add friends and see what they are up to`
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **SO-2** (H §2.3): an offline friend's avatar is greyed as B §11 item 27 gives. Test: picture `friends-offline`.
+- **RC-16** (H §1.3): a missing avatar draws as the tree. Test: `aNilAvatarIsTheTree`.
 
 ---
 
