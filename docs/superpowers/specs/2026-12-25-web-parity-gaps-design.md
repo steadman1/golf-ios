@@ -1,7 +1,7 @@
 # Golf for iOS: what the port is missing, and what closing each gap requires
 
 **Date:** 25 December 2026
-**Status:** Approved by Spencer on 25 December 2026. Section 7 is folded into P2 to P8 by the [amendments plan](../plans/2026-12-25-web-parity-amendments.md). Section 8's recommendations are proposals, not decisions; items 1, 3 and 9 of 8.1 await Spencer's answer, so the amendments plan's Task 9 has not been run.
+**Status:** Approved by Spencer on 25 December 2026. Section 7 is folded into P2 to P8 by the [amendments plan](../plans/2026-12-25-web-parity-amendments.md). Section 8's recommendations are proposals, not decisions; items 1, 3 and 9 of 8.1 await Spencer's answer, so the amendments plan's Task 9 has not been run. SV-4 was withdrawn after review (D1 §17 prescribes the behaviour); section 1's counts still include it.
 **Checked against:** branch `alex-qwen` at `62a8b40`; the web app's spec in `docs/ios-port/` (appendices A to J, written at GolfBot `4b87c8f`); plans P1 to P8 in `docs/superpowers/plans/` (written against GolfBot `5b0f48f`); and the web app itself, side by side, on a local debug server (GolfBot `ff9d929`, patch 1.7.0, which is one commit behind `5b0f48f`; the one commit adds the `Offline play` row to Settings).
 
 ---
@@ -581,7 +581,7 @@ Appendix A lists 94 routes (the roadmap says 86). iOS defines 22, of which 7 are
 | SV-1 | The 60 missing routes with a plan: sign-in and account (4), catalogs and records (7), invitations (3), watching (4), tournaments (11), push (1), puzzles and Puzzle Rush (7), the Tutorial (3), friends, challenges and invite links (9), flags, deck, clock, recap, profile and notifications (9), debug (2) | A §5–§23 | **Missing** | P3 Tasks 2, 3, 10, 13, 20; P4 Tasks 4, 7–9; P5 Tasks 3, 4, 7–12, 14, 15; P6 Task 2; P7 Task 1; P8 Tasks 11, 16 |
 | SV-2 | `Endpoint` can send DELETE (removing a friend) and query strings | A §19 | **Missing.** GET and POST helpers only | P4 Task 7 |
 | SV-3 | `GET /api/practice` (the saved game's details). The other missing route with no plan, `GET /api/account/display-names`, is dead on the web and needs none | A §5.12, §10.4 | **Missing** | **None** |
-| SV-4 | Presence reports the app's real visibility | A §7 | **Wrong.** `PresenceStore.swift:114` always sends `visible: true`; polling simply stops in the background | **None** |
+| SV-4 | Presence reports the app's real visibility | A §7 | **Wrong.** `PresenceStore.swift:114` always sends `visible: true`; polling simply stops in the background | **None**. Withdrawn after review: D1 §5.2 and §17 prescribe this. Recorded in PARITY.md. |
 | SV-5 | The session is refreshed when the app comes to the front | DESIGN §9.3 | **Missing.** `AppModel.swift:63-74` only retries a failed launch | **None** |
 | SV-6 | A reopened session is adopted by `SessionStore`, so a table that went with the old one is known at once | A §10 | **Partial.** `APIClient.swift:33-40` | P5 Task 1 |
 | SV-7 | The socket upgrade carries no `Origin`, which the server refuses (4403). A marks this unverified | A §3, D2 §17 item 13 | Holds by omission; no test | **None** |
@@ -700,7 +700,7 @@ Nothing in this section exists on iOS.
 
 ## 7. Gaps no plan covers
 
-Done: each row below now has an Amendments bullet in the task named, or a row in `PARITY.md`.
+Done: each row below now has an Amendments bullet in a plan task (the one named, or the one that owns the code) or a row in PARITY.md. The amendments plan's last section lists where they differ.
 
 Built exactly as written, P2 to P8 would leave these rows open: the 56 marked **None** in section 6, and four more (PZ-7, PZ-8, PZ-11, LT-4) whose screens are planned but whose haptics are in no task. Each needs a task, a step added to an existing task, or a recorded decision not to do it. The "Proposed home" column is my suggestion, not something anyone has agreed.
 
@@ -714,7 +714,7 @@ Built exactly as written, P2 to P8 would leave these rows open: the 56 marked **
 | TR-15, TR-19 | The gear's position; the spectator prompt's player | P2 Task 9 and P6 Task 6 |
 | RS-11, RS-12 | The Beggars and Fantastic 4 dialogs' look, and the save switch that should outlive the dialog | A new task in P2 or P3, once P3 Task 6's modal exists |
 | HM-5, HM-6 | Play Solo's loading state and request body | P3 Task 11 and Task 14 |
-| SV-4 | Presence always says `visible: true` | P3 Task 9, when presence is first wired |
+| SV-4 | Presence always says `visible: true` | P3 Task 9, when presence is first wired. Withdrawn after review: D1 §5.2 and §17 prescribe this. Recorded in PARITY.md. |
 | DS-13, DS-15, DS-17 | The ellipsis in plain text, the toast's close mark, the safe-area insets (unconfirmed) | P3 Task 5. DS-17 first needs reference pictures of a page, a sheet and a toast |
 
 ### 7.2 Things the web does that no task builds

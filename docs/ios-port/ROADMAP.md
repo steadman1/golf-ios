@@ -27,7 +27,7 @@ This file says where the port stands and what happens next. It does not replace 
 | Measure | 24 Dec, morning | Now |
 |---|---|---|
 | Features in the inventory (DESIGN §4, plus Fog of War and Rule Bonanza) | 47 | 49 |
-| Features complete | 1 (design foundation) | 1. No screen has been built since |
+| Features complete | 1 (design foundation) | 1. P1, the first playable, is built |
 | Server routes covered in Swift, of 94 | 5 | 22, including the table socket |
 | Move actions | 5 of 16 | 16 of 16 |
 | Table snapshot fields read, top level | 11 of 61 | 64 of 64 |
@@ -41,9 +41,9 @@ The field totals grew because the new captures cover more kinds of table. The `p
 |---|---|---|---|
 | M0 Foundations | Built; exit not met | `alex-qwen`, `agents/ios-port-zero` | CPython spike not run on a physical device; 20 of the 24 shared-component sections in B §5 not built or tracked |
 | M1 Models and networking | Done | `alex-qwen` | The live-server tests on a Mac, and a session on a real iPhone. Other routes come with the milestones that use them |
-| M2 The table, drawn | Not started | – | All |
-| M3 The table, played | Move logic done, no UI | `alex-qwen` | Everything else |
-| M4 Home and solo play | Not started | – | All |
+| M2 The table, drawn | First playable only (P1) | – | All |
+| M3 The table, played | Move logic done; first playable only (P1) | `alex-qwen` | Everything else |
+| M4 Home and solo play | First playable only (P1) | – | All |
 | M5 Other people | Not started | – | All |
 | M6 Ranked, records, accounts | Not started | – | All |
 | M7 Watch, puzzles, offline, limited-time modes | Offline engine proven on simulator; Fog of War and Rule Bonanza play through the client | `alex-qwen` | Everything else, including all screens |

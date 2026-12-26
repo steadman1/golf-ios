@@ -23,6 +23,8 @@ on any diff (§16.2 step 1). `GolfEngineTests/EngineBundleTests.swift` pins
 the shape and the stamp; the `GolfEngine` target proper lands with M7, and
 the spike's measured numbers with M0 Tasks 3–4.
 
+The bundle is at `4b87c8f` (30 modules, without `limited_modes.py`); P6 Task 1 rebuilds it at `5b0f48f` (gap ledger OF-5).
+
 ## 1. Checklist
 
 One row per appendix section in M0 scope (DESIGN §2.3: status `todo / built /
@@ -92,11 +94,12 @@ marked **proposed**, pending the owner.
 | Web derives idle-drift `nth` from per-render occurrence counts (ui.js:26-31) | iOS passes `nth` explicitly at duplicate call sites — same seeded generator and parameter function | SwiftUI has no render pass; explicit `nth` keeps duplicate stickers decorrelated across redraws (M0 Task 6) |
 | The sheet's shade blurs what is behind it (`backdrop-filter: var(--scrim-blur)`, style.css:5519-5524) | No blur yet. Owned by P3 Task 6 (gap ledger DS-4). | M0 deferral, recorded at Task 14 and reviewed at Task 15 (`compare-<theme>-phone-sheet.png`: the dim matches, the blur does not yet) |
 | The page top bar's right slot carries the logo (`logoHtml`, app.js:787/796) | The Settings gear stands in until P3 Tasks 5 and 9 (gap ledger SH-3) | M4 scope; recorded at Task 13's ruling, visible in any `-gallery-page` shot |
+| A background tab keeps polling presence with `visible: false` | Polls only while the scene is active, sending `visible: true`, and stops in the background | As designed (D1 §5.2, §17; DESIGN.md §9.3). Gap ledger SV-4, withdrawn. |
 | A bonus swap offers locked cards and burned places; the server refuses with `A locked card, or an empty place, can't be swapped.` (C2 §1.3, §15.5) | They are not offered (TP-9) | **Proposed** (ledger 8.1 item 2): the web's offer is a dead end for the player |
 | A failed launch says `Refresh to reconnect to your server.` (D2 §12.4) | A `Try again` button (SH-18) | **Proposed** (ledger 8.1 item 4): "refresh" means nothing in an app |
 | Settings' note says "website" (D1 §9) | "app" | **Proposed** (ledger 8.1 item 5): the app is not a website |
 | After a failure, Play's Match History box stays on `Loading…`; Notifications History and Patch notes show an error with no retry (D1, D2 §10.1, E §6.9) | Each shows the error with `Try again` (HM-27, ST-16, RC-15) | **Proposed** (ledger 8.1 item 6): every wait has a way out (master plan) |
-| The waiting room offers `Copy` only (D2 §3.4) | `Copy` and the system share sheet (LB-5) | **Proposed** (ledger 8.1 item 7): the system share sheet is the native way to send a code |
+| The waiting room offers `Copy` only (D2 §3.4) | `Copy` and the system share sheet (LB-5) | **Proposed** (ledger 8.1 item 7): the system share sheet is the native way to send a link |
 | The host's Back closes a tournament unasked (D2 §13.4) | `Sure?` once anyone else has joined (TN-3) | **Proposed** (ledger 8.1 item 8): closing it affects the people who have joined |
 | `Setting up the table on this device…` always shows (J §2) | Shown only when the deal takes 1 s or more (OF-2) | **Proposed** (ledger 8.1 item 10): a fast deal needs no notice |
 | Starting a puzzle can delete the saved offline game (J §11) | The save is kept (OF-6) | **Proposed** (ledger 8.1 item 11): the web's is a fault |
@@ -110,13 +113,14 @@ marked **proposed**, pending the owner.
 | Without a game the table draws nothing (C1 §12.3) | A `Waiting for players…` panel until P4 Task 3's waiting room replaces it (TR-21) | **Proposed** (ledger 8.2): the table is never left blank |
 | An unreadable update is not handled | An overlay `This table needs a newer version of Golf.` with `Leave table`, until P8 Task 13's Update page replaces it (RS-15) | **Proposed** (ledger 8.2): the player is never left on a table the app cannot read |
 
-### Not ported, on purpose (gap ledger 7.3)
+### Not ported, on purpose (gap ledger 7.2, 7.3)
 
 - Tinted debug card designs (TR-55): debug-only styling the app does not need.
-- The words of the four lessons the web does not teach (TU-7): the web has none to copy.
+- The words of the four lessons the web does not teach (TU-7): dormant on the web at 1.7.0 (G §7.6); P3 Task 20 keeps a fallback.
 - The unread fields `RatingChange.rd`, `Emote.expires_at`, `Emote.slot`, `Avatar.shared` (SV-9): no screen reads them.
 - Optional server parts S7 to S9, and S1 unless the Google SDK needs it (SV-12): optional, not needed by any screen.
 - `GET /api/practice` (SV-3): no screen reads it.
+- A finished Tutorial's row on the Watch list (WA-5): the web lists it for its last 60 s; I §13 item 13 says do not port. P6 Task 4 leaves out rows with `tutorial` true.
 
 ### Owner defaults in force (DESIGN §3.2)
 
@@ -197,8 +201,6 @@ passes on the simulator (`xcodebuild test -scheme PythonSpike` → TEST
 SUCCEEDED). This section records the go/no-go numbers (the plan's Task 4)
 that M7's budget decisions rest on (§18: "the M0 spike measures before
 anything depends on it").
-
-The bundle is at `4b87c8f` (30 modules, without `limited_modes.py`); P6 Task 1 rebuilds it at `5b0f48f` (gap ledger OF-5).
 
 ### The pins
 
