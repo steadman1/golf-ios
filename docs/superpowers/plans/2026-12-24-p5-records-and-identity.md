@@ -169,6 +169,10 @@ public enum HistoryList: String, CaseIterable, Sendable { case pvp, tournament, 
 - [ ] **Draw** D2 §6.1–6.3: three lists on `HomePager` with a bar at the foot, `Your table is still open — head back any time.` while seated, 12 more within 400 points of the end. `LazyVStack` with a fixed row height takes the place of the web's piecemeal drawing (D2 §6.5). Rows of the Play tab's card become buttons that open the match sheet (D2 §6.6). A player opens their profile, or at a table their card (Task 9). VoiceOver reads a game as one element: `Game 3, Ada 12, Grace 20, won by Ada`. Finished tournaments join the middle list in P7.
 - [ ] **Run** *CI*: pictures of each list, a voided match, a 40-game Solo match, the sheet. **Commit** `feat: look back on every match`
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **LT-8** (ROADMAP §3, M6): a Fog of War or Rule Bonanza match is labelled with the mode's name on its card and in the match sheet. Take the strings from `web/app.js` at `5b0f48f`; do not write them. Test: `aFogMatchIsNamed`, over a captured history answer.
+
 ### Task 4: The boards
 
 **Files:** Create `GolfCore/Models/Boards.swift`, `GolfCore/Logic/BoardRow.swift`, `GolfAPI/Stores/BoardsStore.swift`, `GolfFeatures/Aces/AcesTab.swift`, `BoardView.swift`. Test `GolfCoreTests/BoardRowTests.swift`, `GolfAPITests/BoardsStoreTests.swift`.
@@ -599,6 +603,10 @@ extension AppModel { public func signInAndLeave(with kind: SignInKind) async }  
 - [ ] **Draw** the button (`Sign in` in every place D2 §5.2 lists), the unique-name sheet and the account sheet (D2 §5.4). With one kind offered the button opens it at once; with two, a sheet asks which. The leave dialog gets the web's words back (`LeaveQuestion` with `canSignIn: true`). The text field takes no capitals or corrections; problems show under it and are read out.
 - [ ] **Run** *CI*: both sheets, an error, the leave dialog. **Commit** `feat: sign in, choose a unique name, sign out`
 
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **AC-8** (H §7.2, §18.10): after a sign-in succeeds, `POST /api/clock` is sent again. Test: `signingInTellsTheTimeZoneAgain`.
+
 ### Task 16: The You tab
 
 **Files:** Create `GolfFeatures/You/YouTab.swift`, `AccountButton.swift`; `GolfAPI/Stores/YouStore.swift`; remove `YouStandIn.swift`; modify P4's `EmoteBarEditor` placement. Test `GolfAPITests/YouStoreTests.swift`.
@@ -620,6 +628,10 @@ extension AppModel { public func signInAndLeave(with kind: SignInKind) async }  
 - [ ] **Run**: does not compile. **Implement; run**: pass. Unlike the web, `Show my stats` shows that it is loading (P0: every wait has a way out).
 - [ ] **Draw** H §6 in its order, with the deck's `{n} new card skins` badge on the strip and on the tab. The emote bar editor moves here from Settings and takes `FlagsStore.unlockedEmotes`.
 - [ ] **Run** *CI*: guest, needs a name, signed in with everything; at 402 and 1180. **Commit** `feat: the You tab`
+
+**Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
+
+- **HM-17** (H §6): tapping You on the bar while on You switches between `Profile` and `Your Deck`. Test: `tappingYouAgainSwitchesItsView`.
 
 ### Task 17: Delete account, ready for the server
 
