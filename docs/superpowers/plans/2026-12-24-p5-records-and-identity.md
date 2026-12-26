@@ -308,7 +308,7 @@ public struct RecordNews: Equatable, Sendable, Identifiable {
 
 **Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
 
-- **RC-8** (D2 §12.4): `AppModel` calls `BoardsStore.refresh()` once at launch, after `FlagsStore.refresh()`, so a record that changed hands while away is told. Test: `launchAsksForTheBoardsAfterTheFlags`.
+- **RC-8** (D2 §12.4): `AppModel` (`AppModel.swift`) calls `BoardsStore.refresh()` once at launch, so a record that changed hands while away is told. `FlagsStore` does not exist until Task 10, so Task 10 completes the order, after `FlagsStore.refresh()`, and the test's check of it. Test: `launchAsksForTheBoardsAfterTheFlags`.
 
 ### Task 7: The stats table
 

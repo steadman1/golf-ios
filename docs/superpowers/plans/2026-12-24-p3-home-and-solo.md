@@ -699,7 +699,7 @@ public enum TableMenu {
 **Amendments** ([gap ledger](../specs/2026-12-25-web-parity-gaps-design.md)):
 
 - **RS-23**, **RS-24**, **RS-25** (C2 §9.1–9.5): the rules sheet remembers its scroll per table and player and each example's open state per player and rule; it has the `Match` tally, `Turn order · {n} decks` and the footer. Test: `theRulesSheetKeepsItsPlaceThroughAnUpdate`, `theRulesSheetHasItsThreeClosingBlocks`.
-- **SV-8** (A §7): the void offer's countdown from `expires_at` is measured against the server's clock: `URLSessionTransport` records the difference between a response's `Date` header and the device's clock, and `TableMenu.voidSeconds(until:now:)` is given `now` corrected by it. Test: `aCountdownAllowsForADeviceClockTwoMinutesFast`.
+- **SV-8** (A §7): the void offer's countdown from `expires_at` is measured against the server's clock: `LiveAPIClient`, which every transport hands its `HTTPURLResponse` to, records the difference between each response's `Date` header and the device's clock and exposes it as `clockOffset`; the caller of `TableMenu.voidSeconds(until:now:)` passes `now` corrected by it. Test: `aCountdownAllowsForADeviceClockTwoMinutesFast` in `GolfKit/Tests/GolfAPITests/APIClientTests.swift`, the fake transport answering with a `Date` two minutes behind the device.
 - **RS-13** (C2 §10.1): the menu's header is `{state.name}`, as the server sends it; P1's invented `Solo table` (`TableView.swift`) is removed with the old menu. Test: `theMenuIsHeadedByTheTablesOwnName`.
 
 ### Task 20: The coach, decided
