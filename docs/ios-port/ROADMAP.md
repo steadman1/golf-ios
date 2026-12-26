@@ -28,12 +28,12 @@ This file says where the port stands and what happens next. It does not replace 
 |---|---|---|
 | Features in the inventory (DESIGN §4, plus Fog of War and Rule Bonanza) | 47 | 49 |
 | Features complete | 1 (design foundation) | 1. No screen has been built since |
-| Server routes covered in Swift, of 86 | 5 | 22, including the table socket |
+| Server routes covered in Swift, of 94 | 5 | 22, including the table socket |
 | Move actions | 5 of 16 | 16 of 16 |
 | Table snapshot fields read, top level | 11 of 61 | 64 of 64 |
 | Table snapshot fields read, `game` | 17 of 35 | 37 of 37 |
 
-The field totals grew because the new captures cover more kinds of table. The `puzzle` block is kept but not typed until M7. A few of the 86 routes serve only the browser, so the real target is slightly lower.
+The field totals grew because the new captures cover more kinds of table. The `puzzle` block is kept but not typed until M7. Ten of the 94 routes serve only the browser or operations, so the target is 84 (appendix A §2.2; gap ledger 6.18).
 
 ### Milestones
 

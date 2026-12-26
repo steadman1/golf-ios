@@ -1,16 +1,17 @@
 # Handoff: build the iOS app from the plans
 
-Written 25 December 2026, for the AI agent that implements them. Everything is on `alex-qwen`. **Your first job is P1, the first playable.**
+Written 25 December 2026, for the AI agent that implements them. Everything is on `alex-qwen`. **P1 is built. Your next job is P2.**
 
 ## The prompt to start with
 
-> Read `docs/ios-port/HANDOFF.md` in the golf-ios repository, then the master plan and P1 it links to. Build P1, the first playable, on `alex-qwen`, following its tasks in order.
+> Read `docs/ios-port/HANDOFF.md` in the golf-ios repository, then the master plan and P1 it links to. Build P2, the table, on `alex-qwen`, following its tasks in order.
 
 ## Where things stand
 
 - **Goal:** a native iOS app with everything the live GolfBot web app has, behaving the same way, with no silent failures.
 - **Done:** the design system, the models, networking and move logic, the three stores (session, presence, table), a proof of the offline engine, and CI.
-- **Not started:** every screen. No task in P1–P8 has been begun, and no Swift in the plans has been compiled. Treat a signature in a plan as the decision, and correct it if the compiler or the web source proves it wrong.
+- **Built:** P1, the first playable (Play Solo by tapping, the table, results, Home), on `alex-qwen`. It differs from the web in about 80 places: see the [gap ledger](../superpowers/specs/2026-12-25-web-parity-gaps-design.md).
+- **Not started:** P2 to P8. Read the ledger and the [amendments plan](../superpowers/plans/2026-12-25-web-parity-amendments.md) first: each plan task now ends with an Amendments block that is part of the task.
 - **CI** passed on `c2a01e6`, the commit with the plans.
 - **Spencer** (`steadman1`, who owns the repository) had nothing unmerged on 25 December, and Alex believes Spencer is not working on anything now. Run `git fetch` and look again before you start.
 - Draft pull request [#1](https://github.com/steadman1/golf-ios/pull/1) takes `alex-qwen` to `main`. A push to `alex-qwen` runs CI.
